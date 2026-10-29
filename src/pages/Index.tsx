@@ -454,7 +454,7 @@ const Index = () => {
                       rel="noopener noreferrer"
                       className="hover:text-primary transition-colors"
                     >
-                      Free Personal Growth Portal
+                      Personal Growth Portal
                     </a>
                   </li>
                 </ul>
@@ -489,21 +489,21 @@ const Index = () => {
                   <li className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-primary" />{" "}
                     <a
-                      href="#saas"
-                      className="hover:text-primary transition-colors"
-                    >
-                      Growth Monster App
-                    </a>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-primary" />{" "}
-                    <a
                       href="https://mygrowth.monster/accelerator-alpha"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-primary transition-colors"
                     >
                       Accelerator
+                    </a>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-primary" />{" "}
+                    <a
+                      href="#saas"
+                      className="hover:text-primary transition-colors"
+                    >
+                      Growth Monster App
                     </a>
                   </li>
                 </ul>
