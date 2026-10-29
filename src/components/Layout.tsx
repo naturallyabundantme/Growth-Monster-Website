@@ -138,7 +138,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Free Personal Growth Portal
+                    Personal Growth Portal
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -299,7 +299,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       rel="noopener noreferrer"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Free Personal Growth Portal
+                      Personal Growth Portal
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
