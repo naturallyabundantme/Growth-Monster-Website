@@ -30,7 +30,7 @@ export const Testimonials = () => {
                 <img
                   src="https://vibe.filesafe.space/1778784211345089200/attachments/5628fe39-9e6d-45d9-8b55-99f6e78ac7e4.png"
                   alt="Launcha"
-                  className="h-8 md:h-10 object-contain mix-blend-multiply dark:mix-blend-screen dark:invert"
+                  className="h-8 md:h-10 object-contain invert dark:invert-0"
                 />
                 <img
                   src="https://vibe.filesafe.space/1778784211345089200/attachments/d4d5ca77-92d9-4ece-b67b-b37e84f72fb3.png"
