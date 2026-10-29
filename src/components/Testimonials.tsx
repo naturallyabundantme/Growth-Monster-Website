@@ -27,11 +27,27 @@ export const Testimonials = () => {
                   alt="BuyIt4U"
                   className="h-8 md:h-10 object-contain dark:invert"
                 />
-                <img
-                  src="https://vibe.filesafe.space/1778784211345089200/attachments/5628fe39-9e6d-45d9-8b55-99f6e78ac7e4.png"
-                  alt="Launcha"
-                  className="h-8 md:h-10 object-contain invert dark:invert-0"
-                />
+                <svg
+                  viewBox="0 0 215 56"
+                  role="img"
+                  aria-label="Launcha"
+                  className="h-8 md:h-10 w-auto fill-[#A8A8A8] dark:fill-[#B5B5B5]"
+                >
+                  <text
+                    x="0"
+                    y="44"
+                    fontFamily="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+                    fontSize="46"
+                    fontWeight="700"
+                    letterSpacing="-1.5"
+                  >
+                    Launc
+                    <tspan fill="#404040" className="dark:fill-[#6B7280]">
+                      h
+                    </tspan>
+                    a
+                  </text>
+                </svg>
                 <img
                   src="https://vibe.filesafe.space/1778784211345089200/attachments/d4d5ca77-92d9-4ece-b67b-b37e84f72fb3.png"
                   alt="Kraft People"
