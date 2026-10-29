@@ -458,6 +458,26 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
+                    href="https://mygrowth.monster/accelerator-alpha"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Accelerator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Personal Growth Portal
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#roi-calculator"
                     className="hover:text-primary transition-colors"
                   >
