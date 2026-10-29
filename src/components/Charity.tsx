@@ -60,26 +60,32 @@ export const Charity = () => {
             rel="noopener noreferrer"
             className="relative block group"
           >
-            <div className="aspect-square rounded-3xl overflow-hidden bg-muted relative shadow-xl">
-              <img
-                src="https://vibe.filesafe.space/1778784211345089200/attachments/bfda9416-254c-46a0-8c0f-2e958976eee9.webp"
-                alt="Mini Farm Project - Charity Partner"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-              <div className="absolute top-4 left-4">
-                <div className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+            <div className="aspect-square rounded-3xl overflow-hidden bg-white dark:bg-card border border-border/50 relative shadow-xl p-8 flex flex-col items-center justify-between group-hover:border-primary/40 transition-all duration-300">
+              <div className="w-full flex items-center justify-between">
+                <div className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
                   <Heart className="w-3.5 h-3.5" /> Proudly Sponsored
                 </div>
+                <span className="text-xs font-medium text-muted-foreground">
+                  Registered Charity
+                </span>
               </div>
-              <div className="absolute bottom-6 left-6 right-6">
-                <p className="text-white font-bold text-lg mb-1">
+
+              <div className="w-full flex-1 flex items-center justify-center p-6">
+                <img
+                  src="https://vibe.filesafe.space/1778784211345089200/assets/4b865af6-0bbe-49b2-91a7-e5b5200c349d.png"
+                  alt="The Mini Farm Project"
+                  className="max-h-48 max-w-[260px] w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
+
+              <div className="w-full pt-4 border-t border-border/40 text-left">
+                <p className="font-bold text-foreground text-lg mb-1">
                   Mini Farm Project
                 </p>
-                <p className="text-white/80 text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   Empowering communities through sustainable farming education
                 </p>
-                <p className="text-primary-foreground/90 text-xs font-semibold mt-3 flex items-center gap-1 group-hover:gap-2 transition-all">
+                <p className="text-primary text-xs font-semibold mt-3 flex items-center gap-1 group-hover:gap-2 transition-all">
                   Visit mfp.org.au <ArrowRight className="w-3 h-3" />
                 </p>
               </div>

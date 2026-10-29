@@ -16,7 +16,7 @@ export const About = () => {
   return (
     <section
       id="about"
-      className="py-16 md:py-24 relative overflow-hidden bg-background"
+      className="pt-16 pb-10 md:pt-24 md:pb-14 relative overflow-hidden bg-background"
     >
       <div className="container mx-auto px-4 max-w-6xl relative z-10">
         <div className="text-center mb-20">
@@ -150,18 +150,18 @@ export const About = () => {
           </div>
         </div>
 
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
             Your Partner in Behavioural and Business Ecology
           </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-12">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto mb-8">
             We don't believe in screaming louder. We believe in building better
             environments. We guide visionaries away from unpredictable traps
             into a sustainable, thriving business habitat.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {[
             {
               title: "Behavioural Psychology",

@@ -406,6 +406,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
+                    href="https://mygrowth.monster/accelerator-alpha"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Accelerator
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#packages-integrated"
                     className="hover:text-primary transition-colors"
                   >
@@ -454,16 +464,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="hover:text-primary transition-colors"
                   >
                     5 Day Challenge
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://mygrowth.monster/accelerator-alpha"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Accelerator
                   </a>
                 </li>
                 <li>
