@@ -35,7 +35,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           </button>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
             <a
               href="#about"
               className="transition-colors hover:text-primary text-muted-foreground"
@@ -162,16 +162,19 @@ export const Layout = ({ children }: { children: ReactNode }) => {
             </Button>
           </nav>
 
-          {/* Mobile Nav */}
+          {/* Mobile / Tablet Nav */}
           <Sheet>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="lg:hidden">
               <Button variant="ghost" size="icon" className="h-9 w-9">
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col gap-4 mt-8">
+            <SheetContent
+              side="right"
+              className="w-[300px] sm:w-[400px] overflow-y-auto"
+            >
+              <nav className="flex flex-col gap-4 mt-8 pb-8">
                 <SheetClose asChild>
                   <a
                     href="#about"
