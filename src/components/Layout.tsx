@@ -61,6 +61,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
+                  <a
+                    href="https://mygrowth.monster/accelerator-alpha"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer"
+                  >
+                    Accelerator
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a href="#packages-meta" className="cursor-pointer">
                     Meta Ads
                   </a>
@@ -204,6 +214,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   <span className="text-lg font-medium text-foreground">
                     Services
                   </span>
+                  <SheetClose asChild>
+                    <a
+                      href="https://mygrowth.monster/accelerator-alpha"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Accelerator
+                    </a>
+                  </SheetClose>
                   <SheetClose asChild>
                     <a
                       href="#packages-meta"
