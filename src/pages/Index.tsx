@@ -13,8 +13,6 @@ import { CrmApp } from "@/components/CrmApp";
 import { Charity } from "@/components/Charity";
 import { Packages } from "@/components/Packages";
 import { AddOns } from "@/components/AddOns";
-import { Partnership } from "@/components/Partnership";
-import { Consulting } from "@/components/Consulting";
 import { CtaSection } from "@/components/CtaSection";
 import { Faq } from "@/components/Faq";
 
@@ -161,12 +159,6 @@ const Index = () => {
 
       {/* Add-Ons Section */}
       <AddOns />
-
-      {/* Partnership Section */}
-      <Partnership />
-
-      {/* Consulting Section */}
-      <Consulting />
 
       {/* CTA Section */}
       <CtaSection />
