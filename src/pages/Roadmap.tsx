@@ -5,6 +5,7 @@ import { RoadmapDeliverablesSection } from "@/components/RoadmapDeliverablesSect
 import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
 import { RoadmapGoalsStep, GoalItem } from "@/components/RoadmapGoalsStep";
 import { RoadmapExportSync } from "@/components/RoadmapExportSync";
+import RoadmapCrmSubmit from "@/components/RoadmapCrmSubmit";
 
 interface WorkspaceState {
   strategyNotes: string;
@@ -219,6 +220,13 @@ const Roadmap = () => {
               sheetSyncUrl={sheetSyncUrl}
               setSheetSyncUrl={setSheetSyncUrl}
               persistState={persistState}
+            />
+
+            <RoadmapCrmSubmit
+              strategyNotes={strategyNotes}
+              systemsNotes={systemsNotes}
+              teamNotes={teamNotes}
+              goals={goals}
             />
 
             <div className="rounded-3xl border border-primary/30 bg-primary/5 p-6 md:p-8 text-center space-y-3">
