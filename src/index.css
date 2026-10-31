@@ -93,3 +93,412 @@ All colors MUST be HSL.
     animation: marquee 30s linear infinite;
   }
 }
+
+/* =========================================================
+   ACCELERATOR LANDING PAGE — Self-contained dark scope
+   ========================================================= */
+.font-display {
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+.accel-root {
+  --accel-green: #06e27a;
+  --accel-green-glow: rgba(6, 226, 122, 0.35);
+  --accel-green-dim: rgba(6, 226, 122, 0.12);
+  --accel-card-bg: #0b1019;
+  --accel-card-alt: #101725;
+  --accel-border: #162032;
+  --accel-border-hover: #22324c;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  isolation: isolate;
+}
+
+.accel-green {
+  color: var(--accel-green) !important;
+}
+
+.accel-monster {
+  filter: drop-shadow(0 0 12px var(--accel-green-glow));
+}
+
+/* Buttons */
+.accel-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--accel-green);
+  color: #000 !important;
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 18px 38px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid var(--accel-green);
+  box-shadow: 0 10px 30px var(--accel-green-glow);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.accel-btn-cta:hover {
+  background: #0df083;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(6, 226, 122, 0.55);
+  color: #000 !important;
+}
+
+/* Hero glows */
+.accel-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(140px);
+  z-index: 0;
+}
+.accel-glow-1 {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 350px;
+  background: rgba(6, 226, 122, 0.15);
+}
+.accel-glow-2 {
+  top: 38%;
+  right: -120px;
+  width: 500px;
+  height: 500px;
+  background: rgba(6, 226, 122, 0.08);
+}
+
+/* Section shells */
+.accel-section {
+  padding: 90px 0;
+  border-top: 1px solid var(--accel-border);
+  position: relative;
+  z-index: 2;
+}
+.accel-section-alt {
+  background: rgba(7, 10, 15, 0.5);
+}
+.accel-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
+}
+.accel-section-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 56px;
+}
+
+/* Problem / video cards */
+.accel-dark-card {
+  background: var(--accel-card-bg);
+  border: 1px solid var(--accel-border);
+  border-radius: 12px;
+  padding: 34px 28px;
+  transition: border-color 0.25s ease;
+}
+.accel-dark-card:hover {
+  border-color: var(--accel-border-hover);
+}
+.accel-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--accel-green-dim);
+  border: 1px solid rgba(6, 226, 122, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accel-green);
+  margin-bottom: 20px;
+}
+
+.accel-video-card {
+  background: var(--accel-card-bg);
+  border: 1px solid var(--accel-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+.accel-video-card:hover {
+  border-color: var(--accel-green);
+  transform: translateY(-4px);
+}
+.accel-video-box {
+  position: relative;
+  width: 100%;
+  background: #000;
+  padding-top: 56.25%;
+}
+.accel-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 14px;
+}
+.accel-author-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accel-green-dim);
+  color: var(--accel-green);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  border: 1px solid rgba(6, 226, 122, 0.3);
+}
+
+/* Protocol rows */
+.accel-protocol-card {
+  display: grid;
+  grid-template-columns: 80px 240px 1fr;
+  align-items: center;
+  gap: 0;
+  background: var(--accel-card-bg);
+  border: 1px solid var(--accel-border);
+  border-radius: 12px;
+  padding: 24px 30px;
+  transition: all 0.2s ease;
+}
+.accel-protocol-card:hover {
+  border-color: var(--accel-green);
+  background: #0f1622;
+}
+.accel-p-num {
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--accel-green);
+}
+.accel-p-desc {
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .accel-protocol-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Stack */
+.accel-stack-wrap {
+  background: var(--accel-card-bg);
+  border: 1px solid var(--accel-border);
+  border-radius: 14px;
+  padding: 38px;
+}
+.accel-stack-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.accel-stack-item:last-child {
+  border-bottom: none;
+}
+.accel-stack-value {
+  font-size: 16px;
+}
+@media (max-width: 768px) {
+  .accel-stack-wrap {
+    padding: 24px;
+  }
+  .accel-stack-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Pricing box */
+.accel-pricing-box {
+  background: radial-gradient(circle at 50% 0%, #0f1722 0%, #05070b 100%);
+  border: 2px solid var(--accel-green);
+  border-radius: 18px;
+  padding: 56px 36px;
+  text-align: center;
+  position: relative;
+  max-width: 820px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(6, 226, 122, 0.12);
+}
+.accel-floating-tag {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accel-green);
+  color: #000;
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 24px;
+  border-radius: 99px;
+}
+.accel-price-compare {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.accel-strike-rrp {
+  color: #5a697e;
+  text-decoration: line-through;
+  font-size: 18px;
+  font-weight: 700;
+}
+.accel-strike-standard {
+  color: #94a3b8;
+  font-size: 20px;
+  font-weight: 700;
+}
+.accel-strike-standard span {
+  text-decoration: line-through;
+  color: #fff;
+}
+.accel-intro-callout {
+  background: rgba(6, 226, 122, 0.08);
+  border: 1px solid rgba(6, 226, 122, 0.25);
+  border-radius: 10px;
+  padding: 14px 20px;
+  max-width: 520px;
+  margin: 0 auto 28px;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+.accel-rate-headline {
+  font-family:
+    "Montserrat",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  font-size: clamp(56px, 9.5vw, 96px);
+  font-weight: 900;
+  color: var(--accel-green);
+  line-height: 1;
+  margin-bottom: 4px;
+  text-shadow: 0 0 40px rgba(6, 226, 122, 0.35);
+}
+.accel-rate-subtext {
+  font-size: 15px;
+  color: #94a3b8;
+  margin-bottom: 32px;
+}
+@media (max-width: 768px) {
+  .accel-pricing-box {
+    padding: 44px 20px;
+  }
+}
+
+/* FAQ */
+.accel-faq-container {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.accel-faq-item {
+  background: var(--accel-card-bg);
+  border: 1px solid var(--accel-border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.accel-faq-item:hover,
+.accel-faq-open {
+  border-color: var(--accel-border-hover);
+}
+.accel-faq-toggle {
+  padding: 22px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #fff;
+  user-select: none;
+}
+.accel-faq-content {
+  padding: 0 26px 24px;
+  color: #94a3b8;
+  font-size: 15px;
+  line-height: 1.7;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  padding-top: 16px;
+}
+.accel-support-box {
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: rgba(6, 226, 122, 0.06);
+  border-left: 3px solid var(--accel-green);
+  border-radius: 4px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+/* Footer */
+.accel-foot-link {
+  transition: color 0.2s;
+}
+.accel-foot-link:hover {
+  color: var(--accel-green);
+}
+.accel-footer-ack {
+  font-size: 12px;
+  line-height: 1.8;
+}
+@media (max-width: 768px) {
+  .accel-footer-row {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Hero responsive */
+.accel-lead {
+  font-size: clamp(17px, 2vw, 20px);
+}

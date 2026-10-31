@@ -61,12 +61,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
-                  <a
-                    href="https://mygrowth.monster/accelerator-alpha"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer"
-                  >
+                  <a href="/accelerator" className="cursor-pointer">
                     Accelerator
                   </a>
                 </DropdownMenuItem>
@@ -216,9 +211,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
-                      href="https://mygrowth.monster/accelerator-alpha"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="/accelerator"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Accelerator
@@ -429,9 +422,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
-                    href="https://mygrowth.monster/accelerator-alpha"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/accelerator"
                     className="hover:text-primary transition-colors"
                   >
                     Accelerator

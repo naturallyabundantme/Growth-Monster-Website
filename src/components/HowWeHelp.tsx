@@ -90,9 +90,7 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href="https://mygrowth.monster/accelerator-alpha"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/accelerator"
                     className="hover:text-primary transition-colors"
                   >
                     Accelerator
