@@ -1,525 +1,419 @@
-import React, { useState } from "react";
-import { useForm } from "react-hook-form";
+import React, { useState, useEffect } from "react";
 import {
-  Download,
-  CheckCircle2,
-  Calendar,
-  Lock,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  BookOpen,
   Sparkles,
-  ChevronRight,
+  Download,
+  ArrowRight,
   Compass,
-  Magnet,
-  Handshake,
-  Cpu,
-  Users,
+  Target,
+  Bot,
+  CheckCircle2,
+  ExternalLink,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog";
-import { postTrackingEvent } from "@/lib/tracking";
-import {
-  RoadmapTimelineSection,
-  PhaseItem,
-} from "@/components/RoadmapTimelineSection";
+import { toast } from "sonner";
+import { RoadmapDeliverablesSection } from "@/components/RoadmapDeliverablesSection";
+import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
+import { RoadmapGoalsStep, GoalItem } from "@/components/RoadmapGoalsStep";
+import { RoadmapExportSync } from "@/components/RoadmapExportSync";
 
-interface OptinFormData {
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone: string;
-  organization: string;
+interface WorkspaceState {
+  strategyNotes: string;
+  systemsNotes: string;
+  teamNotes: string;
+  goals: GoalItem[];
+  sheetSyncUrl: string;
 }
 
-const PHASES: PhaseItem[] = [
-  {
-    days: "Days 1–14",
-    phaseName: "Phase 1",
-    pillar: "Pillar 1: Strategy",
-    title: "Positioning & Offer Diagnostics",
-    objective:
-      "Eliminate vanity metrics and map a mathematical 90-day pipeline.",
-    deliverables: [
-      "Diagnostic Offer Audit & Margin Calibration",
-      "Ideal Client Avatar (ICA) Subconscious Trigger Mapping",
-      "Unit Economics & CPL Target Formulas",
-      "Core 90-Day Architecture Flow Blueprint",
-    ],
-    kpis: [
-      { label: "Target CPL Established", status: "100% Calculated" },
-      { label: "Offer Conversion Benchmark", status: "12% - 25%" },
-      { label: "Subconscious Copy Hooks", status: "5 Master Angles" },
-    ],
-  },
-  {
-    days: "Days 15–30",
-    phaseName: "Phase 2",
-    pillar: "Pillar 2: Marketing",
-    title: "High-Converting Inbound Funnel Build",
-    objective:
-      "Deploy pattern-interrupting creative assets and value-first nurture.",
-    deliverables: [
-      "Landing Page & Value-First Lead Magnet Architecture",
-      "EPIC Ad Copy Formula Creative Testing Matrix",
-      "Google Veo 3 / Hybrid Ad Asset Production Framework",
-      "Subconscious Pattern-Interrupt Hook Deck",
-    ],
-    kpis: [
-      { label: "Landing Page Opt-In Rate", status: "> 35% Target" },
-      { label: "Ad CTR Benchmark", status: "> 2.5% Primary" },
-      { label: "Lead-to-Call Rate", status: "15% - 22%" },
-    ],
-  },
-  {
-    days: "Days 31–45",
-    phaseName: "Phase 3",
-    pillar: "Pillar 3: Sales",
-    title: "CLOSER Conversion Framework",
-    objective:
-      "Install Diagnostic Clarity scripts that convert leads without friction.",
-    deliverables: [
-      "Diagnostic Discovery Call Script & Objection Handling Vault",
-      "The CLOSER Enrolment Framework & Risk Reversal Pitch",
-      "Pre-Call Nurture Sequence & Social Proof Vault",
-      "No-Show Prevention SMS/Email Automation Loop",
-    ],
-    kpis: [
-      { label: "Show-Up Rate", status: "> 80% Target" },
-      { label: "Closing Percentage", status: "25% - 35%" },
-      { label: "Sales Cycle Speed", status: "< 7 Days" },
-    ],
-  },
-  {
-    days: "Days 46–60",
-    phaseName: "Phase 4",
-    pillar: "Pillar 4: Technology",
-    title: "Turnkey CRM & Automation Deployment",
-    objective: "Integrate pipelines, calendars, and automated 24/7 nurture.",
-    deliverables: [
-      "All-In-One CRM Engine Snapshot Deployment",
-      "Automated Speed-to-Lead Follow-Up Workflows (< 2 min)",
-      "Multi-Channel Pipeline Stage Sync & Tagging",
-      "Unified Inbox & Calendar Booking Engine",
-    ],
-    kpis: [
-      { label: "Speed to Lead Response", status: "< 120 Seconds" },
-      { label: "Automated Re-engagement", status: "18% Recovery" },
-      { label: "System Uptime & Sync", status: "99.9% Automated" },
-    ],
-  },
-  {
-    days: "Days 61–90",
-    phaseName: "Phase 5",
-    pillar: "Pillar 5: Culture & Scale",
-    title: "Team SOP Vault & Predictable Scaling",
-    objective:
-      "Hand over the operations so your team or VA runs client acquisition.",
-    deliverables: [
-      "Plug-and-Play SOP Vault for VA / Sales Admin Execution",
-      "Weekly Pipeline Review & KPI Scorecard Dashboard",
-      "Media Spend Scaling Protocol & Risk Mitigation Blueprint",
-      "Full System Handover & Team Training Masterclasses",
-    ],
-    kpis: [
-      { label: "Founder Time Saved", status: "15+ Hrs/Week" },
-      { label: "Pipeline ROI Multiplier", status: "3x - 5x Average" },
-      { label: "System Autonomy", status: "Fully In-House" },
-    ],
-  },
+const DEFAULT_GOALS: GoalItem[] = [
+  { id: 1, statement: "", owner: "", due: "Day 90", actions: [""], kpis: "" },
+  { id: 2, statement: "", owner: "", due: "Day 90", actions: [""], kpis: "" },
+  { id: 3, statement: "", owner: "", due: "Day 90", actions: [""], kpis: "" },
 ];
 
-const RoadmapPage = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [selectedPhase, setSelectedPhase] = useState(0);
+const STORAGE_KEY = "gm_roadmap_workspace_v2";
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<OptinFormData>();
+const Roadmap = () => {
+  const [activePillar, setActivePillar] = useState<
+    "strategy" | "systems" | "team"
+  >("strategy");
+  const [strategyNotes, setStrategyNotes] = useState("");
+  const [systemsNotes, setSystemsNotes] = useState("");
+  const [teamNotes, setTeamNotes] = useState("");
+  const [goals, setGoals] = useState<GoalItem[]>(DEFAULT_GOALS);
+  const [sheetSyncUrl, setSheetSyncUrl] = useState("");
 
-  const onSubmit = async (data: OptinFormData) => {
+  useEffect(() => {
     try {
-      postTrackingEvent({
-        type: "external_form_submission",
-        timestamp: Date.now(),
-        formId: "90-day-roadmap-optin",
-        formData: {
-          first_name: data.first_name,
-          last_name: data.last_name,
-          email: data.email,
-          phone: data.phone,
-          organization: data.organization,
-        },
-        formLabels: {
-          first_name: "First Name",
-          last_name: "Last Name",
-          email: "Business Email",
-          phone: "Phone Number",
-          organization: "Company Name",
-        },
-        url: window.location.href,
-        title: document.title,
-        path: window.location.pathname,
-        userAgent: navigator.userAgent,
-        trackingId: "tk_c9eb03839611442b9162ed534f9d5684",
-        locationId: "uDrkCUWr9CIY1iBpi0Qc",
-        projectId: "1778784211345089200",
-        sessionId: (() => {
-          try {
-            const sid = document.cookie.match(
-              /(?:^|;\s*)__vibe_sid=([0-9a-f-]{36})(?:;|$)/,
-            )?.[1];
-            if (sid) return sid;
-          } catch {}
-          return crypto.randomUUID();
-        })(),
-        properties: {
-          deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
-            ? "mobile"
-            : "desktop",
-          source: "ai_studio",
-          projectId: "1778784211345089200",
-          formName: "90 Day Roadmap Lead Magnet Opt-in",
-        },
-      });
-    } catch {
-      // fire and forget
-    }
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed: WorkspaceState = JSON.parse(saved);
+        if (parsed.strategyNotes !== undefined)
+          setStrategyNotes(parsed.strategyNotes);
+        if (parsed.systemsNotes !== undefined)
+          setSystemsNotes(parsed.systemsNotes);
+        if (parsed.teamNotes !== undefined) setTeamNotes(parsed.teamNotes);
+        if (parsed.goals && parsed.goals.length === 3) setGoals(parsed.goals);
+        if (parsed.sheetSyncUrl !== undefined)
+          setSheetSyncUrl(parsed.sheetSyncUrl);
+      }
+    } catch {}
+  }, []);
 
-    setIsSubmitted(true);
-    setTimeout(() => {
-      window.location.href =
-        "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
-    }, 1800);
+  const persistState = (partial?: Partial<WorkspaceState>) => {
+    const payload: WorkspaceState = {
+      strategyNotes: partial?.strategyNotes ?? strategyNotes,
+      systemsNotes: partial?.systemsNotes ?? systemsNotes,
+      teamNotes: partial?.teamNotes ?? teamNotes,
+      goals: partial?.goals ?? goals,
+      sheetSyncUrl: partial?.sheetSyncUrl ?? sheetSyncUrl,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {}
   };
 
+  const handleManualSave = () => {
+    persistState();
+    toast.success("Workspace locked in! Saved to your browser.");
+  };
+
+  const handleReset = () => {
+    if (
+      confirm(
+        "Reset all workshop inputs? This will clear your notes and 3 goals.",
+      )
+    ) {
+      setStrategyNotes("");
+      setSystemsNotes("");
+      setTeamNotes("");
+      setGoals(DEFAULT_GOALS);
+      localStorage.removeItem(STORAGE_KEY);
+      toast.info("Workspace has been reset.");
+    }
+  };
+
+  const pillarsReviewedCount = [
+    strategyNotes.trim().length > 10,
+    systemsNotes.trim().length > 10,
+    teamNotes.trim().length > 10,
+  ].filter(Boolean).length;
+
+  const goalsDefinedCount = goals.filter(
+    (g) => g.statement.trim().length > 5,
+  ).length;
+
   return (
-    <div className="w-full bg-background selection:bg-primary/20 text-foreground">
+    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
       {/* Top Banner */}
-      <div className="w-full border-b border-border/40 bg-secondary/20 py-2.5 px-4 text-center text-xs md:text-sm font-medium">
-        <span className="inline-flex items-center gap-2">
-          <span className="px-2.5 py-0.5 rounded-full bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-wider">
-            Free Lead Magnet
-          </span>
-          <span className="text-muted-foreground">
-            The exact 90-day blueprint used to build in-house growth engines for
-            service businesses.
-          </span>
+      <div className="bg-primary/15 border-b border-primary/30 px-4 py-2 text-center text-xs font-medium text-primary flex items-center justify-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
+        <span>
+          <strong>Access Granted</strong> — Your 90-Day Growth Roadmap
+          fulfilment area is live
         </span>
       </div>
 
-      {/* Hero Section */}
-      <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 border-b border-border/40 overflow-hidden">
-        <div className="absolute inset-0 bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.15),transparent)]"></div>
-        <div className="container relative mx-auto px-4 text-center z-10 max-w-4xl space-y-6">
-          <div className="inline-flex items-center justify-center px-4 py-1.5 text-xs md:text-sm font-semibold rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
-            <Sparkles className="w-4 h-4 mr-2" />
-            90-Day Growth Roadmap & Blueprint
-          </div>
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+          <a
+            href="/"
+            className="flex items-center gap-3 hover:opacity-90 transition-opacity"
+          >
+            <img
+              src="https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png"
+              alt="Growth Monster"
+              className="w-10 h-10 object-contain drop-shadow"
+            />
+            <div>
+              <span className="font-extrabold font-display text-lg tracking-tight text-foreground">
+                Growth<span className="text-primary">Monster</span>
+              </span>
+              <span className="hidden sm:inline-block ml-2 text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-secondary text-muted-foreground border border-border">
+                Roadmap Workspace
+              </span>
+            </div>
+          </a>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1] max-w-4xl mx-auto">
-            Get The Clarity &amp; Confidence To Take The Actions You Know You
-            Need — In Your Next{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              90-Day Growth Sprint
-            </span>
-          </h1>
-
-          <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            A practical, sprint-based blueprint that turns what you already know
-            you should do — into the exact actions, deliverables and KPIs for
-            your next 90 days. Stop guessing where your next client is coming
-            from and start executing with total strategic clarity.
-          </p>
-
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button
-              size="lg"
-              onClick={() => setIsOpen(true)}
-              className="rounded-full text-base px-8 py-6 w-full sm:w-auto shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-bold cursor-pointer"
+          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-muted-foreground">
+            <a
+              href="#deliverables"
+              className="hover:text-foreground transition-colors"
             >
-              <Download className="w-5 h-5 mr-2" />
-              Get The Free 90-Day Roadmap
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="rounded-full text-base px-8 py-6 w-full sm:w-auto transition-all font-semibold bg-background/50 border-primary/20 hover:bg-primary/10 hover:text-primary cursor-pointer"
+              Deliverables
+            </a>
+            <a
+              href="#workshop"
+              className="hover:text-foreground transition-colors"
             >
-              <a href="#roadmap-steps">Explore Roadmap Stages</a>
-            </Button>
-          </div>
-
-          <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs md:text-sm text-muted-foreground font-medium">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> Instant PDF
-              Access
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> 5-Pillar Core
-              Protocol
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> Zero Cost /
-              Instant Download
-            </span>
-          </div>
+              Goal Builder
+            </a>
+            <a href="/" className="hover:text-foreground transition-colors">
+              Back to Offer
+            </a>
+          </nav>
         </div>
-      </section>
+      </header>
 
-      {/* What's Inside / Preview Cards */}
-      <section className="py-20 border-b border-border/40 bg-secondary/5">
-        <div className="container mx-auto px-4 max-w-6xl space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-foreground tracking-tight">
-              What's Inside The 90-Day Growth Roadmap
+      {/* Body */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        {/* Hero */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-8 text-center lg:text-left max-w-3xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-5">
+              <Sparkles className="w-3.5 h-3.5" />
+              Welcome to your 90 Day Growth Roadmap
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight text-foreground leading-[1.1]">
+              Let's build your{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-emerald-400 to-teal-300">
+                90-Day Growth Roadmap
+              </span>
+            </h1>
+
+            <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Welcome, <strong className="text-foreground">Founder</strong>.
+              Your free assets are unlocked below. Then move into the Goal
+              Builder — review your Strategy, Systems &amp; Processes, and Team
+              to commit to your 3 main goals, the actions behind them, and the
+              KPIs that prove they're working.
+            </p>
+
+            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <a
+                href="#workshop"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-95 transition-all shadow-xl shadow-primary/25 flex items-center justify-center gap-2"
+              >
+                <span>Start the Goal Builder</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="#deliverables"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-secondary hover:bg-secondary/80 border border-border text-foreground font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                Grab my deliverables
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 flex justify-center">
+            <div className="relative w-64 sm:w-72 md:w-80">
+              <div className="absolute inset-0 -z-10 bg-primary/20 rounded-full blur-3xl scale-95" />
+              <div className="relative inline-block w-full h-auto">
+                <img
+                  src="https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png"
+                  alt="Growth Monster mascot"
+                  className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_15px_30px_rgba(0,0,0,0.35)] animate-float"
+                  loading="eager"
+                />
+              </div>
+              <div className="mt-2 text-center text-[11px] font-mono uppercase tracking-wider text-primary/80">
+                Growth Monster says hi 👋
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Deliverables Grid */}
+        <RoadmapDeliverablesSection />
+
+        {/* Goal Builder Workshop */}
+        <section id="workshop" className="scroll-mt-24">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider mb-3">
+              <Compass className="w-3.5 h-3.5" />
+              The 90-Day Goal Builder
+            </div>
+            <h2 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight">
+              Review → 3 Goals → Actions &amp; KPIs
             </h2>
-            <p className="text-muted-foreground text-sm md:text-base">
-              A comprehensive blueprint constructed around the 5 foundational
-              pillars of Growth Monster.
+            <p className="text-sm md:text-base text-muted-foreground mt-2">
+              Work top to bottom. Your inputs save to this browser so you can
+              return anytime.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Compass,
-                title: "1. Strategy & Reality Mapping",
-                desc: "Calculate your exact CPL, offer unit economics, and diagnostic positioning to eliminate marketing guesswork.",
-              },
-              {
-                icon: Magnet,
-                title: "2. Marketing & Inbound Assets",
-                desc: "EPIC Ad Copy frameworks, subconscious pattern-interrupt hooks, and high-converting funnel blueprints.",
-              },
-              {
-                icon: Handshake,
-                title: "3. CLOSER Conversion Scripts",
-                desc: "Diagnostic discovery call frameworks, objections handling vaults, and low-friction closing structures.",
-              },
-              {
-                icon: Cpu,
-                title: "4. Turnkey CRM Workflows",
-                desc: "Sub-2-minute speed-to-lead follow-up loops, calendar booking flows, and multi-channel pipeline tracking.",
-              },
-              {
-                icon: Users,
-                title: "5. In-House SOP & Team Vault",
-                desc: "Plug-and-play procedures for your VA or sales team so the system operates completely hands-free.",
-              },
-              {
-                icon: Zap,
-                title: "6. KPI & Accountable Metrics",
-                desc: "Mathematical scorecards measuring opt-in rates, CPL, show-up rates, and sales pipeline velocity.",
-              },
-            ].map((card, i) => (
-              <div
-                key={i}
-                className="p-6 rounded-2xl bg-card border border-border/50 hover:border-primary/40 hover:shadow-lg transition-all duration-300 group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  <card.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-lg font-bold text-foreground mb-2">
-                  {card.title}
-                </h3>
-                <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                  {card.desc}
-                </p>
+          <div className="space-y-10">
+            <RoadmapReviewStep
+              activePillar={activePillar}
+              setActivePillar={setActivePillar}
+              strategyNotes={strategyNotes}
+              setStrategyNotes={setStrategyNotes}
+              systemsNotes={systemsNotes}
+              setSystemsNotes={setSystemsNotes}
+              teamNotes={teamNotes}
+              setTeamNotes={setTeamNotes}
+              pillarsReviewedCount={pillarsReviewedCount}
+              persistState={persistState}
+            />
+
+            <RoadmapGoalsStep
+              goals={goals}
+              setGoals={setGoals}
+              goalsDefinedCount={goalsDefinedCount}
+              persistState={persistState}
+              handleReset={handleReset}
+              handleManualSave={handleManualSave}
+            />
+
+            <RoadmapExportSync
+              strategyNotes={strategyNotes}
+              systemsNotes={systemsNotes}
+              teamNotes={teamNotes}
+              goals={goals}
+              sheetSyncUrl={sheetSyncUrl}
+              setSheetSyncUrl={setSheetSyncUrl}
+              persistState={persistState}
+            />
+
+            <div className="rounded-3xl border border-primary/30 bg-primary/5 p-6 md:p-8 text-center space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
+                <Target className="w-3.5 h-3.5" />
+                Your 90-Day Growth Blueprint
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Timeline Section */}
-      <RoadmapTimelineSection
-        phases={PHASES}
-        selectedPhase={selectedPhase}
-        setSelectedPhase={setSelectedPhase}
-        onOpenOptin={() => setIsOpen(true)}
-      />
-
-      {/* Bottom CTA Section */}
-      <section className="py-20 border-b border-border/40 relative overflow-hidden bg-card">
-        <div className="container mx-auto px-4 max-w-4xl text-center space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
-            <BookOpen className="w-3.5 h-3.5" />
-            Free Download
-          </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-foreground tracking-tight">
-            Ready to Install Your 90-Day Growth Engine?
-          </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Get instant access to the PDF blueprint and map out your next 90
-            days with total strategic clarity.
-          </p>
-          <div>
-            <Button
-              size="lg"
-              onClick={() => setIsOpen(true)}
-              className="rounded-full text-base px-10 py-6 font-bold shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all cursor-pointer"
-            >
-              <Download className="w-5 h-5 mr-2" />
-              Download The Free Roadmap
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Modal / Dialog Opt-in */}
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-lg bg-card border-border p-6 md:p-8 rounded-3xl">
-          <DialogHeader className="text-left space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold w-fit border border-primary/20">
-              <Zap className="w-3.5 h-3.5" /> Instant PDF Delivery
-            </div>
-            <DialogTitle className="text-2xl font-extrabold text-foreground">
-              Download The 90-Day Growth Roadmap
-            </DialogTitle>
-            <DialogDescription className="text-xs md:text-sm text-muted-foreground">
-              Enter your details below to instantly access the PDF blueprint and
-              book your optional diagnostic session.
-            </DialogDescription>
-          </DialogHeader>
-
-          {isSubmitted ? (
-            <div className="py-8 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center mx-auto text-primary animate-bounce">
-                <CheckCircle2 className="w-10 h-10" />
-              </div>
-              <h3 className="text-xl font-bold text-foreground">
-                Roadmap Unlocked!
+              <h3 className="text-2xl font-bold font-display text-foreground">
+                {3 - goalsDefinedCount === 0
+                  ? "All 3 Goals Defined!"
+                  : `${3 - goalsDefinedCount} Goals To Go`}
               </h3>
-              <p className="text-xs text-muted-foreground max-w-xs mx-auto">
-                Redirecting you to schedule your optional 90-day strategy
-                session...
+              <p className="text-xs md:text-sm text-muted-foreground max-w-xl mx-auto">
+                {3 - goalsDefinedCount === 0
+                  ? "Your 90-day execution framework is locked in. Export to Markdown, download as CSV, or sync directly into your spreadsheets."
+                  : "Finish defining all three goals above, then sync them into your Growth Tracking Spreadsheet and 32-Point Campaign Checklist."}
               </p>
+              <div className="flex items-center justify-center gap-4 text-xs font-mono text-primary font-semibold pt-2">
+                <span>{pillarsReviewedCount}/3 pillars reviewed</span>
+                <span>•</span>
+                <span>{goalsDefinedCount}/3 goals defined</span>
+              </div>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 pt-2">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="first_name" className="text-xs font-medium">
-                    First Name *
-                  </Label>
-                  <Input
-                    id="first_name"
-                    placeholder="e.g. John"
-                    {...register("first_name", { required: true })}
-                    className="rounded-xl bg-background border-border text-xs"
-                  />
-                  {errors.first_name && (
-                    <span className="text-[10px] text-destructive">
-                      Required
+          </div>
+        </section>
+
+        {/* AI Gem */}
+        <section className="rounded-3xl border border-border bg-card p-6 md:p-10 shadow-xl space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
+            <Bot className="w-3.5 h-3.5" />
+            AI Growth Coach
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <h2 className="text-2xl md:text-3xl font-extrabold font-display text-foreground tracking-tight">
+                Meet Your 90 Day Growth Roadmap AI Gem
+              </h2>
+              <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
+                A custom AI trained on the Growth Monster framework. Paste your
+                Strategy, Systems &amp; Team notes and your 3 goals — it
+                pressure-tests them, suggests sharper actions, and flags the
+                KPIs you're missing. Think of it as a growth strategist on call,
+                24/7.
+              </p>
+              <div className="pt-2">
+                <a
+                  href="https://gemini.google.com/gem/13cM05V-0Sq0D8AkARF0gLE853ceWYBLM?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-xs hover:opacity-95 transition-all shadow-lg shadow-primary/25 cursor-pointer"
+                >
+                  <Bot className="w-4 h-4" />
+                  <span>Open the AI Gem</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <span className="block mt-2 text-[11px] text-muted-foreground">
+                  Opens in a new tab · Free with your Google account
+                </span>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-secondary/40 p-5 space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold font-display text-foreground">
+                      Growth Roadmap Gem
+                    </h4>
+                    <span className="text-[10px] font-mono text-muted-foreground">
+                      Trained on Strategy · Systems · Culture
                     </span>
-                  )}
+                  </div>
                 </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="last_name" className="text-xs font-medium">
-                    Last Name *
-                  </Label>
-                  <Input
-                    id="last_name"
-                    placeholder="e.g. Smith"
-                    {...register("last_name", { required: true })}
-                    className="rounded-xl bg-background border-border text-xs"
-                  />
-                  {errors.last_name && (
-                    <span className="text-[10px] text-destructive">
-                      Required
+                <div className="space-y-2 text-xs text-foreground/90 pt-2 border-t border-border">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>Stress-test your 3 goals for realism</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>Generate missing actions &amp; KPIs</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>
+                      Spot gaps in your Strategy / Systems / Team review
                     </span>
-                  )}
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="email" className="text-xs font-medium">
-                  Business Email *
-                </Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="john@company.com"
-                  {...register("email", { required: true })}
-                  className="rounded-xl bg-background border-border text-xs"
-                />
-                {errors.email && (
-                  <span className="text-[10px] text-destructive">
-                    Valid email required
-                  </span>
-                )}
-              </div>
+        {/* Upgrade Banner */}
+        <section className="rounded-3xl border border-primary/40 bg-gradient-to-b from-card via-card to-background p-8 md:p-12 text-center space-y-5 relative overflow-hidden shadow-2xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            Want the software + support to execute this?
+          </div>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="phone" className="text-xs font-medium">
-                  Phone Number *
-                </Label>
-                <Input
-                  id="phone"
-                  type="tel"
-                  placeholder="+61 400 000 000"
-                  {...register("phone", { required: true })}
-                  className="rounded-xl bg-background border-border text-xs"
-                />
-                {errors.phone && (
-                  <span className="text-[10px] text-destructive">Required</span>
-                )}
-              </div>
+          <h3 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight max-w-2xl mx-auto">
+            Upgrade to the VIP Accelerator Membership
+          </h3>
 
-              <div className="space-y-1.5">
-                <Label htmlFor="organization" className="text-xs font-medium">
-                  Company / Agency Name
-                </Label>
-                <Input
-                  id="organization"
-                  placeholder="Acme Growth Co."
-                  {...register("organization")}
-                  className="rounded-xl bg-background border-border text-xs"
-                />
-              </div>
+          <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            $197/mo adds the Learning Hub, Process &amp; Template Library,
+            Support Portal, and all-in-one growth automation software to run
+            this roadmap month after month.
+          </p>
 
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full rounded-xl py-5 font-bold text-sm shadow-md shadow-primary/20 cursor-pointer mt-2"
-              >
-                {isSubmitting ? (
-                  "Sending Download..."
-                ) : (
-                  <>
-                    Access 90-Day Roadmap{" "}
-                    <ArrowRight className="w-4 h-4 ml-1.5" />
-                  </>
-                )}
-              </Button>
+          <div className="pt-2">
+            <a
+              href="/accelerator"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-95 transition-all shadow-xl shadow-primary/25 cursor-pointer"
+            >
+              <span>Explore VIP Accelerator</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+      </main>
 
-              <div className="flex items-center justify-center gap-2 pt-1 text-[11px] text-muted-foreground">
-                <Lock className="w-3 h-3 text-primary" />
-                <span>Your information is 100% private and protected.</span>
-              </div>
-            </form>
-          )}
-        </DialogContent>
-      </Dialog>
+      {/* Footer */}
+      <footer className="border-t border-border/70 py-8 bg-background/80 text-xs text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <strong className="text-foreground">Growth Monster</strong>
+            <span>•</span>
+            <a
+              href="https://growthmonster.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              growthmonster.org
+            </a>
+          </div>
+          <div>
+            © {new Date().getFullYear()} Growth Monster. All rights reserved.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
 
-export default RoadmapPage;
+export default Roadmap;
