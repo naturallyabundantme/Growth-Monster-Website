@@ -97,6 +97,22 @@ const BONUSES: Deliverable[] = [
     desc: "A complete visual process map showing the end-to-end growth engine — strategy, systems, and culture wired together in one shareable blueprint.",
     url: "https://go.mygrowth.monster/vpm",
   },
+  {
+    title: "60-Minute Plan Session Process Breakdown (SOP)",
+    subtitle: "Bonus · Session SOP",
+    tag: "Google Doc",
+    icon: ListChecks,
+    desc: "The step-by-step standard operating procedure for running a focused 60-minute planning session that produces your 90-day roadmap.",
+    url: "https://docs.google.com/document/d/1EgwHfaUsYNp7rcWEXfxm5XYsAigD1KhfjHvwpMBHIFA/copy",
+  },
+  {
+    title: "Example Guide for the 90-Day Roadmap",
+    subtitle: "Bonus · Worked Example",
+    tag: "Google Doc",
+    icon: Compass,
+    desc: "A fully worked example roadmap showing how the framework comes together — use it as a reference template when building your own.",
+    url: "https://docs.google.com/document/d/1bqK4u-Fqld_kmA4N8-2xLvfBX2-B7s0iToTCKjeoA7Q/copy",
+  },
 ];
 
 const DeliverableCard: React.FC<{ item: Deliverable }> = ({ item }) => (
