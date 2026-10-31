@@ -105,9 +105,8 @@ const AcceleratorOptin = () => {
         <div className="absolute inset-0 bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_20%,hsl(var(--primary)/0.12),transparent)] pointer-events-none"></div>
 
         <div className="container max-w-4xl mx-auto text-center relative z-10 space-y-8">
-          {/* Eyebrow Target Audience */}
           <div className="inline-block px-5 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-display font-bold text-sm md:text-base uppercase tracking-wider">
-            FOR RELATIONSHIP, LIFE, AND EXECUTIVE COACHES
+            FOR SERVICE-BASED BUSINESSES
           </div>
 
           {/* Core Guarantee Headline */}
