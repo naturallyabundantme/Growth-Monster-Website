@@ -9,6 +9,40 @@ import {
 import { toast } from "sonner";
 import { GoalItem } from "./RoadmapGoalsStep";
 
+const APPS_SCRIPT_CODE = `function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Roadmap")
+      || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const data = JSON.parse(e.postData.contents);
+    const goals = data.goals || [];
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Timestamp","Strategy","Systems","Team","Goal #","Statement","Owner","Due","Actions","KPIs"]);
+    }
+
+    goals.forEach((goal, i) => {
+      sheet.appendRow([
+        data.timestamp || new Date().toISOString(),
+        data.strategyNotes || "",
+        data.systemsNotes || "",
+        data.teamNotes || "",
+        i + 1,
+        goal.statement || "",
+        goal.owner || "",
+        goal.due || "",
+        (goal.actions || []).filter(a => a && a.trim()).join(" | "),
+        goal.kpis || ""
+      ]);
+    });
+
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
 interface ExportSyncProps {
   strategyNotes: string;
   systemsNotes: string;
@@ -293,26 +327,68 @@ ${g.kpis.trim() || "None specified"}
             onClick={() => setShowHowToSync(!showHowToSync)}
             className="inline-flex items-center justify-between w-full text-xs font-semibold text-primary hover:underline cursor-pointer"
           >
-            <span>How to connect your Google Sheet</span>
+            <span>How to connect your Google Sheet (5 steps)</span>
             <ChevronDown
               className={`w-4 h-4 transition-transform ${showHowToSync ? "rotate-180" : ""}`}
             />
           </button>
           {showHowToSync && (
-            <div className="mt-2 text-[11px] text-muted-foreground space-y-1 bg-muted/50 p-3 rounded-xl border border-border">
-              <p>1. Open your master tracking Google Sheet</p>
-              <p>
-                2. Go to <em>Extensions → Apps Script</em>
-              </p>
-              <p>
-                3. Create a <code>doPost(e)</code> handler that appends rows to
-                your sheet
-              </p>
-              <p>
-                4. Deploy as <em>Web App</em> with access set to "Anyone"
-              </p>
-              <p>
-                5. Paste the deployment web app URL above and click Sync Now
+            <div className="mt-3 text-[11px] text-muted-foreground space-y-3 bg-muted/50 p-4 rounded-xl border border-border">
+              <div className="flex gap-2">
+                <span className="font-bold text-primary shrink-0">1.</span>
+                <span>Open your master tracking Google Sheet</span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold text-primary shrink-0">2.</span>
+                <span>
+                  Go to <em>Extensions → Apps Script</em>
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold text-primary shrink-0">3.</span>
+                <span>
+                  Delete any code in the editor, then paste the ready-made code
+                  below (click the button to copy it)
+                </span>
+              </div>
+              <div className="rounded-lg border border-border bg-background p-3">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
+                    Code.gs
+                  </span>
+                  <button
+                    onClick={() => {
+                      navigator.clipboard.writeText(APPS_SCRIPT_CODE);
+                      toast.success("Apps Script code copied!");
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-primary/10 border border-primary/30 text-primary text-[10px] font-bold hover:bg-primary/20 transition-colors cursor-pointer"
+                  >
+                    <Copy className="w-3 h-3" />
+                    Copy code
+                  </button>
+                </div>
+                <pre className="text-[10px] leading-relaxed text-muted-foreground overflow-x-auto whitespace-pre font-mono">
+                  {APPS_SCRIPT_CODE}
+                </pre>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold text-primary shrink-0">4.</span>
+                <span>
+                  Click <em>Deploy → New deployment → Web app</em>, set "Who has
+                  access" to <strong>Anyone</strong>, then copy the
+                  <em> /exec</em> URL
+                </span>
+              </div>
+              <div className="flex gap-2">
+                <span className="font-bold text-primary shrink-0">5.</span>
+                <span>
+                  Paste that URL in the field above and click{" "}
+                  <strong>Sync Now</strong>
+                </span>
+              </div>
+              <p className="pt-2 text-[10px] text-muted-foreground border-t border-border">
+                No coding needed — just copy, paste, and deploy. The script
+                appends a row for each of your 3 goals every time you sync.
               </p>
             </div>
           )}
