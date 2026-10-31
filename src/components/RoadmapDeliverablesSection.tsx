@@ -107,7 +107,7 @@ export const RoadmapDeliverablesSection: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-secondary text-foreground text-[10px] font-mono font-bold border border-border shrink-0">
+              <span className="px-2.5 py-1 rounded-full bg-muted text-muted-foreground text-[10px] font-mono font-bold border border-border shrink-0">
                 {item.tag}
               </span>
             </div>

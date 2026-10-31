@@ -131,7 +131,7 @@ export const RoadmapReviewStep: React.FC<ReviewStepProps> = ({
               className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isActive
                   ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                  : "bg-secondary border border-border text-muted-foreground hover:text-foreground"
+                  : "bg-muted border border-border text-muted-foreground hover:text-foreground"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -161,7 +161,7 @@ export const RoadmapReviewStep: React.FC<ReviewStepProps> = ({
             {activePillarObj.questions.map((q, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2.5 p-3 rounded-xl bg-secondary/50 border border-border text-xs text-foreground/90"
+                className="flex items-start gap-2.5 p-3 rounded-xl bg-muted/50 border border-border text-xs text-foreground/90"
               >
                 <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                 <span>{q}</span>
@@ -179,7 +179,7 @@ export const RoadmapReviewStep: React.FC<ReviewStepProps> = ({
             onChange={(e) => setCurrentNotes(e.target.value)}
             placeholder={activePillarObj.placeholder}
             rows={9}
-            className="w-full px-4 py-3 rounded-2xl bg-secondary/60 border border-border text-sm text-foreground leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary resize-y"
+            className="w-full px-4 py-3 rounded-2xl bg-muted/60 border border-border text-sm text-foreground leading-relaxed focus:outline-none focus:ring-2 focus:ring-primary resize-y"
           />
           <p className="text-[11px] text-muted-foreground mt-1.5">
             Saved locally in your browser as you work. Click "Save Workspace"

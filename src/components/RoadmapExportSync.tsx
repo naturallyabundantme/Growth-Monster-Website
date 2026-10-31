@@ -206,7 +206,7 @@ ${g.kpis.trim() || "None specified"}
           <div className="flex flex-wrap items-center gap-2 mb-4">
             <button
               onClick={handleCopyMarkdown}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-secondary border border-border text-xs font-semibold hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted border border-border text-xs font-semibold hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer"
             >
               {copied ? (
                 <Check className="w-3.5 h-3.5 text-primary" />
@@ -217,7 +217,7 @@ ${g.kpis.trim() || "None specified"}
             </button>
             <button
               onClick={handleDownloadMarkdown}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-secondary border border-border text-xs font-semibold hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-muted border border-border text-xs font-semibold hover:text-foreground hover:border-primary/40 transition-colors cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               .md File
@@ -279,7 +279,7 @@ ${g.kpis.trim() || "None specified"}
                 setSheetSyncUrl(e.target.value);
                 persistState({ sheetSyncUrl: e.target.value });
               }}
-              className="w-full px-3 py-2 rounded-xl bg-secondary border border-border text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-mono"
+              className="w-full px-3 py-2 rounded-xl bg-muted border border-border text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-mono"
             />
             <p className="text-[11px] text-muted-foreground">
               Add your sync URL to enable one-click sync — or use the .csv
@@ -299,7 +299,7 @@ ${g.kpis.trim() || "None specified"}
             />
           </button>
           {showHowToSync && (
-            <div className="mt-2 text-[11px] text-muted-foreground space-y-1 bg-secondary/50 p-3 rounded-xl border border-border">
+            <div className="mt-2 text-[11px] text-muted-foreground space-y-1 bg-muted/50 p-3 rounded-xl border border-border">
               <p>1. Open your master tracking Google Sheet</p>
               <p>
                 2. Go to <em>Extensions → Apps Script</em>

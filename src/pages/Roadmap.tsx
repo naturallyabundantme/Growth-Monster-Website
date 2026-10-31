@@ -128,7 +128,7 @@ const Roadmap = () => {
               <span className="font-extrabold font-display text-lg tracking-tight text-foreground">
                 Growth<span className="text-primary">Monster</span>
               </span>
-              <span className="hidden sm:inline-block ml-2 text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-secondary text-muted-foreground border border-border">
+              <span className="hidden sm:inline-block ml-2 text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border">
                 Roadmap Workspace
               </span>
             </div>
@@ -189,7 +189,7 @@ const Roadmap = () => {
               </a>
               <a
                 href="#deliverables"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-secondary hover:bg-secondary/80 border border-border text-foreground font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-muted hover:bg-muted/80 border border-border text-foreground font-semibold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 Grab my deliverables
@@ -328,7 +328,7 @@ const Roadmap = () => {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-secondary/40 p-5 space-y-3">
+              <div className="rounded-2xl border border-border bg-muted/40 p-5 space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
                     <Sparkles className="w-5 h-5" />

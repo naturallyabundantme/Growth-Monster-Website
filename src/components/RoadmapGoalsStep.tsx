@@ -100,7 +100,7 @@ export const RoadmapGoalsStep: React.FC<GoalsStepProps> = ({
           return (
             <div
               key={goal.id}
-              className="rounded-2xl border border-border bg-secondary/40 p-5 md:p-6"
+              className="rounded-2xl border border-border bg-muted/40 p-5 md:p-6"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="inline-flex items-center gap-2">
@@ -228,7 +228,7 @@ export const RoadmapGoalsStep: React.FC<GoalsStepProps> = ({
         })}
       </div>
 
-      <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-secondary/60 border border-border">
+      <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-muted/60 border border-border">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Save className="w-4 h-4 text-primary" />
           <span>
@@ -238,7 +238,7 @@ export const RoadmapGoalsStep: React.FC<GoalsStepProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border text-muted-foreground text-xs font-semibold hover:text-foreground hover:bg-secondary transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-border text-muted-foreground text-xs font-semibold hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
