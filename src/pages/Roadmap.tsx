@@ -108,7 +108,6 @@ const Roadmap = () => {
         <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
         <span>
           <strong>Access Granted</strong> — Your 90-Day Growth Roadmap
-          fulfilment area is live
         </span>
       </div>
 
@@ -158,7 +157,7 @@ const Roadmap = () => {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
         {/* Hero */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-8 text-center lg:text-left max-w-3xl">
+          <div className="lg:col-span-12 text-center lg:text-left max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold mb-5">
               <Sparkles className="w-3.5 h-3.5" />
               Welcome to your 90 Day Growth Roadmap
@@ -194,23 +193,6 @@ const Roadmap = () => {
                 <Download className="w-4 h-4" />
                 Grab my deliverables
               </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-4 flex justify-center">
-            <div className="relative w-64 sm:w-72 md:w-80">
-              <div className="absolute inset-0 -z-10 bg-primary/20 rounded-full blur-3xl scale-95" />
-              <div className="relative inline-block w-full h-auto">
-                <img
-                  src="https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png"
-                  alt="Growth Monster mascot"
-                  className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_15px_30px_rgba(0,0,0,0.35)] animate-float"
-                  loading="eager"
-                />
-              </div>
-              <div className="mt-2 text-center text-[11px] font-mono uppercase tracking-wider text-primary/80">
-                Growth Monster says hi 👋
-              </div>
             </div>
           </div>
         </section>
