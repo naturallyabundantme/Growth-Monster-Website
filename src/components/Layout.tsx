@@ -57,6 +57,29 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
+                Consulting Services <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuItem asChild>
+                  <a href="/accelerator-optin" className="cursor-pointer">
+                    Accelerator
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href="#consulting" className="cursor-pointer">
+                    Consulting
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href="#partnership" className="cursor-pointer">
+                    Partnership
+                  </a>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
                 Agency Services <ChevronDown className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
@@ -83,29 +106,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <DropdownMenuItem asChild>
                   <a href="#addons-social" className="cursor-pointer">
                     Add-On: Social Media
-                  </a>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
-                Consulting Services <ChevronDown className="h-4 w-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56">
-                <DropdownMenuItem asChild>
-                  <a href="/accelerator-optin" className="cursor-pointer">
-                    Accelerator
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="#consulting" className="cursor-pointer">
-                    Consulting
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="#partnership" className="cursor-pointer">
-                    Partnership
                   </a>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -212,6 +212,36 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
                 <div className="flex flex-col gap-2">
                   <span className="text-lg font-medium text-foreground">
+                    Consulting Services
+                  </span>
+                  <SheetClose asChild>
+                    <a
+                      href="/accelerator-optin"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Accelerator
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href="#consulting"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Consulting
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href="#partnership"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Partnership
+                    </a>
+                  </SheetClose>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-lg font-medium text-foreground">
                     Agency Services
                   </span>
                   <SheetClose asChild>
@@ -252,36 +282,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Add-On: Social Media
-                    </a>
-                  </SheetClose>
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <span className="text-lg font-medium text-foreground">
-                    Consulting Services
-                  </span>
-                  <SheetClose asChild>
-                    <a
-                      href="/accelerator-optin"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Accelerator
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="#consulting"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Consulting
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="#partnership"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Partnership
                     </a>
                   </SheetClose>
                 </div>
