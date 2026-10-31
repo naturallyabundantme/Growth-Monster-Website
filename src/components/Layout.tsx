@@ -61,11 +61,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
-                  <a href="/accelerator" className="cursor-pointer">
-                    Accelerator
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
                   <a href="#packages-meta" className="cursor-pointer">
                     Meta Ads
                   </a>
@@ -93,18 +88,28 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <a
-              href="#partnership"
-              className="transition-colors hover:text-primary text-muted-foreground"
-            >
-              Partnership
-            </a>
-            <a
-              href="#consulting"
-              className="transition-colors hover:text-primary text-muted-foreground"
-            >
-              Consulting
-            </a>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
+                Consulting Services <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuItem asChild>
+                  <a href="/accelerator" className="cursor-pointer">
+                    Accelerator
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href="#consulting" className="cursor-pointer">
+                    Consulting
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a href="#partnership" className="cursor-pointer">
+                    Partnership
+                  </a>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <a
               href="#testimonials"
               className="transition-colors hover:text-primary text-muted-foreground"
@@ -207,16 +212,8 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
                 <div className="flex flex-col gap-2">
                   <span className="text-lg font-medium text-foreground">
-                    Services
+                    Agency Services
                   </span>
-                  <SheetClose asChild>
-                    <a
-                      href="/accelerator"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Accelerator
-                    </a>
-                  </SheetClose>
                   <SheetClose asChild>
                     <a
                       href="#packages-meta"
@@ -259,22 +256,35 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                 </div>
 
-                <SheetClose asChild>
-                  <a
-                    href="#partnership"
-                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                  >
-                    Partnership
-                  </a>
-                </SheetClose>
-                <SheetClose asChild>
-                  <a
-                    href="#consulting"
-                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                  >
-                    Consulting
-                  </a>
-                </SheetClose>
+                <div className="flex flex-col gap-2">
+                  <span className="text-lg font-medium text-foreground">
+                    Consulting Services
+                  </span>
+                  <SheetClose asChild>
+                    <a
+                      href="/accelerator"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Accelerator
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href="#consulting"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Consulting
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href="#partnership"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Partnership
+                    </a>
+                  </SheetClose>
+                </div>
 
                 <SheetClose asChild>
                   <a
