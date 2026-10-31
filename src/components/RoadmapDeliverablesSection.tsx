@@ -23,32 +23,16 @@ interface Deliverable {
 
 const STEPS: Deliverable[] = [
   {
-    title: "Goal Setting & KPIs Master Sheet",
-    subtitle: "Step 1 · Set Your 90-Day Targets",
-    tag: "Google Sheets",
-    icon: Gauge,
-    desc: "Calculate the exact daily inputs, deal volume, and revenue targets required for your 90-day growth sprint.",
-    url: "https://docs.google.com/spreadsheets/d/1QhcZqGzhK2ETW34H8quV6iHKZDxUtMufecXF9NZCDRk/copy",
-  },
-  {
     title: "90-Day Growth Roadmap Master File",
-    subtitle: "Step 2 · Map Your Growth Roadmap",
+    subtitle: "Step 1 · Visual Breakdown",
     tag: "Google Drive",
     icon: Layers,
     desc: "The complete visual blueprint and execution roadmap for scaling across Strategy, Systems & Culture.",
     url: "https://drive.google.com/file/d/1Eiz4c_paSR_qoqVN2xEZvk9M3sjJSjsz/view?usp=drive_link",
   },
   {
-    title: "Daily Input & Activity Tracker",
-    subtitle: "Step 3 · Track Daily Execution",
-    tag: "Google Sheets",
-    icon: FileSpreadsheet,
-    desc: "Log outbound dials, qualified leads, sales calls held, and daily revenue to keep your sprint on track.",
-    url: "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy",
-  },
-  {
     title: "60-Minute Plan Session Process Breakdown (SOP)",
-    subtitle: "Step 4 · Run Your Planning Session",
+    subtitle: "Step 2 · Run Your Planning Session",
     tag: "Google Doc",
     icon: ListChecks,
     desc: "The step-by-step standard operating procedure for running a focused 60-minute planning session that produces your 90-day roadmap.",
@@ -56,11 +40,27 @@ const STEPS: Deliverable[] = [
   },
   {
     title: "Example Guide for the 90-Day Roadmap",
-    subtitle: "Step 5 · See It Worked Out",
+    subtitle: "Step 3 · See It Worked Out",
     tag: "Google Doc",
     icon: Compass,
     desc: "A fully worked example roadmap showing how the framework comes together — use it as a reference template when building your own.",
     url: "https://docs.google.com/document/d/1bqK4u-Fqld_kmA4N8-2xLvfBX2-B7s0iToTCKjeoA7Q/copy",
+  },
+  {
+    title: "Goal Setting & KPIs Master Sheet",
+    subtitle: "Step 4 · Set Your 90-Day Targets",
+    tag: "Google Sheets",
+    icon: Gauge,
+    desc: "Calculate the exact daily inputs, deal volume, and revenue targets required for your 90-day growth sprint.",
+    url: "https://docs.google.com/spreadsheets/d/1QhcZqGzhK2ETW34H8quV6iHKZDxUtMufecXF9NZCDRk/copy",
+  },
+  {
+    title: "Daily Input & Activity Tracker",
+    subtitle: "Step 5 · Track Daily Execution",
+    tag: "Google Sheets",
+    icon: FileSpreadsheet,
+    desc: "Log outbound dials, qualified leads, sales calls held, and daily revenue to keep your sprint on track.",
+    url: "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy",
   },
 ];
 
@@ -234,7 +234,7 @@ export const RoadmapDeliverablesSection: React.FC = () => {
             <Gift className="w-4 h-4" />
           </span>
           <h3 className="text-xl md:text-2xl font-extrabold font-display text-foreground tracking-tight">
-            Bonuses — Between Your 90-Day Sprints
+            Bonuses
           </h3>
         </div>
 
