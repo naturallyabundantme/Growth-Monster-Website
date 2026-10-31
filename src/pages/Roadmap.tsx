@@ -1,5 +1,12 @@
 import React, { useState, useEffect } from "react";
-import { Sparkles, Download, ArrowRight, Compass, Target } from "lucide-react";
+import {
+  Sparkles,
+  Download,
+  ArrowRight,
+  Compass,
+  Target,
+  Bookmark,
+} from "lucide-react";
 import { toast } from "sonner";
 import { RoadmapDeliverablesSection } from "@/components/RoadmapDeliverablesSection";
 import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
@@ -23,6 +30,24 @@ const DEFAULT_GOALS: GoalItem[] = [
 
 const STORAGE_KEY = "gm_roadmap_workspace_v2";
 
+const encodeState = (state: WorkspaceState): string => {
+  try {
+    return btoa(encodeURIComponent(JSON.stringify(state)));
+  } catch {
+    return "";
+  }
+};
+
+const decodeState = (hash: string): WorkspaceState | null => {
+  try {
+    const h = hash.replace(/^#/, "").trim();
+    if (!h) return null;
+    return JSON.parse(decodeURIComponent(atob(h))) as WorkspaceState;
+  } catch {
+    return null;
+  }
+};
+
 const Roadmap = () => {
   const [activePillar, setActivePillar] = useState<
     "strategy" | "systems" | "team"
@@ -35,6 +60,17 @@ const Roadmap = () => {
 
   useEffect(() => {
     try {
+      // A bookmarked URL (state in the hash) takes priority over localStorage.
+      const hashState = decodeState(window.location.hash);
+      if (hashState) {
+        setStrategyNotes(hashState.strategyNotes ?? "");
+        setSystemsNotes(hashState.systemsNotes ?? "");
+        setTeamNotes(hashState.teamNotes ?? "");
+        if (hashState.goals && hashState.goals.length === 3)
+          setGoals(hashState.goals);
+        setSheetSyncUrl(hashState.sheetSyncUrl ?? "");
+        return;
+      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed: WorkspaceState = JSON.parse(saved);
@@ -79,7 +115,33 @@ const Roadmap = () => {
       setTeamNotes("");
       setGoals(DEFAULT_GOALS);
       localStorage.removeItem(STORAGE_KEY);
+      window.location.hash = "";
       toast.info("Workspace has been reset.");
+    }
+  };
+
+  const handleSaveBookmark = () => {
+    const encoded = encodeState({
+      strategyNotes,
+      systemsNotes,
+      teamNotes,
+      goals,
+      sheetSyncUrl,
+    });
+    if (!encoded) {
+      toast.error("Could not build a bookmark from the current state.");
+      return;
+    }
+    window.location.hash = encoded;
+    try {
+      navigator.clipboard?.writeText(window.location.href);
+      toast.success(
+        "Bookmark saved! This URL now holds your exact state — copy it or press Ctrl/Cmd+D to bookmark and return any time.",
+      );
+    } catch {
+      toast.success(
+        "Bookmark saved to this URL — copy or bookmark it to return to this exact state.",
+      );
     }
   };
 
@@ -105,7 +167,7 @@ const Roadmap = () => {
 
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
           <nav className="flex items-center gap-3 sm:gap-6 md:gap-10 text-sm sm:text-base font-bold">
             <a
               href="#deliverables"
@@ -123,6 +185,15 @@ const Roadmap = () => {
               Goal Builder
             </a>
           </nav>
+          <button
+            type="button"
+            onClick={handleSaveBookmark}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 border border-primary/30 text-primary text-xs sm:text-sm font-bold hover:bg-primary/20 transition-colors cursor-pointer shrink-0"
+            aria-label="Save current workspace as a bookmarkable URL"
+          >
+            <Bookmark className="w-4 h-4" />
+            <span className="hidden sm:inline">Save as Bookmark</span>
+          </button>
         </div>
       </header>
 
