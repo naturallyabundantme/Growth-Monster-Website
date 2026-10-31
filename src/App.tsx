@@ -7,6 +7,7 @@ import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
 import Accelerator from "./pages/Accelerator";
 import AcceleratorOptin from "./pages/AcceleratorOptin";
+import RoadmapOptin from "./pages/RoadmapOptin";
 import Roadmap from "./pages/Roadmap";
 import NotFound from "./pages/NotFound";
 
@@ -36,6 +37,7 @@ const App = () => (
             }
           />
           <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
+          <Route path="/roadmap-optin" element={<RoadmapOptin />} />
           <Route
             path="/roadmap"
             element={

@@ -54,7 +54,7 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href="/roadmap"
+                    href="/roadmap-optin"
                     className="hover:text-primary transition-colors"
                   >
                     90 Day Roadmap
