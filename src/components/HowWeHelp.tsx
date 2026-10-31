@@ -99,15 +99,6 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href="/accelerator"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Accelerator
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-primary" />{" "}
-                  <a
                     href="#saas"
                     className="hover:text-primary transition-colors"
                   >
@@ -142,19 +133,10 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4" />{" "}
                   <a
-                    href="#consulting"
+                    href="/accelerator"
                     className="hover:text-white transition-colors"
                   >
-                    Acquisition Systems
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4" />{" "}
-                  <a
-                    href="#consulting"
-                    className="hover:text-white transition-colors"
-                  >
-                    Hire a Consultant
+                    Accelerator
                   </a>
                 </li>
               </ul>
@@ -162,7 +144,7 @@ export const HowWeHelp = () => {
                 className="w-full rounded-full bg-white text-primary hover:bg-white/90"
                 asChild
               >
-                <a href="#consulting">Consult Now</a>
+                <a href="/accelerator">Get Started</a>
               </Button>
             </CardContent>
           </Card>
@@ -188,18 +170,9 @@ export const HowWeHelp = () => {
                     Agency Services
                   </a>
                 </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-primary" />{" "}
-                  <a
-                    href="#partnership"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Partnership Program
-                  </a>
-                </li>
               </ul>
               <Button className="w-full rounded-full" variant="outline" asChild>
-                <a href="#partnership">Partner With Us</a>
+                <a href="#packages">View Packages</a>
               </Button>
             </CardContent>
           </Card>
