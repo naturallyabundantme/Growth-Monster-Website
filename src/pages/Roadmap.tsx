@@ -184,6 +184,15 @@ const Roadmap = () => {
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={handleSaveBookmark}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-secondary text-secondary-foreground border border-secondary text-xs sm:text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer shrink-0"
+            aria-label="Save current workspace as a bookmarkable URL so you can always come back"
+          >
+            <Bookmark className="w-4 h-4" />
+            <span className="hidden sm:inline">Save as Bookmark</span>
+          </button>
           <nav className="flex items-center gap-3 sm:gap-6 md:gap-10 text-sm sm:text-base font-bold">
             <a
               href="#deliverables"
@@ -201,15 +210,6 @@ const Roadmap = () => {
               Goal Builder
             </a>
           </nav>
-          <button
-            type="button"
-            onClick={handleSaveBookmark}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary/10 border border-primary/30 text-primary text-xs sm:text-sm font-bold hover:bg-primary/20 transition-colors cursor-pointer shrink-0"
-            aria-label="Save current workspace as a bookmarkable URL"
-          >
-            <Bookmark className="w-4 h-4" />
-            <span className="hidden sm:inline">Save as Bookmark</span>
-          </button>
         </div>
       </header>
 
