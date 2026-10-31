@@ -46,6 +46,22 @@ const STEPS: Deliverable[] = [
     desc: "Log outbound dials, qualified leads, sales calls held, and daily revenue to keep your sprint on track.",
     url: "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy",
   },
+  {
+    title: "60-Minute Plan Session Process Breakdown (SOP)",
+    subtitle: "Step 4 · Run Your Planning Session",
+    tag: "Google Doc",
+    icon: ListChecks,
+    desc: "The step-by-step standard operating procedure for running a focused 60-minute planning session that produces your 90-day roadmap.",
+    url: "https://docs.google.com/document/d/1EgwHfaUsYNp7rcWEXfxm5XYsAigD1KhfjHvwpMBHIFA/copy",
+  },
+  {
+    title: "Example Guide for the 90-Day Roadmap",
+    subtitle: "Step 5 · See It Worked Out",
+    tag: "Google Doc",
+    icon: Compass,
+    desc: "A fully worked example roadmap showing how the framework comes together — use it as a reference template when building your own.",
+    url: "https://docs.google.com/document/d/1bqK4u-Fqld_kmA4N8-2xLvfBX2-B7s0iToTCKjeoA7Q/copy",
+  },
 ];
 
 const BONUSES: Deliverable[] = [
@@ -97,22 +113,6 @@ const BONUSES: Deliverable[] = [
     desc: "A complete visual process map showing the end-to-end growth engine — strategy, systems, and culture wired together in one shareable blueprint.",
     url: "https://go.mygrowth.monster/vpm",
   },
-  {
-    title: "60-Minute Plan Session Process Breakdown (SOP)",
-    subtitle: "Bonus · Session SOP",
-    tag: "Google Doc",
-    icon: ListChecks,
-    desc: "The step-by-step standard operating procedure for running a focused 60-minute planning session that produces your 90-day roadmap.",
-    url: "https://docs.google.com/document/d/1EgwHfaUsYNp7rcWEXfxm5XYsAigD1KhfjHvwpMBHIFA/copy",
-  },
-  {
-    title: "Example Guide for the 90-Day Roadmap",
-    subtitle: "Bonus · Worked Example",
-    tag: "Google Doc",
-    icon: Compass,
-    desc: "A fully worked example roadmap showing how the framework comes together — use it as a reference template when building your own.",
-    url: "https://docs.google.com/document/d/1bqK4u-Fqld_kmA4N8-2xLvfBX2-B7s0iToTCKjeoA7Q/copy",
-  },
 ];
 
 const DeliverableCard: React.FC<{ item: Deliverable }> = ({ item }) => (
@@ -162,10 +162,10 @@ export const RoadmapDeliverablesSection: React.FC = () => {
           Your Free Growth Roadmap
         </div>
         <h2 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight">
-          Step 1 → 3, Plus Bonuses
+          Step 1 → 5, Plus Bonuses
         </h2>
         <p className="text-sm md:text-base text-muted-foreground mt-2">
-          Work through the three roadmap steps in order, then unlock the bonuses
+          Work through the five roadmap steps in order, then unlock the bonuses
           — including the CEO Dashboard that runs between your 90-day sprints.
         </p>
       </div>
@@ -177,7 +177,7 @@ export const RoadmapDeliverablesSection: React.FC = () => {
             ✓
           </span>
           <h3 className="text-xl md:text-2xl font-extrabold font-display text-foreground tracking-tight">
-            The Growth Roadmap — Steps 1, 2 &amp; 3
+            The Growth Roadmap — Steps 1 → 5
           </h3>
         </div>
 
