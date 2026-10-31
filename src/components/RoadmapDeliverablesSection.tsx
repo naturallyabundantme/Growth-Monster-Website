@@ -74,20 +74,20 @@ const BONUSES: Deliverable[] = [
     url: "https://docs.google.com/document/d/1WXdMSgDjj4fWPhgg-myhQt2vDCvbTxaWBxJPYGTFBSw/copy",
   },
   {
-    title: "High-Ticket Pricing Strategies Guide",
-    subtitle: "Bonus · Strategy Playbook",
-    tag: "Google Doc",
-    icon: Compass,
-    desc: "Pricing models, tier architecture, and value-based pricing tactics for rapid growth.",
-    url: "https://docs.google.com/document/d/1-rR9BIt5ZM8A5LjrNRI4KbI2RVb3p7LDYkUOR5dAhfs/copy",
-  },
-  {
-    title: "Generating Leads SOP & Playbook",
+    title: "Lead Generation SOP & Playbook",
     subtitle: "Bonus · Lead Gen Playbook",
     tag: "Google Doc",
     icon: Sparkles,
     desc: "Multi-channel lead generation strategies, campaign setups, and outbound outreach protocols.",
     url: "https://docs.google.com/document/d/1w3QdBCGznVic_cJ1_ZFWHADF315evAnDAP0Y7Q5a0yw/copy",
+  },
+  {
+    title: "Pricing Strategies Guide",
+    subtitle: "Bonus · Strategy Playbook",
+    tag: "Google Doc",
+    icon: Compass,
+    desc: "Pricing models, tier architecture, and value-based pricing tactics for rapid growth.",
+    url: "https://docs.google.com/document/d/1-rR9BIt5ZM8A5LjrNRI4KbI2RVb3p7LDYkUOR5dAhfs/copy",
   },
 ];
 
