@@ -7,6 +7,7 @@ import { Layout } from "./components/Layout";
 import Index from "./pages/Index";
 import Accelerator from "./pages/Accelerator";
 import AcceleratorOptin from "./pages/AcceleratorOptin";
+import Roadmap from "./pages/Roadmap";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -35,6 +36,14 @@ const App = () => (
             }
           />
           <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
+          <Route
+            path="/roadmap"
+            element={
+              <Layout>
+                <Roadmap />
+              </Layout>
+            }
+          />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"

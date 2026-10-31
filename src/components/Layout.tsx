@@ -116,6 +116,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
+                  <a href="/roadmap" className="cursor-pointer">
+                    90 Day Roadmap
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a
                     href="https://go.mygrowth.monster/challenge"
                     target="_blank"
@@ -269,6 +274,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Marketing Audit
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href="/roadmap"
+                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      90 Day Roadmap
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
