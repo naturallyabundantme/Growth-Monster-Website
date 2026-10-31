@@ -105,22 +105,21 @@ const Roadmap = () => {
 
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          <span className="text-[11px] uppercase font-mono px-2.5 py-1 rounded bg-muted text-muted-foreground border border-border tracking-wider">
-            Roadmap Workspace
-          </span>
-
-          <nav className="flex items-center gap-4 sm:gap-6 text-xs font-semibold text-muted-foreground">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-center">
+          <nav className="flex items-center gap-3 sm:gap-6 md:gap-10 text-sm sm:text-base font-bold">
             <a
               href="#deliverables"
-              className="hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
             >
+              <Download className="w-4 h-4 sm:w-5 sm:h-5" />
               Growth Roadmap Assets
             </a>
+            <span className="w-px h-5 bg-border/70" />
             <a
               href="#workshop"
-              className="hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
             >
+              <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
               Goal Builder
             </a>
           </nav>
