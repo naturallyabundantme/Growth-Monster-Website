@@ -22,8 +22,8 @@ export const RoadmapCardsSection: React.FC<CardsSectionProps> = ({
           </h2>
           <p className="text-sm md:text-base text-muted-foreground mt-2">
             Instant access to the Growth Tracking Spreadsheet,
-            Strategy-Systems-Culture Playbook, Visual Process Maps, and 32-Point
-            Marketing Campaign Checklist.
+            Strategy-Systems-Culture Playbook, Visual Process Maps, and Process
+            Checklist.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ export const RoadmapCardsSection: React.FC<CardsSectionProps> = ({
                 <li className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
                   <span>
-                    <strong>32-Point Marketing Campaign Checklist</strong>
+                    <strong>Process Checklist</strong>
                   </span>
                 </li>
                 <li className="flex items-center gap-2.5">

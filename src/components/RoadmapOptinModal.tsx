@@ -48,7 +48,7 @@ export const RoadmapOptinModal: React.FC<OptinModalProps> = ({
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
             Enter your details below to unlock immediate access to the Growth
-            Tracking Spreadsheet, Visual Process Maps, and 32-Point Checklist.
+            Tracking Spreadsheet, Visual Process Maps, and Process Checklist.
           </DialogDescription>
         </DialogHeader>
 

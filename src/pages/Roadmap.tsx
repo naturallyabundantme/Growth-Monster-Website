@@ -241,7 +241,7 @@ const Roadmap = () => {
               <p className="text-xs md:text-sm text-muted-foreground max-w-xl mx-auto">
                 {3 - goalsDefinedCount === 0
                   ? "Your 90-day execution framework is locked in. Export to Markdown, download as CSV, or sync directly into your spreadsheets."
-                  : "Finish defining all three goals above, then sync them into your Growth Tracking Spreadsheet and 32-Point Campaign Checklist."}
+                  : "Finish defining all three goals above, then sync them into your Growth Tracking Spreadsheet and Process Checklist."}
               </p>
               <div className="flex items-center justify-center gap-4 text-xs font-mono text-primary font-semibold pt-2">
                 <span>{pillarsReviewedCount}/3 pillars reviewed</span>
