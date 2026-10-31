@@ -106,7 +106,7 @@ const RoadmapOptin = () => {
 
         <div className="container max-w-4xl mx-auto text-center relative z-10 space-y-8">
           <div className="inline-block px-5 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary font-display font-bold text-sm md:text-base uppercase tracking-wider">
-            Free Lead Magnet
+            Free Growth Roadmap
           </div>
 
           {/* Core Guarantee Headline */}
