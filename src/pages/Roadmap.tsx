@@ -229,18 +229,19 @@ const RoadmapPage = () => {
             90-Day Growth Roadmap & Blueprint
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-            Build A Predictable{" "}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1] max-w-4xl mx-auto">
+            Get The Clarity &amp; Confidence To Take The Actions You Know You
+            Need — In Your Next{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              90-Day Client Acquisition
-            </span>{" "}
-            Machine
+              90-Day Growth Sprint
+            </span>
           </h1>
 
           <p className="text-base md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Stop guessing where your next client is coming from. Download our
-            step-by-step 90-Day Growth Roadmap — complete with sprint
-            deliverables, SOP frameworks, and KPI scorecards.
+            A practical, sprint-based blueprint that turns what you already know
+            you should do — into the exact actions, deliverables and KPIs for
+            your next 90 days. Stop guessing where your next client is coming
+            from and start executing with total strategic clarity.
           </p>
 
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
