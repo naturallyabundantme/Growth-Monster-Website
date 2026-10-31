@@ -138,16 +138,13 @@ const Roadmap = () => {
               href="#deliverables"
               className="hover:text-foreground transition-colors"
             >
-              Deliverables
+              Growth Roadmap Assets
             </a>
             <a
               href="#workshop"
               className="hover:text-foreground transition-colors"
             >
               Goal Builder
-            </a>
-            <a href="/" className="hover:text-foreground transition-colors">
-              Back to Offer
             </a>
           </nav>
         </div>
@@ -191,7 +188,7 @@ const Roadmap = () => {
                 className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-muted hover:bg-muted/80 border border-border text-foreground font-semibold text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
-                Grab my deliverables
+                Grab my Growth Roadmap Assets
               </a>
             </div>
           </div>
