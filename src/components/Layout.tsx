@@ -94,7 +94,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
-                  <a href="/accelerator" className="cursor-pointer">
+                  <a href="/accelerator-optin" className="cursor-pointer">
                     Accelerator
                   </a>
                 </DropdownMenuItem>
@@ -262,7 +262,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
-                      href="/accelerator"
+                      href="/accelerator-optin"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Accelerator
@@ -432,7 +432,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
-                    href="/accelerator"
+                    href="/accelerator-optin"
                     className="hover:text-primary transition-colors"
                   >
                     Accelerator
