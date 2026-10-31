@@ -18,8 +18,7 @@ import {
 
 const WAVING_MONSTER =
   "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
-const BOOKING_LINK =
-  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+const ROADMAP_URL = "/roadmap";
 
 const RoadmapOptin = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -75,7 +74,7 @@ const RoadmapOptin = () => {
 
     setSubmitted(true);
     setTimeout(() => {
-      window.location.href = BOOKING_LINK;
+      window.location.href = ROADMAP_URL;
     }, 1200);
   };
 
@@ -127,8 +126,8 @@ const RoadmapOptin = () => {
 
           {/* Instructions */}
           <p className="text-base md:text-lg text-muted-foreground/90 max-w-xl mx-auto pt-4">
-            Click the button below, enter your details and we'll instantly send
-            you the free 90-Day Growth Roadmap PDF.
+            Click the button below, enter your details and we'll instantly
+            redirect you to the 90-Day Growth Roadmap.
           </p>
 
           {/* CTA Button */}
@@ -175,8 +174,8 @@ const RoadmapOptin = () => {
               Download The 90-Day Roadmap
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
-              Enter your contact info below and we'll instantly send you the
-              free PDF blueprint.
+              Enter your contact info below and we'll instantly redirect you to
+              the 90-Day Growth Roadmap.
             </DialogDescription>
           </DialogHeader>
 
@@ -184,10 +183,10 @@ const RoadmapOptin = () => {
             <div className="py-8 text-center space-y-3">
               <CheckCircle2 className="w-12 h-12 text-primary mx-auto animate-bounce" />
               <h3 className="text-lg font-bold text-foreground">
-                Roadmap Unlocked!
+                Access Granted!
               </h3>
               <p className="text-sm text-muted-foreground">
-                Sending your blueprint now...
+                Redirecting you to your 90-Day Growth Roadmap now...
               </p>
             </div>
           ) : (
