@@ -153,10 +153,10 @@ const Roadmap = () => {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Your free assets are unlocked below. Then move into the Goal
-              Builder — review your Strategy, Systems &amp; Processes, and Team
-              to commit to your 3 main goals, the actions behind them, and the
-              KPIs that prove they're working.
+              Welcome, your growth roadmap assets are unlocked below. Then move
+              into the Goal Builder — review your Strategy, Systems &amp;
+              Processes, and Team to commit to your 3 main goals, the actions
+              behind them, and the KPIs that prove they're working.
             </p>
 
             <div className="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
