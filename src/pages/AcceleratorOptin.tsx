@@ -10,6 +10,11 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import {
+  postTrackingEvent,
+  getTrackingSessionId,
+  TRACKING_IDS,
+} from "@/lib/tracking";
 
 const WAVING_MONSTER =
   "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
@@ -26,6 +31,48 @@ const AcceleratorOptin = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+
+    const trimmedName = name.trim();
+    const firstSpace = trimmedName.indexOf(" ");
+    const firstName =
+      firstSpace === -1 ? trimmedName : trimmedName.slice(0, firstSpace);
+    const lastName = firstSpace === -1 ? "" : trimmedName.slice(firstSpace + 1);
+
+    const trackingPayload = {
+      type: "external_form_submission",
+      timestamp: Date.now(),
+      formId: "accelerator-optin",
+      formData: {
+        first_name: firstName,
+        last_name: lastName,
+        email,
+        phone,
+      },
+      formLabels: {
+        first_name: "First Name",
+        last_name: "Last Name",
+        email: "Email Address",
+        phone: "Phone / Mobile Number",
+      },
+      url: window.location.href,
+      title: document.title,
+      path: window.location.pathname,
+      trackingId: TRACKING_IDS.trackingId,
+      locationId: TRACKING_IDS.locationId,
+      projectId: TRACKING_IDS.projectId,
+      sessionId: getTrackingSessionId(),
+      properties: {
+        deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
+          ? "mobile"
+          : "desktop",
+        source: "ai_studio",
+        projectId: TRACKING_IDS.projectId,
+        formName: "Accelerator Opt-In",
+      },
+    };
+
+    postTrackingEvent(trackingPayload);
+
     setSubmitted(true);
     setTimeout(() => {
       window.location.href = PAYMENT_LINK;
@@ -37,7 +84,10 @@ const AcceleratorOptin = () => {
       {/* Top Bar / Logo */}
       <header className="w-full py-8 border-b border-border/40 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 flex justify-center items-center">
-          <a href="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity">
+          <a
+            href="/"
+            className="flex items-center gap-3 hover:opacity-90 transition-opacity"
+          >
             <img
               src={WAVING_MONSTER}
               alt="Growth Monster"
@@ -64,19 +114,22 @@ const AcceleratorOptin = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-tight max-w-3xl mx-auto">
             I'll Guarantee{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              To Help You Get a Steady Flow of Qualified, Ready-to-Invest Clients
+              To Help You Get a Steady Flow of Qualified, Ready-to-Invest
+              Clients
             </span>{" "}
             Every Week
           </h1>
 
           {/* Sub-headline */}
           <p className="text-xl md:text-2xl font-bold text-muted-foreground max-w-2xl mx-auto leading-snug">
-            Without Relying on Erratic Referrals and Exhausting Content Creation...
+            Without Relying on Erratic Referrals and Exhausting Content
+            Creation...
           </p>
 
           {/* Instructions */}
           <p className="text-base md:text-lg text-muted-foreground/90 max-w-xl mx-auto pt-4">
-            Click the button below, enter in your info and we'll text you a one-pager on how this works
+            Click the button below, enter in your info and we'll text you a
+            one-pager on how this works
           </p>
 
           {/* CTA Button */}
@@ -94,11 +147,13 @@ const AcceleratorOptin = () => {
           {/* Trust Indicators */}
           <div className="flex flex-wrap items-center justify-center gap-6 pt-6 text-sm text-muted-foreground font-medium">
             <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> Instant One-Pager
+              <CheckCircle2 className="w-4 h-4 text-primary" /> Instant
+              One-Pager
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-primary" /> 100% Free & No Spam
+              <ShieldCheck className="w-4 h-4 text-primary" /> 100% Free & No
+              Spam
             </span>
           </div>
 
@@ -124,14 +179,17 @@ const AcceleratorOptin = () => {
               Get The Accelerator One-Pager
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">
-              Enter your contact info below and we'll instantly send you the breakdown on how to automate your client acquisition.
+              Enter your contact info below and we'll instantly send you the
+              breakdown on how to automate your client acquisition.
             </DialogDescription>
           </DialogHeader>
 
           {submitted ? (
             <div className="py-8 text-center space-y-3">
               <CheckCircle2 className="w-12 h-12 text-primary mx-auto animate-bounce" />
-              <h3 className="text-lg font-bold text-foreground">Thank you! Redirecting...</h3>
+              <h3 className="text-lg font-bold text-foreground">
+                Thank you! Redirecting...
+              </h3>
               <p className="text-sm text-muted-foreground">
                 Sending your one-pager details now...
               </p>
@@ -201,10 +259,17 @@ const AcceleratorOptin = () => {
       {/* Simple Footer */}
       <footer className="py-8 border-t border-border/40 bg-secondary/5 text-center text-xs text-muted-foreground space-y-3 px-4">
         <div className="flex justify-center items-center">
-          <img src={WAVING_MONSTER} alt="Growth Monster" className="h-8 w-8 object-contain" />
+          <img
+            src={WAVING_MONSTER}
+            alt="Growth Monster"
+            className="h-8 w-8 object-contain"
+          />
         </div>
         <p className="max-w-2xl mx-auto leading-relaxed">
-          Copyright © {new Date().getFullYear()}, Growth Monster. All rights reserved. This site is not a part of the Facebook™ website or Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in any way.
+          Copyright © {new Date().getFullYear()}, Growth Monster. All rights
+          reserved. This site is not a part of the Facebook™ website or
+          Facebook™ Inc. Additionally, this site is NOT endorsed by Facebook™ in
+          any way.
         </p>
         <div className="flex justify-center items-center gap-4 text-xs font-medium">
           <a href="/terms" className="hover:text-primary transition-colors">
