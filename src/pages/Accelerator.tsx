@@ -42,7 +42,7 @@ const AccLanding = () => {
       <div className="w-full border-b border-border/40 bg-secondary/5 text-center py-2.5 px-4">
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="inline-flex items-center rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-            Special Introductory Offer
+            Special Offer
           </span>
           Get instant access to the Accelerator for just $27/month. No coupon
           code required.
@@ -385,7 +385,7 @@ const AccLanding = () => {
           >
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,hsl(var(--primary)/0.1),transparent)]"></div>
             <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-5 py-1 rounded-full whitespace-nowrap">
-              Special Introductory Offer
+              Special Offer
             </div>
             <div className="relative z-10">
               <h3 className="text-2xl md:text-3xl font-bold mb-2 text-foreground">
@@ -404,7 +404,7 @@ const AccLanding = () => {
                 </span>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 mb-6 text-sm text-foreground">
-                Special Introductory Pricing applied automatically —{" "}
+                Special Pricing applied automatically —{" "}
                 <strong>save $470/month</strong> today.
               </div>
               <div className="flex items-start justify-center mb-3">
@@ -530,9 +530,7 @@ const AccLanding = () => {
                 a: (
                   <>
                     We are releasing our{" "}
-                    <strong className="text-foreground">
-                      Special Introductory Offer
-                    </strong>{" "}
+                    <strong className="text-foreground">Special Offer</strong>{" "}
                     to get our proven systems and GrowthMonster.App
                     infrastructure into the hands of action-takers without high
                     financial barriers. Our goal is simple: deliver undeniable,
@@ -572,7 +570,7 @@ const AccLanding = () => {
               {
                 icon: Lock,
                 q: "Is the $27/month rate locked in permanently?",
-                a: "Yes. When you join today under this special introductory offer, your $27/month rate is grandfathered for life. You will never experience a surprise price hike for as long as your membership stays active.",
+                a: "Yes. When you join today under this special offer, your $27/month rate is grandfathered for life. You will never experience a surprise price hike for as long as your membership stays active.",
               },
               {
                 icon: ShieldCheck,
@@ -615,8 +613,8 @@ const AccLanding = () => {
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-            Lock in your special introductory rate and install your client
-            acquisition infrastructure today.
+            Lock in your special rate and install your client acquisition
+            infrastructure today.
           </p>
           <Button
             size="lg"
