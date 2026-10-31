@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Gift,
   Gauge,
+  Bot,
 } from "lucide-react";
 
 interface Deliverable {
@@ -24,7 +25,7 @@ interface Deliverable {
 const STEPS: Deliverable[] = [
   {
     title: "90-Day Growth Roadmap Master File",
-    subtitle: "Step 1 · Visual Breakdown",
+    subtitle: "Asset 1 · Visual Breakdown",
     tag: "Google Drive",
     icon: Layers,
     desc: "The complete visual blueprint and execution roadmap for scaling across Strategy, Systems & Culture.",
@@ -32,7 +33,7 @@ const STEPS: Deliverable[] = [
   },
   {
     title: "60-Minute Plan Session Process Breakdown (SOP)",
-    subtitle: "Step 2 · Run Your Planning Session",
+    subtitle: "Asset 2 · Run Your Planning Session",
     tag: "Google Doc",
     icon: ListChecks,
     desc: "The step-by-step standard operating procedure for running a focused 60-minute planning session that produces your 90-day roadmap.",
@@ -40,7 +41,7 @@ const STEPS: Deliverable[] = [
   },
   {
     title: "Example Guide for the 90-Day Roadmap",
-    subtitle: "Step 3 · See It Worked Out",
+    subtitle: "Asset 3 · See It Worked Out",
     tag: "Google Doc",
     icon: Compass,
     desc: "A fully worked example roadmap showing how the framework comes together — use it as a reference template when building your own.",
@@ -48,7 +49,7 @@ const STEPS: Deliverable[] = [
   },
   {
     title: "Goal Setting & KPIs Master Sheet",
-    subtitle: "Step 4 · Set Your 90-Day Targets",
+    subtitle: "Asset 4 · Set Your 90-Day Targets",
     tag: "Google Sheets",
     icon: Gauge,
     desc: "Calculate the exact daily inputs, deal volume, and revenue targets required for your 90-day growth sprint.",
@@ -56,11 +57,19 @@ const STEPS: Deliverable[] = [
   },
   {
     title: "Daily Input & Activity Tracker",
-    subtitle: "Step 5 · Track Daily Execution",
+    subtitle: "Asset 5 · Track Daily Execution",
     tag: "Google Sheets",
     icon: FileSpreadsheet,
     desc: "Log outbound dials, qualified leads, sales calls held, and daily revenue to keep your sprint on track.",
     url: "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy",
+  },
+  {
+    title: "90-Day Growth Roadmap AI Gem",
+    subtitle: "Asset 6 · AI Growth Coach",
+    tag: "AI Tool",
+    icon: Bot,
+    desc: "A custom AI trained on the Growth Monster framework. Paste your Strategy, Systems & Team notes and your 3 goals — it pressure-tests them, suggests sharper actions, and flags the KPIs you're missing. Think of it as a growth strategist on call, 24/7.",
+    url: "https://gemini.google.com/gem/13cM05V-0Sq0D8AkARF0gLE853ceWYBLM?usp=sharing",
   },
 ];
 
@@ -162,10 +171,10 @@ export const RoadmapDeliverablesSection: React.FC = () => {
           Your Free Growth Roadmap
         </div>
         <h2 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight">
-          Step 1 → 5, Plus Bonuses
+          Asset 1 → 6, Plus Bonuses
         </h2>
         <p className="text-sm md:text-base text-muted-foreground mt-2">
-          Work through the five roadmap steps in order, then unlock the bonuses
+          Work through the six roadmap assets in order, then unlock the bonuses
           — including the CEO Dashboard that runs between your 90-day sprints.
         </p>
       </div>
@@ -177,7 +186,7 @@ export const RoadmapDeliverablesSection: React.FC = () => {
             ✓
           </span>
           <h3 className="text-xl md:text-2xl font-extrabold font-display text-foreground tracking-tight">
-            The Growth Roadmap — Steps 1 → 5
+            The Growth Roadmap — Assets 1 → 6
           </h3>
         </div>
 
@@ -219,7 +228,7 @@ export const RoadmapDeliverablesSection: React.FC = () => {
                 rel="noopener noreferrer"
                 className="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:opacity-95 transition-all shadow-md shadow-primary/20 cursor-pointer"
               >
-                <span>Open Step {idx + 1}</span>
+                <span>Open Asset {idx + 1}</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>

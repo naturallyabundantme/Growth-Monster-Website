@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Sparkles,
-  Download,
-  ArrowRight,
-  Compass,
-  Target,
-  Bot,
-  CheckCircle2,
-  ExternalLink,
-} from "lucide-react";
+import { Sparkles, Download, ArrowRight, Compass, Target } from "lucide-react";
 import { toast } from "sonner";
 import { RoadmapDeliverablesSection } from "@/components/RoadmapDeliverablesSection";
 import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
@@ -249,78 +240,6 @@ const Roadmap = () => {
                 <span>{pillarsReviewedCount}/3 pillars reviewed</span>
                 <span>•</span>
                 <span>{goalsDefinedCount}/3 goals defined</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AI Gem */}
-        <section className="rounded-3xl border border-border bg-card p-6 md:p-10 shadow-xl space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
-            <Bot className="w-3.5 h-3.5" />
-            AI Growth Coach
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <h2 className="text-2xl md:text-3xl font-extrabold font-display text-foreground tracking-tight">
-                Meet Your 90 Day Growth Roadmap AI Gem
-              </h2>
-              <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
-                A custom AI trained on the Growth Monster framework. Paste your
-                Strategy, Systems &amp; Team notes and your 3 goals — it
-                pressure-tests them, suggests sharper actions, and flags the
-                KPIs you're missing. Think of it as a growth strategist on call,
-                24/7.
-              </p>
-              <div className="pt-2">
-                <a
-                  href="https://gemini.google.com/gem/13cM05V-0Sq0D8AkARF0gLE853ceWYBLM?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-primary text-primary-foreground font-bold text-xs hover:opacity-95 transition-all shadow-lg shadow-primary/25 cursor-pointer"
-                >
-                  <Bot className="w-4 h-4" />
-                  <span>Open the AI Gem</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                <span className="block mt-2 text-[11px] text-muted-foreground">
-                  Opens in a new tab · Free with your Google account
-                </span>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-muted/40 p-5 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary">
-                    <Sparkles className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-bold font-display text-foreground">
-                      Growth Roadmap Gem
-                    </h4>
-                    <span className="text-[10px] font-mono text-muted-foreground">
-                      Trained on Strategy · Systems · Culture
-                    </span>
-                  </div>
-                </div>
-                <div className="space-y-2 text-xs text-foreground/90 pt-2 border-t border-border">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <span>Stress-test your 3 goals for realism</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <span>Generate missing actions &amp; KPIs</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                    <span>
-                      Spot gaps in your Strategy / Systems / Team review
-                    </span>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
