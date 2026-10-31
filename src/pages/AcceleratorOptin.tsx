@@ -75,7 +75,7 @@ const AcceleratorOptin = () => {
 
     setSubmitted(true);
     setTimeout(() => {
-      window.location.href = PAYMENT_LINK;
+      window.location.href = "/accelerator";
     }, 1200);
   };
 
