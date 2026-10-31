@@ -11,7 +11,6 @@ import {
   Network,
   TrendingDown,
   Clock,
-  CircleCheck,
   Lock,
   Bolt,
   ShieldCheck,
@@ -28,12 +27,11 @@ import {
   Headset,
   Rocket,
   Sparkles,
+  CalendarClock,
 } from "lucide-react";
 
-const WAVING_MONSTER =
-  "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
-const PAYMENT_LINK =
-  "https://link.growthmonster.app/payment-link/6ae25be15b49394de8f57a5b";
+const BOOKING_LINK =
+  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
 
 const AccLanding = () => {
   return (
@@ -42,10 +40,9 @@ const AccLanding = () => {
       <div className="w-full border-b border-border/40 bg-secondary/5 text-center py-2.5 px-4">
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="inline-flex items-center rounded-full bg-primary px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-primary-foreground">
-            Special Offer
+            Invitation Only
           </span>
-          Get instant access to the Accelerator for just $27/month. No coupon
-          code required.
+          A 6-month, done-with-you coaching engagement for qualified partners.
         </span>
       </div>
 
@@ -55,18 +52,20 @@ const AccLanding = () => {
         <div className="container relative mx-auto px-4 text-center z-10 max-w-4xl">
           <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
             <Code2 className="w-4 h-4 mr-2" />
-            The Client Enrolment Engine
+            Build Your Client Growth Machine In-House
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold max-w-4xl mx-auto leading-tight mb-8 tracking-tight text-foreground">
-            Build Your Automated{" "}
+            We Build Your{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              Client Acquisition Machine
-            </span>
+              Client Growth Machine
+            </span>{" "}
+            In-House
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-            A predictable, scalable growth asset combining custom strategy,
-            automated software, team training, and done-with-you support—so you
-            focus on delivery while your pipeline runs on autopilot.
+            Over 6 months we work side-by-side with you to engineer, install,
+            and hand over a complete client acquisition system — your team runs
+            it, you own it. No agency retainers, no renting your growth. Just a
+            machine built to last.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
@@ -74,26 +73,25 @@ const AccLanding = () => {
               asChild
               className="rounded-full text-base px-8 py-6 w-full sm:w-auto shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
             >
-              <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer">
-                Get Started For $27/mo
+              <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+                Book Your Strategy Session
                 <ArrowRight className="w-4 h-4 ml-2" />
               </a>
             </Button>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
             <span className="flex items-center gap-1.5">
-              <CircleCheck className="h-4 w-4 text-primary" /> 14-Day Money Back
-              Guarantee
+              <CalendarClock className="h-4 w-4 text-primary" /> 6-Month
+              Done-With-You Build
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
             <span className="flex items-center gap-1.5">
-              <Lock className="h-4 w-4 text-primary" /> Grandfathered Lifetime
-              Rate
+              <ShieldCheck className="h-4 w-4 text-primary" /> Built & Owned
+              In-House
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
             <span className="flex items-center gap-1.5">
-              <Bolt className="h-4 w-4 text-primary" /> Instant Infrastructure
-              Setup
+              <Bolt className="h-4 w-4 text-primary" /> Ongoing Support After
             </span>
           </div>
         </div>
@@ -104,29 +102,29 @@ const AccLanding = () => {
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground">
-              Eliminate Marketing Guesswork
+              Stop Renting Your Growth
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Most service businesses remain trapped in feast-or-famine cycles
-              because they lack an owned, automated system.
+              Most service businesses stay trapped because their growth lives
+              inside an agency — not inside their own business.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
                 icon: Network,
-                title: "Fragmented Tech Stacks",
-                copy: "Juggling calendars, unintegrated spreadsheets, detached form tools, and manual inboxes that burn billable hours and leak qualified leads.",
+                title: "You Don't Own The System",
+                copy: "Your leads, automations, and follow-ups live in someone else's account. The moment you leave, the machine walks out the door with them.",
               },
               {
                 icon: TrendingDown,
-                title: "Erratic Referral Reliance",
-                copy: "Relying on unpredictable word-of-mouth creates anxiety, uneven revenue, and forces you to scramble whenever client contracts finish.",
+                title: "Agency Retainers Forever",
+                copy: "Paying month after month for execution you never learn. The work gets done, but your team never builds the capability to run it themselves.",
               },
               {
                 icon: Clock,
-                title: "Manual Lead Chasing",
-                copy: "Spending half your working week writing cold DMs or posting endless content instead of serving paying clients at the highest level.",
+                title: "No In-House Capability",
+                copy: "Every new campaign, automation, or funnel requires a ticket, a wait, and another invoice. You stay dependent instead of self-sufficient.",
               },
             ].map((c) => (
               <div
@@ -154,11 +152,11 @@ const AccLanding = () => {
               Verified Outcomes
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground">
-              What Happens When You Install The System
+              What Happens When You Build The System
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Real partners sharing real results backed by the Growth Monster
-              infrastructure.
+              Real partners sharing real results from a system they now own and
+              run themselves.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -241,8 +239,8 @@ const AccLanding = () => {
               The Core 5 Growth Protocol
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A systematic framework moving your practice from intuition to
-              automated execution.
+              Over 6 months we install each pillar into your business — and
+              train your team to run it.
             </p>
           </div>
           <div className="space-y-5">
@@ -251,7 +249,7 @@ const AccLanding = () => {
                 num: "01",
                 title: "Strategy",
                 tag: "The Compass",
-                desc: "Custom 90-day growth roadmap, diagnostic positioning, and KPI reality mapping to kill guesswork and vanity metrics.",
+                desc: "Custom growth roadmap, diagnostic positioning, and KPI reality mapping to kill guesswork and vanity metrics.",
                 icon: Compass,
               },
               {
@@ -272,14 +270,14 @@ const AccLanding = () => {
                 num: "04",
                 title: "Technology",
                 tag: "The Multiplier",
-                desc: "Turnkey GrowthMonster.App deployment: calendar booking, unified CRM, and automated SMS/Email workflows.",
+                desc: "Turnkey all-in-one CRM deployment: calendar booking, unified CRM, and automated SMS/Email workflows — installed in your account.",
                 icon: Cpu,
               },
               {
                 num: "05",
                 title: "Culture",
                 tag: "The Engine",
-                desc: "Complete SOP and training library allowing any assistant or team member to operate client pipelines hands-free.",
+                desc: "Complete SOP and training library so any assistant or team member operates your client pipelines hands-free.",
                 icon: Users,
               },
             ].map((p) => (
@@ -314,16 +312,16 @@ const AccLanding = () => {
         </div>
       </section>
 
-      {/* Deliverables & Pricing */}
+      {/* Deliverables */}
       <section className="py-16 md:py-24 border-b border-border/40">
         <div className="container mx-auto px-4 max-w-3xl">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground">
-              The Accelerator Deliverables Stack
+              What We Build Together Over 6 Months
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Everything required to build and sustain your internal acquisition
-              machine.
+              Every deliverable installed in your business — and handed over for
+              your team to run.
             </p>
           </div>
 
@@ -331,26 +329,22 @@ const AccLanding = () => {
             <CardContent className="p-2 md:p-4">
               {[
                 {
-                  title: "Custom Acquisition Architecture & 90-Day Roadmap",
+                  title: "Custom Acquisition Architecture & Growth Roadmap",
                   desc: "Done-with-you positioning and acquisition mapping to engineer steady, qualified discovery calls.",
-                  value: "$3,000",
                 },
                 {
-                  title: "GrowthMonster.App All-In-One CRM Engine",
-                  desc: "Complete deployment of lead pipelines, calendar flows, automated follow-up, and diagnostic forms.",
-                  value: "$3,000",
+                  title: "All-In-One CRM Engine (Installed In Your Account)",
+                  desc: "Complete deployment of lead pipelines, calendar flows, automated follow-up, and diagnostic forms — in your account, owned by you.",
                 },
                 {
                   title:
                     "Complete Training & Standard Operating Procedure Library",
                   desc: "Step-by-step masterclasses and plug-and-play SOPs so your team or VA runs client acquisition on autopilot.",
-                  value: "$3,000",
                 },
                 {
                   title:
                     "Dedicated Support Portal & On-Demand Success Sessions",
-                  desc: "Continuous troubleshooting support, community access, and strategic review sessions when you need them.",
-                  value: "$3,000",
+                  desc: "Continuous troubleshooting support, community access, and strategic review sessions when you need them throughout the build.",
                 },
               ].map((s, i, arr) => (
                 <div
@@ -370,76 +364,60 @@ const AccLanding = () => {
                       </p>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-primary whitespace-nowrap shrink-0">
-                    Value: {s.value}
-                  </span>
                 </div>
               ))}
             </CardContent>
           </Card>
 
-          {/* Pricing Box */}
+          {/* Application / Booking CTA — no price shown */}
           <div
             id="claim"
             className="relative text-center rounded-3xl border-2 border-primary bg-card p-10 md:p-14 shadow-2xl overflow-hidden"
           >
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,hsl(var(--primary)/0.1),transparent)]"></div>
             <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-5 py-1 rounded-full whitespace-nowrap">
-              Special Offer
+              Apply To Work With Us
             </div>
             <div className="relative z-10">
-              <h3 className="text-2xl md:text-3xl font-bold mb-2 text-foreground">
-                Accelerator Membership
+              <h3 className="text-2xl md:text-3xl font-bold mb-3 text-foreground">
+                The Accelerator — 6-Month Build
               </h3>
-              <p className="text-muted-foreground mb-6">
-                Complete Done-With-You System & Software Access
+              <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+                We work with a limited number of partners each intake. Book a
+                strategy session to see if your business is a fit, walk through
+                the build plan, and get started.
               </p>
-              <div className="flex items-center justify-center gap-4 mb-4 flex-wrap">
-                <span className="text-muted-foreground/60 line-through font-bold text-lg">
-                  RRP $997/mo
-                </span>
-                <span className="text-muted-foreground font-bold text-xl">
-                  Standard Rate:{" "}
-                  <span className="line-through text-foreground">$497/mo</span>
-                </span>
+              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 mb-8 text-sm text-foreground">
+                <CalendarClock className="h-4 w-4 text-primary" />
+                Done-with-you build ·{" "}
+                <strong className="text-foreground font-semibold">
+                  Ongoing software & support from just $197/mo after
+                </strong>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 mb-6 text-sm text-foreground">
-                Special Pricing applied automatically —{" "}
-                <strong>save $470/month</strong> today.
-              </div>
-              <div className="flex items-start justify-center mb-3">
-                <span className="text-6xl md:text-7xl font-extrabold text-primary leading-none">
-                  $27
-                </span>
-                <span className="text-2xl font-semibold text-muted-foreground mt-2">
-                  /mo
-                </span>
-              </div>
-              <p className="text-muted-foreground mb-8">
-                Direct checkout price. Billed monthly. Cancel anytime with no
-                lock-in contracts.
-              </p>
-              <Button
-                size="lg"
-                asChild
-                className="w-full md:w-auto rounded-full text-base px-10 py-6 font-bold shadow-lg shadow-primary/20"
-              >
-                <a
-                  href={PAYMENT_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Button
+                  size="lg"
+                  asChild
+                  className="w-full md:w-auto rounded-full text-base px-10 py-6 font-bold shadow-lg shadow-primary/20"
                 >
-                  Get Started At $27/mo
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </a>
-              </Button>
+                  <a
+                    href={BOOKING_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book Your Strategy Session
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+              </div>
               <p className="mt-6 flex items-center justify-center gap-2 text-sm text-muted-foreground text-center max-w-md mx-auto">
                 <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    14-Day Money Back Guarantee:
+                    No lock-in:
                   </strong>{" "}
-                  Test the roadmap, inspect the SOPs, and run the CRM risk-free.
+                  If we're not the right fit on the call, we'll tell you
+                  straight.
                 </span>
               </p>
             </div>
@@ -455,8 +433,8 @@ const AccLanding = () => {
               Frequently Answered Questions
             </h2>
             <p className="text-lg text-muted-foreground">
-              Clear, direct answers regarding the Accelerator, membership
-              benefits, and hands-on support.
+              Clear, direct answers about the Accelerator, the 6-month build,
+              and what happens after.
             </p>
           </div>
           <Accordion type="single" collapsible className="w-full space-y-4">
@@ -471,72 +449,39 @@ const AccLanding = () => {
                       service-based business owners, consultants, coaches, and
                       trade specialists
                     </strong>{" "}
-                    who are gifted at what they do, but are sick of relying on
-                    word-of-mouth or manual lead chasing. If you want an
-                    internal, automated acquisition engine that fills your
-                    calendar with pre-qualified discovery calls while your team
-                    or VA handles day-to-day operations, this was built directly
-                    for you.
+                    who are gifted at what they do, but want their growth to
+                    live inside their own business — not inside an agency. If
+                    you want your team to own and run a complete client
+                    acquisition machine, this was built for you.
                   </>
                 ),
               },
               {
                 icon: Gem,
-                q: "What are the benefits of joining the Accelerator Membership?",
+                q: "How does the 6-month build work?",
                 a: (
                   <>
-                    You receive a complete{" "}
+                    Over 6 months we work side-by-side with you to engineer,
+                    install, and hand over your complete client growth machine.
+                    We build it{" "}
                     <strong className="text-foreground">
-                      done-with-you client acquisition ecosystem
-                    </strong>
-                    :
-                    <ul className="my-3 ml-5 list-disc space-y-1.5 text-muted-foreground">
-                      <li>
-                        <strong className="text-foreground">
-                          Predictable Revenue:
-                        </strong>{" "}
-                        Escape feast-or-famine cycles with an owned system
-                        engineered for steady client flow.
-                      </li>
-                      <li>
-                        <strong className="text-foreground">
-                          Turnkey Technology:
-                        </strong>{" "}
-                        Full access to GrowthMonster.App with pre-configured
-                        pipelines, calendar booking flows, and automated
-                        follow-ups.
-                      </li>
-                      <li>
-                        <strong className="text-foreground">
-                          Time Freedom:
-                        </strong>{" "}
-                        Complete SOP and training libraries that allow you or an
-                        assistant to run your marketing in minutes a day.
-                      </li>
-                      <li>
-                        <strong className="text-foreground">
-                          Strategic Clarity:
-                        </strong>{" "}
-                        A custom 90-day growth roadmap so you never guess where
-                        your next client is coming from.
-                      </li>
-                    </ul>
+                      in your account, with your team
+                    </strong>{" "}
+                    — strategy, marketing, sales, technology, and culture. By
+                    the end your team owns the system and runs it themselves.
                   </>
                 ),
               },
               {
                 icon: Tag,
-                q: "If this is worth so much ($12,000+ Value), why is the price so low?",
+                q: "What happens after the 6 months?",
                 a: (
                   <>
-                    We are releasing our{" "}
-                    <strong className="text-foreground">Special Offer</strong>{" "}
-                    to get our proven systems and GrowthMonster.App
-                    infrastructure into the hands of action-takers without high
-                    financial barriers. Our goal is simple: deliver undeniable,
-                    measurable ROI upfront so you stay a member for life and
-                    partner with us as you scale. By removing upfront margin
-                    friction, we engineer a true win-win partnership.
+                    Once the build is complete and handed over, your ongoing
+                    software and support portal continues from just{" "}
+                    <strong className="text-foreground">$197/month</strong>.
+                    That keeps your CRM engine, automations, and on-demand
+                    support running while your team operates the machine.
                   </>
                 ),
               },
@@ -545,9 +490,9 @@ const AccLanding = () => {
                 q: "What type of ongoing support do I get?",
                 a: (
                   <>
-                    You are never left to figure things out on your own. You get
-                    continuous access to our dedicated support portal where you
-                    can{" "}
+                    You are never left to figure things out on your own.
+                    Throughout the build you get continuous access to our
+                    dedicated support portal where you can{" "}
                     <strong className="text-foreground">
                       message us anytime
                     </strong>
@@ -564,18 +509,18 @@ const AccLanding = () => {
               },
               {
                 icon: Rocket,
-                q: "What happens after I complete checkout?",
-                a: "You receive immediate login credentials to GrowthMonster.App, instant access to the course and SOP vaults, and an onboarding link to set up your account and schedule your strategy kickoff.",
+                q: "How do we get started?",
+                a: "Book a strategy session using the link on this page. We'll confirm whether your business is a fit, walk through the 6-month build plan together, and map out your rollout before anything begins.",
               },
               {
                 icon: Lock,
-                q: "Is the $27/month rate locked in permanently?",
-                a: "Yes. When you join today under this special offer, your $27/month rate is grandfathered for life. You will never experience a surprise price hike for as long as your membership stays active.",
+                q: "Do I own the system when it's done?",
+                a: "Yes — everything we build lives in your account and is owned by you. Your CRM, pipelines, automations, SOPs, and training library stay with your business. You're never renting your growth.",
               },
               {
                 icon: ShieldCheck,
-                q: "How does the 14-day guarantee work?",
-                a: "Explore the software, test the roadmap, and inspect the SOP vault. If you feel it isn't an exceptional fit for your business, simply notify our support team within 14 days for a prompt, unconditional refund.",
+                q: "What if it's not the right fit?",
+                a: "Book the strategy session first. If after the call we're not the right fit for your business, we'll tell you straight — no pressure, no obligation. We only partner with businesses we can genuinely build for.",
               },
             ].map((f, i) => (
               <AccordionItem
@@ -604,25 +549,25 @@ const AccLanding = () => {
         <div className="container relative mx-auto px-4 text-center z-10 max-w-3xl">
           <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
             <Sparkles className="w-4 h-4 mr-2" />
-            Stop Guessing
+            Build It In-House
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-foreground">
-            Engineer Your{" "}
+            Stop Renting Your Growth.{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              Growth
+              Own The Machine.
             </span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-8">
-            Lock in your special rate and install your client acquisition
-            infrastructure today.
+            Book a strategy session and let's map out your 6-month in-house
+            build together.
           </p>
           <Button
             size="lg"
             asChild
             className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
           >
-            <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer">
-              Get Started For $27/mo
+            <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+              Book Your Strategy Session
               <ArrowRight className="w-4 h-4 ml-2" />
             </a>
           </Button>
