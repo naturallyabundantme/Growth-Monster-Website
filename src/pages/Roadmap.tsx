@@ -127,7 +127,7 @@ const Roadmap = () => {
       </header>
 
       {/* Body */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6 space-y-16">
         {/* Hero */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-12 text-center lg:text-left max-w-3xl mx-auto">
@@ -283,25 +283,6 @@ const Roadmap = () => {
           </div>
         </section>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-border/70 py-8 bg-background/80 text-xs text-muted-foreground">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <a
-              href="https://growthmonster.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-primary transition-colors"
-            >
-              growthmonster.org
-            </a>
-          </div>
-          <div>
-            © {new Date().getFullYear()} Growth Monster. All rights reserved.
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };
