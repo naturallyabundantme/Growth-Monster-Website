@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { GoalItem } from "./RoadmapGoalsStep";
+import { trackRoadmapMilestone } from "@/lib/tracking";
 
 const APPS_SCRIPT_CODE = `function doPost(e) {
   try {
@@ -114,6 +115,7 @@ ${g.kpis.trim() || "None specified"}
     setCopied(true);
     toast.success("Markdown copied to clipboard!");
     setTimeout(() => setCopied(false), 2000);
+    trackRoadmapMilestone("export_markdown_copied");
   };
 
   const handleDownloadMarkdown = () => {
@@ -125,6 +127,7 @@ ${g.kpis.trim() || "None specified"}
     element.click();
     document.body.removeChild(element);
     toast.success("Downloaded roadmap.md");
+    trackRoadmapMilestone("export_markdown_downloaded");
   };
 
   const handleDownloadCsv = () => {
@@ -196,6 +199,7 @@ ${g.kpis.trim() || "None specified"}
     link.click();
     document.body.removeChild(link);
     toast.success("Downloaded roadmap.csv");
+    trackRoadmapMilestone("export_csv_downloaded");
   };
 
   const handleSyncToSheets = async () => {
@@ -219,6 +223,7 @@ ${g.kpis.trim() || "None specified"}
         body: JSON.stringify(payload),
       });
       toast.success("Sync payload dispatched to Google Sheets!");
+      trackRoadmapMilestone("sheets_synced");
     } catch {
       toast.error("Failed to connect to Apps Script webhook.");
     } finally {

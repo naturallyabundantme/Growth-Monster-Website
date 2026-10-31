@@ -12,6 +12,7 @@ import {
   postTrackingEvent,
   getTrackingSessionId,
   TRACKING_IDS,
+  trackRoadmapMilestone,
 } from "@/lib/tracking";
 import { GoalItem } from "./RoadmapGoalsStep";
 
@@ -137,6 +138,7 @@ const RoadmapCrmSubmit: React.FC<CrmSubmitProps> = ({
     setSubmitting(false);
     setSubmitted(true);
     toast.success("Workspace sent to your Growth Coach!");
+    trackRoadmapMilestone("sent_to_coach");
   };
 
   return (

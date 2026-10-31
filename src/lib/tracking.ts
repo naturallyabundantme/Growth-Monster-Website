@@ -89,3 +89,33 @@ export const getTrackingSessionId = () => {
   }
   return crypto.randomUUID();
 };
+
+// Fire a behavioural milestone from the 90-Day Roadmap workspace into the CRM.
+// The CRM's workflow builder can trigger automations on `formName` / `formId`.
+export const trackRoadmapMilestone = (
+  eventName: string,
+  extra: Record<string, unknown> = {},
+) => {
+  postTrackingEvent({
+    type: "external_form_submission",
+    timestamp: Date.now(),
+    formId: "roadmap-milestone",
+    formData: { milestone: eventName, ...extra },
+    formLabels: { milestone: "Roadmap Milestone" },
+    url: window.location.href,
+    title: document.title,
+    path: window.location.pathname,
+    trackingId: TRACKING_IDS.trackingId,
+    locationId: TRACKING_IDS.locationId,
+    projectId: TRACKING_IDS.projectId,
+    sessionId: getTrackingSessionId(),
+    properties: {
+      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
+        ? "mobile"
+        : "desktop",
+      source: "ai_studio",
+      projectId: TRACKING_IDS.projectId,
+      formName: `Roadmap Milestone — ${eventName}`,
+    },
+  });
+};

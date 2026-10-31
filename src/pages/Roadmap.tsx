@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Sparkles,
   Download,
@@ -8,6 +8,7 @@ import {
   Bookmark,
 } from "lucide-react";
 import { toast } from "sonner";
+import { trackRoadmapMilestone } from "@/lib/tracking";
 import { RoadmapDeliverablesSection } from "@/components/RoadmapDeliverablesSection";
 import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
 import { RoadmapGoalsStep, GoalItem } from "@/components/RoadmapGoalsStep";
@@ -57,6 +58,7 @@ const Roadmap = () => {
   const [teamNotes, setTeamNotes] = useState("");
   const [goals, setGoals] = useState<GoalItem[]>(DEFAULT_GOALS);
   const [sheetSyncUrl, setSheetSyncUrl] = useState("");
+  const firedAll3Ref = useRef(false);
 
   useEffect(() => {
     try {
@@ -102,6 +104,7 @@ const Roadmap = () => {
   const handleManualSave = () => {
     persistState();
     toast.success("Workspace locked in! Saved to your browser.");
+    trackRoadmapMilestone("workspace_saved");
   };
 
   const handleReset = () => {
@@ -143,6 +146,7 @@ const Roadmap = () => {
         "Bookmark saved to this URL — copy or bookmark it to return to this exact state.",
       );
     }
+    trackRoadmapMilestone("bookmark_saved");
   };
 
   const pillarsReviewedCount = [
@@ -154,6 +158,18 @@ const Roadmap = () => {
   const goalsDefinedCount = goals.filter(
     (g) => g.statement.trim().length > 5,
   ).length;
+
+  // Fire the "all 3 goals defined" milestone exactly once per session.
+  useEffect(() => {
+    if (goalsDefinedCount === 3 && !firedAll3Ref.current) {
+      firedAll3Ref.current = true;
+      trackRoadmapMilestone("all_3_goals_defined");
+    }
+  }, [goalsDefinedCount]);
+
+  const handleAcceleratorClick = () => {
+    trackRoadmapMilestone("accelerator_cta_clicked");
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
@@ -346,6 +362,7 @@ const Roadmap = () => {
           <div className="pt-2">
             <a
               href="/accelerator"
+              onClick={handleAcceleratorClick}
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-95 transition-all shadow-xl shadow-primary/25 cursor-pointer"
             >
               <span>Book a Strategy Session</span>
