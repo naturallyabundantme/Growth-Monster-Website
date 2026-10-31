@@ -28,7 +28,7 @@ const STEPS: Deliverable[] = [
     tag: "Google Sheets",
     icon: Gauge,
     desc: "Calculate the exact daily inputs, deal volume, and revenue targets required for your 90-day growth sprint.",
-    url: "https://docs.google.com/spreadsheets/d/1QhcZqGzhK2ETW34H8quV6iHKZDxUtMufecXF9NZCDRk/edit?usp=drive_link",
+    url: "https://docs.google.com/spreadsheets/d/1QhcZqGzhK2ETW34H8quV6iHKZDxUtMufecXF9NZCDRk/copy",
   },
   {
     title: "90-Day Growth Roadmap Master File",
@@ -44,7 +44,7 @@ const STEPS: Deliverable[] = [
     tag: "Google Sheets",
     icon: FileSpreadsheet,
     desc: "Log outbound dials, qualified leads, sales calls held, and daily revenue to keep your sprint on track.",
-    url: "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/edit?usp=drive_link",
+    url: "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy",
   },
 ];
 
@@ -55,7 +55,7 @@ const BONUSES: Deliverable[] = [
     tag: "Google Sheets",
     icon: FileSpreadsheet,
     desc: "High-level metrics, revenue tracking, and weekly team scorecard for executive visibility — the command center you run between growth sprints.",
-    url: "https://docs.google.com/spreadsheets/d/1v4-NLgZfSCr6ZdxWRcqIXHyjn1OvHgXKOcJOnEUA-Ho/edit?usp=drive_link",
+    url: "https://docs.google.com/spreadsheets/d/1v4-NLgZfSCr6ZdxWRcqIXHyjn1OvHgXKOcJOnEUA-Ho/copy",
   },
   {
     title: "CEO Dashboard Implementation Guide",
@@ -63,7 +63,7 @@ const BONUSES: Deliverable[] = [
     tag: "Google Doc",
     icon: Workflow,
     desc: "Detailed step-by-step setup instructions and operating procedures for wiring your CEO Growth Dashboard.",
-    url: "https://docs.google.com/document/d/1yMyOXk6ncwLZSphwGa0MrDkI87Qm5ZoZ72LgaU6SdB0/edit?usp=drive_link",
+    url: "https://docs.google.com/document/d/1yMyOXk6ncwLZSphwGa0MrDkI87Qm5ZoZ72LgaU6SdB0/copy",
   },
   {
     title: "Offer Creation Playbook",
@@ -71,7 +71,7 @@ const BONUSES: Deliverable[] = [
     tag: "Google Doc",
     icon: ListChecks,
     desc: "How to craft Grand Slam Offers, structure bonuses, and engineer de-risked guarantee offers.",
-    url: "https://docs.google.com/document/d/1WXdMSgDjj4fWPhgg-myhQt2vDCvbTxaWBxJPYGTFBSw/edit?usp=drive_link",
+    url: "https://docs.google.com/document/d/1WXdMSgDjj4fWPhgg-myhQt2vDCvbTxaWBxJPYGTFBSw/copy",
   },
   {
     title: "High-Ticket Pricing Strategies Guide",
@@ -79,7 +79,7 @@ const BONUSES: Deliverable[] = [
     tag: "Google Doc",
     icon: Compass,
     desc: "Pricing models, tier architecture, and value-based pricing tactics for rapid growth.",
-    url: "https://docs.google.com/document/d/1-rR9BIt5ZM8A5LjrNRI4KbI2RVb3p7LDYkUOR5dAhfs/edit?usp=drive_link",
+    url: "https://docs.google.com/document/d/1-rR9BIt5ZM8A5LjrNRI4KbI2RVb3p7LDYkUOR5dAhfs/copy",
   },
   {
     title: "Generating Leads SOP & Playbook",
@@ -87,7 +87,7 @@ const BONUSES: Deliverable[] = [
     tag: "Google Doc",
     icon: Sparkles,
     desc: "Multi-channel lead generation strategies, campaign setups, and outbound outreach protocols.",
-    url: "https://docs.google.com/document/d/1w3QdBCGznVic_cJ1_ZFWHADF315evAnDAP0Y7Q5a0yw/edit?usp=drive_link",
+    url: "https://docs.google.com/document/d/1w3QdBCGznVic_cJ1_ZFWHADF315evAnDAP0Y7Q5a0yw/copy",
   },
 ];
 
