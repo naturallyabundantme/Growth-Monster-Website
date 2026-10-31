@@ -153,7 +153,6 @@ const Roadmap = () => {
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Welcome, <strong className="text-foreground">Founder</strong>.
               Your free assets are unlocked below. Then move into the Goal
               Builder — review your Strategy, Systems &amp; Processes, and Team
               to commit to your 3 main goals, the actions behind them, and the
