@@ -89,6 +89,14 @@ const BONUSES: Deliverable[] = [
     desc: "Pricing models, tier architecture, and value-based pricing tactics for rapid growth.",
     url: "https://docs.google.com/document/d/1-rR9BIt5ZM8A5LjrNRI4KbI2RVb3p7LDYkUOR5dAhfs/copy",
   },
+  {
+    title: "Business Growth Visual Process Map",
+    subtitle: "Bonus · Visual Blueprint",
+    tag: "External Link",
+    icon: Workflow,
+    desc: "A complete visual process map showing the end-to-end growth engine — strategy, systems, and culture wired together in one shareable blueprint.",
+    url: "https://go.mygrowth.monster/vpm",
+  },
 ];
 
 const DeliverableCard: React.FC<{ item: Deliverable }> = ({ item }) => (
