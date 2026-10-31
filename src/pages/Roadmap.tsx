@@ -371,7 +371,7 @@ const Roadmap = () => {
           </div>
 
           <h3 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight max-w-2xl mx-auto">
-            The Accelerator — We Build Your Business Client Machine With You
+            The Accelerator — We Build Your Business Growth Machine With You
           </h3>
 
           <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
