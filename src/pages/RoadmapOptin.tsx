@@ -111,16 +111,18 @@ const RoadmapOptin = () => {
 
           {/* Core Guarantee Headline */}
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-tight max-w-3xl mx-auto">
-            Get The Exact{" "}
+            Get The Clarity &amp; Confidence To Take The Actions You Know You
+            Need — In Your Next{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              90-Day Blueprint
-            </span>{" "}
-            We Use To Build In-House Growth Engines
+              90-Day Growth Sprint
+            </span>
           </h1>
 
           {/* Sub-headline */}
           <p className="text-xl md:text-2xl font-bold text-muted-foreground max-w-2xl mx-auto leading-snug">
-            With sprint deliverables, SOP frameworks and KPI scorecards...
+            A practical, sprint-based blueprint that turns what you already know
+            you should do — into the exact actions, deliverables and KPIs for
+            your next 90 days.
           </p>
 
           {/* Instructions */}
