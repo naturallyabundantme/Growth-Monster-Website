@@ -155,15 +155,6 @@ const AcceleratorOptin = () => {
               Spam
             </span>
           </div>
-
-          {/* Monster Graphic */}
-          <div className="pt-8 flex justify-center">
-            <img
-              src={WAVING_MONSTER}
-              alt="Growth Monster Avatar"
-              className="h-28 md:h-36 object-contain opacity-90 animate-pulse"
-            />
-          </div>
         </div>
       </main>
 
@@ -257,13 +248,6 @@ const AcceleratorOptin = () => {
 
       {/* Simple Footer */}
       <footer className="py-8 border-t border-border/40 bg-secondary/5 text-center text-xs text-muted-foreground space-y-3 px-4">
-        <div className="flex justify-center items-center">
-          <img
-            src={WAVING_MONSTER}
-            alt="Growth Monster"
-            className="h-8 w-8 object-contain"
-          />
-        </div>
         <p className="max-w-2xl mx-auto leading-relaxed">
           Copyright © {new Date().getFullYear()}, Growth Monster. All rights
           reserved. This site is not a part of the Facebook™ website or
