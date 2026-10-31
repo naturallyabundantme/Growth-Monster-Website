@@ -114,26 +114,11 @@ const Roadmap = () => {
       {/* Header */}
       <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          <a
-            href="/"
-            className="flex items-center gap-3 hover:opacity-90 transition-opacity"
-          >
-            <img
-              src="https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png"
-              alt="Growth Monster"
-              className="w-10 h-10 object-contain drop-shadow"
-            />
-            <div>
-              <span className="font-extrabold font-display text-lg tracking-tight text-foreground">
-                Growth<span className="text-primary">Monster</span>
-              </span>
-              <span className="hidden sm:inline-block ml-2 text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border">
-                Roadmap Workspace
-              </span>
-            </div>
-          </a>
+          <span className="text-[11px] uppercase font-mono px-2.5 py-1 rounded bg-muted text-muted-foreground border border-border tracking-wider">
+            Roadmap Workspace
+          </span>
 
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-muted-foreground">
+          <nav className="flex items-center gap-4 sm:gap-6 text-xs font-semibold text-muted-foreground">
             <a
               href="#deliverables"
               className="hover:text-foreground transition-colors"
