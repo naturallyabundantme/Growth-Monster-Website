@@ -367,17 +367,20 @@ const Roadmap = () => {
         <section className="rounded-3xl border border-primary/40 bg-gradient-to-b from-card via-card to-background p-8 md:p-12 text-center space-y-5 relative overflow-hidden shadow-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
-            Want the software + support to execute this?
+            Want us to build this with you, in-house?
           </div>
 
           <h3 className="text-3xl md:text-4xl font-extrabold font-display text-foreground tracking-tight max-w-2xl mx-auto">
-            Upgrade to the VIP Accelerator Membership
+            The Accelerator — We Build Your Client Growth Machine With You
           </h3>
 
-          <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            $197/mo adds the Learning Hub, Process &amp; Template Library,
-            Support Portal, and all-in-one growth automation software to run
-            this roadmap month after month.
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            A 6-month done-with-you build where our team works alongside you to
+            engineer your client acquisition machine in-house — strategy,
+            software, systems, and SOPs fully installed. Then keep it running
+            with ongoing software &amp; support at{" "}
+            <strong className="text-foreground">$197/mo</strong> after the
+            build.
           </p>
 
           <div className="pt-2">
@@ -385,7 +388,7 @@ const Roadmap = () => {
               href="/accelerator"
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-95 transition-all shadow-xl shadow-primary/25 cursor-pointer"
             >
-              <span>Explore VIP Accelerator</span>
+              <span>Book a Strategy Session</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>
