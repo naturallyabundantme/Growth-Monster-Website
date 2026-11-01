@@ -77,6 +77,7 @@ const AcceleratorOptin = () => {
     postTrackingEvent(trackingPayload);
 
     setSubmitted(true);
+    sessionStorage.setItem("accelerator_access", "granted");
     setTimeout(() => {
       window.location.href = "/accelerator";
     }, 1200);

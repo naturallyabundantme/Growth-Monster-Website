@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -34,6 +36,14 @@ const BOOKING_LINK =
   "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
 
 const AccLanding = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (sessionStorage.getItem("accelerator_access") !== "granted") {
+      navigate("/accelerator-optin", { replace: true });
+    }
+  }, [navigate]);
+
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       {/* Announcement Bar */}
