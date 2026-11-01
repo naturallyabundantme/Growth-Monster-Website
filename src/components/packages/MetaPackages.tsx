@@ -56,7 +56,7 @@ export const MetaPackages = () => {
             variant="outline"
             asChild
           >
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer">
+            <a href={bookingLink}>
               Get Starter Meta Ads{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -112,7 +112,7 @@ export const MetaPackages = () => {
             variant="outline"
             asChild
           >
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer">
+            <a href={bookingLink}>
               Get Professional Meta Ads{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -168,7 +168,7 @@ export const MetaPackages = () => {
             variant="outline"
             asChild
           >
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer">
+            <a href={bookingLink}>
               Get Expert Meta Ads{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>

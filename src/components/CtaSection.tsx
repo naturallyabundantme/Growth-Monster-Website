@@ -21,11 +21,7 @@ export const CtaSection = () => {
           asChild
           className="rounded-full text-lg px-10 py-7 shadow-2xl text-primary hover:bg-white/90 font-bold mb-6 hover:scale-105 transition-transform duration-300 h-auto whitespace-normal"
         >
-          <a
-            href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
             Book Your Marketing Audit Now
           </a>
         </Button>

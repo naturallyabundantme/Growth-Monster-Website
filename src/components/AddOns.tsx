@@ -76,11 +76,7 @@ export const AddOns = () => (
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a06781a8b5b8ce07e5d1636"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a06781a8b5b8ce07e5d1636">
                   Add to Package{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -131,11 +127,7 @@ export const AddOns = () => (
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a06781a8b5b8ce07e5d1636"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a06781a8b5b8ce07e5d1636">
                   Add to Package{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -186,11 +178,7 @@ export const AddOns = () => (
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a06781a8b5b8ce07e5d1636"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a06781a8b5b8ce07e5d1636">
                   Add to Package{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -257,11 +245,7 @@ export const AddOns = () => (
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a067ab31d5a394a682e4b43"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a067ab31d5a394a682e4b43">
                   Add to Package{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -312,11 +296,7 @@ export const AddOns = () => (
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a067ab31d5a394a682e4b43"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a067ab31d5a394a682e4b43">
                   Add to Package{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -367,11 +347,7 @@ export const AddOns = () => (
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a067ab31d5a394a682e4b43"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a067ab31d5a394a682e4b43">
                   Add to Package{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -393,11 +369,7 @@ export const AddOns = () => (
           className="rounded-full font-bold h-auto whitespace-normal text-center py-4 px-6"
           asChild
         >
-          <a
-            href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
             Book a Marketing Audit to discuss our Entreprise offerings
           </a>
         </Button>

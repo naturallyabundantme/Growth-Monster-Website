@@ -77,11 +77,7 @@ export const IntegratedPackages = () => {
             variant="outline"
             asChild
           >
-            <a
-              href="https://link.growthmonster.app/payment-link/6a0671441d5a394a682e4b34"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://link.growthmonster.app/payment-link/6a0671441d5a394a682e4b34">
               Get Starter Integrated{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -164,11 +160,7 @@ export const IntegratedPackages = () => {
             className="w-full rounded-full font-bold shadow-lg shadow-primary/20 group text-base py-6"
             asChild
           >
-            <a
-              href="https://link.growthmonster.app/payment-link/6a0671441d5a394a682e4b34"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://link.growthmonster.app/payment-link/6a0671441d5a394a682e4b34">
               Get Professional Integrated{" "}
               <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -249,11 +241,7 @@ export const IntegratedPackages = () => {
             variant="outline"
             asChild
           >
-            <a
-              href="https://link.growthmonster.app/payment-link/6a0671441d5a394a682e4b34"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://link.growthmonster.app/payment-link/6a0671441d5a394a682e4b34">
               Get Expert Integrated{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>

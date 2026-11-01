@@ -47,11 +47,7 @@ export const Consulting = () => {
                 className="w-full h-auto py-4 bg-secondary text-secondary-foreground hover:bg-secondary/80 font-bold whitespace-normal"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/widget/survey/dz2n4vyUJqudJy4sFiGT"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/widget/survey/dz2n4vyUJqudJy4sFiGT">
                   Inquire For Session
                 </a>
               </Button>
@@ -122,11 +118,7 @@ export const Consulting = () => {
                 className="w-full h-auto py-4 bg-primary text-primary-foreground hover:bg-primary/90 font-bold shadow-[0_0_20px_hsla(var(--primary),0.3)] whitespace-normal"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/widget/survey/Mm9moVYQYNsTlBSpGbtK"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/widget/survey/Mm9moVYQYNsTlBSpGbtK">
                   Apply To See Investment
                 </a>
               </Button>
@@ -200,11 +192,7 @@ export const Consulting = () => {
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/widget/survey/WPLmCyAFgKmwDnkQRqje"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/widget/survey/WPLmCyAFgKmwDnkQRqje">
                   Get The Foundation
                 </a>
               </Button>

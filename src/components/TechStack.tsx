@@ -11,8 +11,6 @@ export const TechStack = () => {
         <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
           <a
             href="https://go.mygrowth.monster/ghl"
-            target="_blank"
-            rel="noopener noreferrer"
             className="transition-transform hover:scale-110"
           >
             <img
@@ -28,8 +26,6 @@ export const TechStack = () => {
           />
           <a
             href="https://go.mygrowth.monster/taskade"
-            target="_blank"
-            rel="noopener noreferrer"
             className="transition-transform hover:scale-110"
           >
             <img
@@ -40,8 +36,6 @@ export const TechStack = () => {
           </a>
           <a
             href="https://go.mygrowth.monster/googleworkspace"
-            target="_blank"
-            rel="noopener noreferrer"
             className="transition-transform hover:scale-110"
           >
             <img

@@ -22,11 +22,7 @@ export const CrmApp = () => {
             className="p-0 h-auto text-primary font-bold hover:no-underline group"
             asChild
           >
-            <a
-              href="https://growthmonster.app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://growthmonster.app">
               Learn more{" "}
               <ArrowRight className="w-4 h-4 ml-1 inline-block group-hover:translate-x-1 transition-transform" />
             </a>
@@ -80,11 +76,7 @@ export const CrmApp = () => {
                 variant="outline"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/6a026303c58f48c13d666a40"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/6a026303c58f48c13d666a40">
                   Sign Up - 30 Day Free Trial{" "}
                   <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -136,11 +128,7 @@ export const CrmApp = () => {
                 className="w-full rounded-full font-bold shadow-lg shadow-primary/20 group text-base py-6"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/payment-link/684a5a324ad9c93891a6a89d"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/payment-link/684a5a324ad9c93891a6a89d">
                   Sign Up - 30 Day Free Trial{" "}
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
@@ -163,11 +151,7 @@ export const CrmApp = () => {
             className="rounded-full font-semibold border-primary/20 hover:bg-primary/10 hover:text-primary"
             asChild
           >
-            <a
-              href="https://crm.mygrowth.monster/intro-pricing-optin"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://crm.mygrowth.monster/intro-pricing-optin">
               Check Out Intro Plans
             </a>
           </Button>

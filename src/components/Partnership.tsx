@@ -156,11 +156,7 @@ export const Partnership = () => {
                 className="rounded-full text-base px-10 py-7 shadow-xl shadow-primary/20 hover:shadow-primary/30 font-bold group h-auto whitespace-normal"
                 asChild
               >
-                <a
-                  href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
                   Start Your Performance Partnership{" "}
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform inline-block" />
                 </a>

@@ -123,11 +123,7 @@ export const Packages = () => {
               className="p-0 h-auto text-primary font-bold hover:no-underline group"
               asChild
             >
-              <a
-                href="https://go.mygrowth.monster/payperuse"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://go.mygrowth.monster/payperuse">
                 View our Pay Per Use current rates{" "}
                 <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
               </a>

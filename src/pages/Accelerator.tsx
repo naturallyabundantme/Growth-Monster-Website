@@ -109,11 +109,7 @@ const AccLanding = () => {
                 asChild
                 className="rounded-full text-base px-8 py-6 w-full sm:w-auto shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
               >
-                <a
-                  href={BOOKING_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a href={BOOKING_LINK}>
                   Book Your Strategy Session
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </a>
@@ -355,11 +351,7 @@ const AccLanding = () => {
                     asChild
                     className="w-full md:w-auto rounded-full text-base px-10 py-6 font-bold shadow-lg shadow-primary/20"
                   >
-                    <a
-                      href={BOOKING_LINK}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a href={BOOKING_LINK}>
                       Book Your Strategy Session
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </a>
@@ -520,7 +512,7 @@ const AccLanding = () => {
               asChild
               className="rounded-full text-base px-8 py-6 shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
             >
-              <a href={BOOKING_LINK} target="_blank" rel="noopener noreferrer">
+              <a href={BOOKING_LINK}>
                 Book Your Strategy Session
                 <ArrowRight className="w-4 h-4 ml-2" />
               </a>

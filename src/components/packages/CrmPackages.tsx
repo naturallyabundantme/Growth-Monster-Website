@@ -55,7 +55,7 @@ export const CrmPackages = () => {
             variant="outline"
             asChild
           >
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer">
+            <a href={bookingLink}>
               Get Starter CRM{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -112,7 +112,7 @@ export const CrmPackages = () => {
             variant="outline"
             asChild
           >
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer">
+            <a href={bookingLink}>
               Get Professional CRM{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>
@@ -169,7 +169,7 @@ export const CrmPackages = () => {
             variant="outline"
             asChild
           >
-            <a href={bookingLink} target="_blank" rel="noopener noreferrer">
+            <a href={bookingLink}>
               Get Expert CRM{" "}
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </a>

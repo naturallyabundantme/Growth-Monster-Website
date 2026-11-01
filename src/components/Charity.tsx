@@ -54,12 +54,7 @@ export const Charity = () => {
               ))}
             </ul>
           </div>
-          <a
-            href="https://mfp.org.au"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative block group"
-          >
+          <a href="https://mfp.org.au" className="relative block group">
             <div className="aspect-square rounded-3xl overflow-hidden bg-white dark:bg-card border border-border/50 relative shadow-xl p-8 flex flex-col items-center justify-between group-hover:border-primary/40 transition-all duration-300">
               <div className="w-full flex items-center justify-between">
                 <div className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
@@ -109,11 +104,7 @@ export const Charity = () => {
               className="rounded-full font-bold shadow-lg shadow-primary/20 group"
               asChild
             >
-              <a
-                href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
                 Apply for Charity Access{" "}
                 <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform inline-block" />
               </a>

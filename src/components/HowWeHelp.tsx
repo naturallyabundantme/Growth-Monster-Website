@@ -33,8 +33,6 @@ export const HowWeHelp = () => {
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
                     href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     Free Marketing Audit
@@ -62,8 +60,6 @@ export const HowWeHelp = () => {
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
                     href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     Personal Growth Portal
@@ -99,13 +95,7 @@ export const HowWeHelp = () => {
                 </li>
               </ul>
               <Button className="w-full rounded-full" variant="outline" asChild>
-                <a
-                  href="https://go.mygrowth.monster/app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Platform
-                </a>
+                <a href="https://go.mygrowth.monster/app">View Platform</a>
               </Button>
             </CardContent>
           </Card>

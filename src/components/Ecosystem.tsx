@@ -102,11 +102,7 @@ export const Ecosystem = () => {
             className="rounded-full text-lg px-10 py-7 shadow-xl shadow-primary/20 font-bold"
             asChild
           >
-            <a
-              href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
               Book Your Marketing Audit
             </a>
           </Button>

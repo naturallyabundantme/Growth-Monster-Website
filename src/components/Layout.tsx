@@ -108,8 +108,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <DropdownMenuItem asChild>
                   <a
                     href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
                     Marketing Audit
@@ -128,8 +126,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <DropdownMenuItem asChild>
                   <a
                     href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
                     Personal Growth Portal
@@ -146,11 +142,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               className="rounded-full shadow-lg shadow-primary/20"
               asChild
             >
-              <a
-                href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
                 Marketing Audit
               </a>
             </Button>
@@ -264,8 +256,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   <SheetClose asChild>
                     <a
                       href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Marketing Audit
@@ -290,8 +280,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   <SheetClose asChild>
                     <a
                       href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Personal Growth Portal
@@ -308,11 +296,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </div>
                 <SheetClose asChild>
                   <Button className="mt-4 w-full rounded-full" asChild>
-                    <a
-                      href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
                       Marketing Audit
                     </a>
                   </Button>
