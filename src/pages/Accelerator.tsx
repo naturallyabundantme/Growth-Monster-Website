@@ -31,6 +31,7 @@ import {
   Sparkles,
   CalendarClock,
 } from "lucide-react";
+import { AcceleratorTestimonials } from "@/components/AcceleratorTestimonials";
 
 const BOOKING_LINK =
   "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
@@ -183,94 +184,7 @@ const AccLanding = () => {
           </div>
         </section>
 
-        {/* Video Testimonials */}
-        <section className="py-16 md:py-24 border-b border-border/40">
-          <div className="container mx-auto px-4 max-w-6xl">
-            <div className="text-center mb-16">
-              <div className="inline-flex items-center justify-center px-4 py-1.5 mb-6 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
-                Verified Outcomes
-              </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-foreground">
-                What Happens When You Build The System
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Real partners sharing real results from a system they now own
-                and run themselves.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                {
-                  poster:
-                    "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66fc9cd946783e3a55966c89.png",
-                  src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f95ed6eaf8d2b.mp4",
-                  quote:
-                    "The single best investment into our client acquisition. Delivers the exact infrastructure needed to stop relying on sporadic word-of-mouth.",
-                  name: "Anna Woodley",
-                  role: "Entice Digital Marketing",
-                  badge: "AW",
-                },
-                {
-                  poster:
-                    "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/668784478f5b12fabdfb6842.png",
-                  src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f954816af8d2d.mp4",
-                  quote:
-                    "Grounding through simple strategies and ways of thinking has assisted me in getting to where I am. A new respect for running with clarity rather than reactiveness.",
-                  name: "Reisha Terene",
-                  role: "Private Practice Partner",
-                  badge: "RT",
-                },
-                {
-                  poster:
-                    "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/668784478f5b122d3bfb6841.png",
-                  src: "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447a3b05e73b2a129ef.mp4",
-                  quote:
-                    "Clean systems engineering and automated growth engines that replaced agency fluff with clear, mathematical acquisition tracking.",
-                  name: "Santosh",
-                  role: "Growth Partner Client",
-                  badge: "SK",
-                },
-              ].map((v) => (
-                <Card
-                  key={v.name}
-                  className="bg-card border-border/50 overflow-hidden hover:shadow-xl hover:border-primary/40 transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div
-                    className="relative w-full bg-black"
-                    style={{ aspectRatio: "16/9" }}
-                  >
-                    <video
-                      controls
-                      poster={v.poster}
-                      preload="none"
-                      className="absolute inset-0 h-full w-full object-cover"
-                    >
-                      <source src={v.src} type="video/mp4" />
-                    </video>
-                  </div>
-                  <CardContent className="p-6">
-                    <blockquote className="mb-4 text-sm italic leading-relaxed text-muted-foreground">
-                      "{v.quote}"
-                    </blockquote>
-                    <div className="flex items-center gap-3 border-t border-border/40 pt-4">
-                      <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-sm font-bold text-primary">
-                        {v.badge}
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">
-                          {v.name}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {v.role}
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+        <AcceleratorTestimonials />
 
         {/* Core 5 Growth Protocol */}
         <section className="py-16 md:py-24 bg-secondary/5 border-b border-border/40">
