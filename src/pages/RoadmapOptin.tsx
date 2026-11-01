@@ -9,7 +9,14 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { ArrowRight, CheckCircle2, ShieldCheck, Download } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowLeft,
+  CheckCircle2,
+  ShieldCheck,
+  Download,
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import {
   postTrackingEvent,
   getTrackingSessionId,
@@ -27,6 +34,8 @@ const RoadmapOptin = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  const navigate = useNavigate();
 
   // Fire a page-view event on mount so the opt-in page registers in CRM analytics
   // immediately (matching the Accelerator opt-in behaviour).
@@ -114,8 +123,16 @@ const RoadmapOptin = () => {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary/20">
       {/* Top Bar / Logo */}
-      <header className="w-full py-8 border-b border-border/40 bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4 flex justify-center items-center">
+      <header className="w-full py-6 border-b border-border/40 bg-background/80 backdrop-blur-sm">
+        <div className="container mx-auto px-4 flex justify-between items-center">
+          <Button
+            variant="ghost"
+            onClick={() => navigate(-1)}
+            className="text-muted-foreground hover:text-foreground gap-1.5 -ml-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back
+          </Button>
           <a
             href="/"
             className="flex items-center gap-3 hover:opacity-90 transition-opacity"
@@ -129,6 +146,7 @@ const RoadmapOptin = () => {
               GROWTH <span className="text-primary">MONSTER</span>
             </span>
           </a>
+          <div className="w-[72px]" aria-hidden="true" />
         </div>
       </header>
 
