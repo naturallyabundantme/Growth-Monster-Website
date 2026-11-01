@@ -121,12 +121,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <a
-                    href="https://go.mygrowth.monster/challenge"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer"
-                  >
+                  <a href="/challenge-optin" className="cursor-pointer">
                     5 Day Challenge
                   </a>
                 </DropdownMenuItem>
@@ -286,9 +281,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                   <SheetClose asChild>
                     <a
-                      href="https://go.mygrowth.monster/challenge"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="/challenge-optin"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       5 Day Challenge

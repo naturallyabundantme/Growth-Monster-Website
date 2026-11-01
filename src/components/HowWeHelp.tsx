@@ -43,9 +43,7 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href="https://go.mygrowth.monster/challenge"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/challenge-optin"
                     className="hover:text-primary transition-colors"
                   >
                     5-Day Client Challenge
@@ -73,13 +71,7 @@ export const HowWeHelp = () => {
                 </li>
               </ul>
               <Button className="w-full rounded-full" variant="outline" asChild>
-                <a
-                  href="https://go.mygrowth.monster/challenge"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Get Started
-                </a>
+                <a href="/challenge-optin">Get Started</a>
               </Button>
             </CardContent>
           </Card>

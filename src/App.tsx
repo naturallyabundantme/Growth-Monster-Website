@@ -9,6 +9,8 @@ import Accelerator from "./pages/Accelerator";
 import AcceleratorOptin from "./pages/AcceleratorOptin";
 import RoadmapOptin from "./pages/RoadmapOptin";
 import Roadmap from "./pages/Roadmap";
+import ChallengeOptin from "./pages/ChallengeOptin";
+import Challenge from "./pages/Challenge";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +34,8 @@ const App = () => (
           <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
           <Route path="/roadmap-optin" element={<RoadmapOptin />} />
           <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/challenge-optin" element={<ChallengeOptin />} />
+          <Route path="/challenge" element={<Challenge />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"
