@@ -413,10 +413,10 @@ const AccLanding = () => {
             {/* Application / Booking CTA — no price shown */}
             <div
               id="claim"
-              className="relative text-center rounded-3xl border-2 border-primary bg-card p-10 md:p-14 shadow-2xl overflow-hidden"
+              className="relative text-center rounded-3xl border-2 border-primary bg-card p-10 md:p-14 shadow-2xl"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,hsl(var(--primary)/0.1),transparent)]"></div>
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-5 py-1 rounded-full whitespace-nowrap">
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_0%,hsl(var(--primary)/0.1),transparent)] rounded-3xl pointer-events-none"></div>
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider px-5 py-1 rounded-full whitespace-nowrap z-20">
                 Apply To Work With Us
               </div>
               <div className="relative z-10">
