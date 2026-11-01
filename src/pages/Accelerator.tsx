@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -40,12 +39,6 @@ const WAVING_MONSTER =
 
 const AccLanding = () => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (sessionStorage.getItem("accelerator_access") !== "granted") {
-      navigate("/accelerator-optin", { replace: true });
-    }
-  }, [navigate]);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
