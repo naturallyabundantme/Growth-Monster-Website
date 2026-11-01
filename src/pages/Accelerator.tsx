@@ -457,8 +457,7 @@ const AccLanding = () => {
                     <strong className="text-foreground font-semibold">
                       No lock-in:
                     </strong>{" "}
-                    If we're not the right fit on the call, we'll tell you
-                    straight.
+                    If we're not the right fit, we'll tell you straight.
                   </span>
                 </p>
               </div>
