@@ -347,7 +347,7 @@ const Challenge = () => {
                   </div>
                 </div>
 
-                <h4 className="text-2xl font-bold leading-snug text-foreground">
+                <h4 className="text-2xl font-bold leading-snug text-secondary-foreground">
                   30 Days of Support &amp; Implementation
                 </h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">
