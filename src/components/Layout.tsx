@@ -357,8 +357,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </p>
                 <a
                   href="https://planetwild.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-block mb-3 bg-white p-2 rounded-lg hover:bg-white/90 transition-colors"
                 >
                   <img
@@ -442,8 +440,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <li>
                   <a
                     href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     Marketing Audit
@@ -452,8 +448,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <li>
                   <a
                     href="https://go.mygrowth.monster/challenge"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     5 Day Challenge
@@ -462,8 +456,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <li>
                   <a
                     href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     Personal Growth Portal
@@ -504,24 +496,18 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <div className="flex gap-4 pt-1">
                   <a
                     href="https://www.facebook.com/growthmonsterorg"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-secondary-foreground/70 hover:text-primary transition-colors"
                   >
                     <Facebook className="h-5 w-5" />
                   </a>
                   <a
                     href="https://www.instagram.com/growthmonsterorg"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-secondary-foreground/70 hover:text-primary transition-colors"
                   >
                     <Instagram className="h-5 w-5" />
                   </a>
                   <a
                     href="https://www.linkedin.com/company/growthmonsterorg"
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-secondary-foreground/70 hover:text-primary transition-colors"
                   >
                     <Linkedin className="h-5 w-5" />
