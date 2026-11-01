@@ -121,7 +121,7 @@ export const HowWeHelp = () => {
           <Card className="bg-primary text-primary-foreground flex flex-col h-full shadow-xl shadow-primary/20">
             <CardHeader>
               <div className="text-xs font-bold text-primary-foreground/80 uppercase tracking-widest mb-2">
-                DWY (RECOMMENDED)
+                DWY
               </div>
               <CardTitle className="text-2xl">Done With You</CardTitle>
               <p className="text-sm text-primary-foreground/80">
