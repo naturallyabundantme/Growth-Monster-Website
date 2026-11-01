@@ -90,7 +90,9 @@ const AcceleratorOptin = () => {
         <div className="container mx-auto px-4 flex justify-between items-center">
           <Button
             variant="ghost"
-            onClick={() => navigate(-1)}
+            onClick={() =>
+              window.history.length > 1 ? navigate(-1) : navigate("/")
+            }
             className="text-muted-foreground hover:text-foreground gap-1.5 -ml-2"
           >
             <ArrowLeft className="w-4 h-4" />
