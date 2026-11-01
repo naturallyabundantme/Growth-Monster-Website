@@ -195,7 +195,7 @@ const Challenge = () => {
                   />
                 </div>
                 <span className="font-medium">
-                  Join 500+ growth-minded founders
+                  Built for growth-minded founders
                 </span>
               </div>
             </div>
