@@ -28,24 +28,10 @@ const App = () => (
               </Layout>
             }
           />
-          <Route
-            path="/accelerator"
-            element={
-              <Layout>
-                <Accelerator />
-              </Layout>
-            }
-          />
+          <Route path="/accelerator" element={<Accelerator />} />
           <Route path="/accelerator-optin" element={<AcceleratorOptin />} />
           <Route path="/roadmap-optin" element={<RoadmapOptin />} />
-          <Route
-            path="/roadmap"
-            element={
-              <Layout>
-                <Roadmap />
-              </Layout>
-            }
-          />
+          <Route path="/roadmap" element={<Roadmap />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"
