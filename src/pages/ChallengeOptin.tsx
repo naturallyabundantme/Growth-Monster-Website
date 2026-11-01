@@ -42,9 +42,11 @@ const ChallengeOptin = () => {
     postTrackingEvent({
       type: "external_form_submission",
       timestamp: Date.now(),
-      formId: "challenge-optin",
-      formData: { page_view: "challenge_optin_landed" },
-      formLabels: { page_view: "Challenge Opt-In Page View" },
+      formId: "5-day-client-growth-challenge",
+      formData: { page_view: "5-day_challenge_optin_landed" },
+      formLabels: {
+        page_view: "5-Day Client Growth Challenge Opt-In — Page View",
+      },
       url: window.location.href,
       title: document.title,
       path: window.location.pathname,
@@ -58,7 +60,7 @@ const ChallengeOptin = () => {
           : "desktop",
         source: "ai_studio",
         projectId: TRACKING_IDS.projectId,
-        formName: "5-Day Challenge Opt-In — Page View",
+        formName: "5-Day Client Growth Challenge Opt-In — Page View",
       },
     });
   }, []);
@@ -76,7 +78,7 @@ const ChallengeOptin = () => {
     const trackingPayload = {
       type: "external_form_submission",
       timestamp: Date.now(),
-      formId: "challenge-optin",
+      formId: "5-day-client-growth-challenge",
       formData: {
         first_name: firstName,
         last_name: lastName,
@@ -102,7 +104,7 @@ const ChallengeOptin = () => {
           : "desktop",
         source: "ai_studio",
         projectId: TRACKING_IDS.projectId,
-        formName: "5-Day Challenge Opt-In",
+        formName: "5-Day Client Growth Challenge Signup",
       },
     };
 

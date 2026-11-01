@@ -42,7 +42,7 @@ const Challenge = () => {
     const trackingPayload = {
       type: "external_form_submission",
       timestamp: Date.now(),
-      formId: "challenge-enrollment",
+      formId: "5-day-client-growth-challenge",
       formData: {
         first_name: firstName,
         last_name: lastName,
@@ -68,7 +68,7 @@ const Challenge = () => {
           : "desktop",
         source: "ai_studio",
         projectId: TRACKING_IDS.projectId,
-        formName: "5-Day Challenge Enrollment",
+        formName: "5-Day Client Growth Challenge Signup",
       },
     };
 
