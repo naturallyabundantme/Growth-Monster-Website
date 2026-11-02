@@ -397,22 +397,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     Services
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="#partnership"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Partnership
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#consulting"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Consult
-                  </a>
-                </li>
               </ul>
             </div>
 
@@ -427,6 +411,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="hover:text-primary transition-colors"
                   >
                     Marketing Audit
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/roadmap-optin"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Growth Roadmap
                   </a>
                 </li>
                 <li>
