@@ -53,7 +53,7 @@ export const HowWeHelp = () => {
                     href="/roadmap-optin"
                     className="hover:text-primary transition-colors"
                   >
-                    90 Day Roadmap
+                    Growth Roadmap
                   </a>
                 </li>
                 <li className="flex items-center gap-2">

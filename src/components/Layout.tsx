@@ -115,7 +115,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a href="/roadmap-optin" className="cursor-pointer">
-                    90 Day Roadmap
+                    Growth Roadmap
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -266,7 +266,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       href="/roadmap-optin"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      90 Day Roadmap
+                      Growth Roadmap
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
