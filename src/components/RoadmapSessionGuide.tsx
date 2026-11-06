@@ -68,7 +68,7 @@ const STEPS: SessionStep[] = [
     tips: [
       "Log inputs daily — consistency beats intensity",
       "Review your KPIs weekly, not just at day 90",
-      "Use the CEO Dashboard between sprints to stay on course",
+      "Use the CEO Dashboard to stay on course long term",
     ],
   },
 ];
