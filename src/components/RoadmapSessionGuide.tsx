@@ -84,7 +84,7 @@ const STEPS: SessionStep[] = [
     tips: [
       "One primary KPI per goal — measurability is everything",
       "Pick a leading metric (inputs) and a lagging metric (results)",
-      "Set the target number so you know what 'done' looks like",
+      "Set target metrics so you know what 'done' looks like",
     ],
   },
   {
