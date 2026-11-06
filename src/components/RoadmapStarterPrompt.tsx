@@ -1,0 +1,167 @@
+import React, { useMemo, useState } from "react";
+import { MessageSquareText, Copy, Check, Sparkles } from "lucide-react";
+import { toast } from "sonner";
+import { GoalItem } from "./RoadmapGoalsStep";
+import { trackRoadmapMilestone } from "@/lib/tracking";
+
+interface StarterPromptProps {
+  strategyNotes: string;
+  systemsNotes: string;
+  teamNotes: string;
+  goals: GoalItem[];
+}
+
+const buildPrompt = (
+  strategyNotes: string,
+  systemsNotes: string,
+  teamNotes: string,
+  goals: GoalItem[],
+): string => {
+  const hasContent =
+    strategyNotes.trim() ||
+    systemsNotes.trim() ||
+    teamNotes.trim() ||
+    goals.some((g) => g.statement.trim());
+
+  const pillar = (label: string, notes: string) =>
+    notes.trim()
+      ? `${label}:\n${notes.trim()}`
+      : `${label}:\n(Not yet reviewed — help me work through this.)`;
+
+  const goalLines = goals
+    .map((g, i) => {
+      if (!g.statement.trim()) {
+        return `Goal ${i + 1}: (Not yet defined — help me pick the right one.)`;
+      }
+      const parts = [`Goal ${i + 1}: ${g.statement.trim()}`];
+      if (g.owner.trim()) parts.push(`  Owner: ${g.owner.trim()}`);
+      if (g.due.trim()) parts.push(`  Due: ${g.due.trim()}`);
+      if (g.kpis.trim()) parts.push(`  KPIs: ${g.kpis.trim()}`);
+      const actions = g.actions.map((a) => a.trim()).filter(Boolean);
+      if (actions.length) {
+        parts.push(
+          `  Key actions:\n${actions.map((a) => `    - ${a}`).join("\n")}`,
+        );
+      }
+      return parts.join("\n");
+    })
+    .join("\n\n");
+
+  if (!hasContent) {
+    return [
+      "Hi! I'm starting my 90-Day Growth Roadmap session and I'd love your help.",
+      "",
+      "I haven't filled in my pillars or goals yet. Can you walk me through the Strategy, Systems & Processes, and Team pillars, then help me define my 3 most important 90-day goals with the right KPIs?",
+    ].join("\n");
+  }
+
+  return [
+    "Hi! Here's where I'm at with my 90-Day Growth Roadmap. I'd love your help refining it.",
+    "",
+    "Here's my pillar review so far:",
+    "",
+    pillar("Strategy", strategyNotes),
+    "",
+    pillar("Systems & Processes", systemsNotes),
+    "",
+    pillar("Team & Culture", teamNotes),
+    "",
+    "And here are the 3 goals I'm considering for this sprint:",
+    "",
+    goalLines,
+    "",
+    "Based on this, can you:",
+    "1. Stress-test my goals against the three pillars — am I missing anything?",
+    "2. Suggest a leading (input) + lagging (result) KPI for each goal.",
+    "3. Flag the single highest-leverage action I should start this week.",
+  ].join("\n");
+};
+
+export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
+  strategyNotes,
+  systemsNotes,
+  teamNotes,
+  goals,
+}) => {
+  const [copied, setCopied] = useState(false);
+
+  const prompt = useMemo(
+    () => buildPrompt(strategyNotes, systemsNotes, teamNotes, goals),
+    [strategyNotes, systemsNotes, teamNotes, goals],
+  );
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard?.writeText(prompt);
+      setCopied(true);
+      toast.success(
+        "Starter prompt copied! Paste it into your Growth Roadmap Agent chat.",
+      );
+      trackRoadmapMilestone("starter_prompt_copied");
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      toast.error(
+        "Couldn't copy automatically — select the text and copy manually.",
+      );
+    }
+  };
+
+  return (
+    <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg">
+      {/* Header */}
+      <div className="flex items-start sm:items-center justify-between gap-4 p-6 md:p-8 border-b border-border bg-secondary/40">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+            <MessageSquareText className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="text-[11px] font-mono font-bold text-primary uppercase tracking-wider">
+              Kick Off Your Chat
+            </div>
+            <h3 className="text-xl md:text-2xl font-extrabold font-display text-foreground tracking-tight">
+              Growth Roadmap Agent
+            </h3>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-95 transition-opacity shadow-md shadow-primary/20 cursor-pointer shrink-0"
+        >
+          {copied ? (
+            <>
+              <Check className="w-4 h-4" />
+              Copied!
+            </>
+          ) : (
+            <>
+              <Copy className="w-4 h-4" />
+              Copy Starter Prompt
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Body */}
+      <div className="p-6 md:p-8 space-y-4">
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          Copy this ready-made prompt — it's auto-filled with your pillar notes
+          and goals — and paste it into your chat with the Growth Roadmap Agent
+          to get targeted, personalised guidance for your 90-day sprint.
+        </p>
+
+        <div className="relative">
+          <pre className="max-h-72 overflow-y-auto rounded-2xl bg-muted/60 border border-border p-4 md:p-5 text-xs sm:text-[13px] leading-relaxed text-foreground/90 whitespace-pre-wrap font-mono">
+            {prompt}
+          </pre>
+          <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-background/80 backdrop-blur border border-border text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
+            <Sparkles className="w-3 h-3 text-primary" />
+            Auto-filled
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RoadmapStarterPrompt;

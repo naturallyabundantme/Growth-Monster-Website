@@ -15,6 +15,7 @@ import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
 import { RoadmapGoalsStep, GoalItem } from "@/components/RoadmapGoalsStep";
 import { RoadmapExportSync } from "@/components/RoadmapExportSync";
 import RoadmapCrmSubmit from "@/components/RoadmapCrmSubmit";
+import { RoadmapStarterPrompt } from "@/components/RoadmapStarterPrompt";
 
 interface WorkspaceState {
   strategyNotes: string;
@@ -313,6 +314,13 @@ const Roadmap = () => {
             />
 
             <RoadmapCrmSubmit
+              strategyNotes={strategyNotes}
+              systemsNotes={systemsNotes}
+              teamNotes={teamNotes}
+              goals={goals}
+            />
+
+            <RoadmapStarterPrompt
               strategyNotes={strategyNotes}
               systemsNotes={systemsNotes}
               teamNotes={teamNotes}
