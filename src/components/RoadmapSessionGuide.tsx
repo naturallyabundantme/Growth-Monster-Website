@@ -42,6 +42,22 @@ const STEPS: SessionStep[] = [
   {
     id: 2,
     label: "Step 2",
+    title: "Review 3 Pillars",
+    subtitle: "Strategy, Systems & Culture — where are you now?",
+    image:
+      "https://vibe.filesafe.space/1778784211345089200/assets/e271d379-e022-44c9-9e15-bc7bfaa89f90.png",
+    description:
+      "Before you set a single goal, we review the three pillars that drive every service business: Strategy (where you're going and what's blocking you), Systems & Processes (how work gets done), and Team & Culture (who owns what). An honest audit here is what turns the goals below into something mathematical rather than aspirational.",
+    icon: Users,
+    tips: [
+      "Review all three pillars — not just the one you enjoy",
+      "Be brutally honest about bottlenecks and gaps",
+      "Capture notes per pillar so the goals are evidence-based",
+    ],
+  },
+  {
+    id: 3,
+    label: "Step 3",
     title: "Define Your 3 Goals",
     subtitle: "Pick the three moves that matter most this sprint",
     image:
@@ -51,13 +67,29 @@ const STEPS: SessionStep[] = [
     icon: Target,
     tips: [
       "Choose goals across all three pillars, not just one",
-      "Attach a single KPI to each goal — measurability is everything",
+      "Keep each goal specific enough to know when it's done",
       "Assign an owner so accountability is crystal clear",
     ],
   },
   {
-    id: 3,
-    label: "Step 3",
+    id: 4,
+    label: "Step 4",
+    title: "Assign KPIs",
+    subtitle: "Attach the metric that proves each goal is working",
+    image:
+      "https://vibe.filesafe.space/1778784211345089200/assets/cf606300-9386-4b1c-925b-9b649a194c25.png",
+    description:
+      "A goal without a KPI is just a wish. For each of your three goals, we attach a single leading and lagging metric — the number you'll check daily and weekly to know whether the actions are moving the needle. This is what turns a plan into a machine you can actually steer.",
+    icon: ClipboardList,
+    tips: [
+      "One primary KPI per goal — measurability is everything",
+      "Pick a leading metric (inputs) and a lagging metric (results)",
+      "Set the target number so you know what 'done' looks like",
+    ],
+  },
+  {
+    id: 5,
+    label: "Step 5",
     title: "Track & Execute Daily",
     subtitle: "From roadmap to daily inputs that move the needle",
     image:
@@ -74,11 +106,11 @@ const STEPS: SessionStep[] = [
 ];
 
 const OVERVIEW_ICONS = [
-  { icon: Users, label: "Bring your team" },
+  { icon: Users, label: "Set the scene" },
   { icon: ClipboardList, label: "Review 3 pillars" },
   { icon: Target, label: "Set 3 goals" },
-  { icon: CheckCircle2, label: "Assign KPIs" },
-  { icon: LineChart, label: "Track daily" },
+  { icon: LineChart, label: "Assign KPIs" },
+  { icon: CheckCircle2, label: "Track daily" },
 ];
 
 export const RoadmapSessionGuide: React.FC = () => {
