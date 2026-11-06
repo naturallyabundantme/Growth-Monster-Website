@@ -36,7 +36,7 @@ const STEPS: SessionStep[] = [
     tips: [
       "Block out a full 60 minutes with zero distractions",
       "Have your current revenue and lead numbers ready",
-      "Invite your team or VA — the session works best together",
+      "Invite your team — the session works best together",
     ],
   },
   {
