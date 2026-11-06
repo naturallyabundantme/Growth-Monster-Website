@@ -10,6 +10,7 @@ import {
 import { toast } from "sonner";
 import { trackRoadmapMilestone } from "@/lib/tracking";
 import { RoadmapDeliverablesSection } from "@/components/RoadmapDeliverablesSection";
+import { RoadmapSessionGuide } from "@/components/RoadmapSessionGuide";
 import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
 import { RoadmapGoalsStep, GoalItem } from "@/components/RoadmapGoalsStep";
 import { RoadmapExportSync } from "@/components/RoadmapExportSync";
@@ -255,6 +256,9 @@ const Roadmap = () => {
             </div>
           </div>
         </section>
+
+        {/* Visual Session Guide */}
+        <RoadmapSessionGuide />
 
         {/* Deliverables Grid */}
         <RoadmapDeliverablesSection />
