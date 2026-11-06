@@ -164,11 +164,51 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
 
       {/* Body */}
       <div className="p-6 md:p-8 space-y-4">
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          Copy this ready-made prompt — it's auto-filled with your pillar notes
-          and goals — and paste it into your chat with the Growth Roadmap Agent
-          to get targeted, personalised guidance for your 90-day sprint.
-        </p>
+        <div className="space-y-3">
+          <p className="text-sm text-foreground leading-relaxed font-semibold">
+            Get started in 4 steps:
+          </p>
+          <ol className="space-y-2.5 text-sm text-muted-foreground leading-relaxed">
+            <li className="flex items-start gap-2.5">
+              <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+                1
+              </span>
+              <span>
+                Copy the starter prompt and open the Agent above to kick off
+                your chat.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+                2
+              </span>
+              <span>
+                Work through your pillars, goals and KPIs — inputting them into
+                the Goal Builder below or directly into your Goal Setting &amp;
+                KPIs Sheet.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+                3
+              </span>
+              <span>
+                Track your daily execution using the Input &amp; Activity
+                Tracker sheet so you can see what's moving the needle.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+                4
+              </span>
+              <span>
+                Use the prompt below — it's auto-filled with your pillar notes
+                and goals — to get targeted, personalised guidance from the
+                Agent for your 90-day sprint.
+              </span>
+            </li>
+          </ol>
+        </div>
 
         <div className="relative">
           <pre className="max-h-72 overflow-y-auto rounded-2xl bg-muted/60 border border-border p-4 md:p-5 text-xs sm:text-[13px] leading-relaxed text-foreground/90 whitespace-pre-wrap font-mono">
