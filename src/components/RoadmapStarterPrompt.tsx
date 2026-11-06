@@ -13,6 +13,11 @@ import { trackRoadmapMilestone } from "@/lib/tracking";
 const AGENT_URL =
   "https://gemini.google.com/gem/13cM05V-0Sq0D8AkARF0gLE853ceWYBLM?usp=sharing";
 
+const GOAL_SETTING_SHEET_URL =
+  "https://docs.google.com/spreadsheets/d/1QhcZqGzhK2ETW34H8quV6iHKZDxUtMufecXF9NZCDRk/copy";
+const ACTIVITY_TRACKER_URL =
+  "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy";
+
 interface StarterPromptProps {
   strategyNotes: string;
   systemsNotes: string;
@@ -184,8 +189,16 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
               </span>
               <span>
                 Work through your pillars, goals and KPIs — inputting them into
-                the Goal Builder below or directly into your Goal Setting &amp;
-                KPIs Sheet.
+                the Goal Builder below or directly into your{" "}
+                <a
+                  href={GOAL_SETTING_SHEET_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
+                >
+                  Goal Setting &amp; KPIs Sheet
+                </a>
+                .
               </span>
             </li>
             <li className="flex items-start gap-2.5">
@@ -193,8 +206,16 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                 3
               </span>
               <span>
-                Track your daily execution using the Input &amp; Activity
-                Tracker sheet so you can see what's moving the needle.
+                Track your daily execution using the{" "}
+                <a
+                  href={ACTIVITY_TRACKER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
+                >
+                  Input &amp; Activity Tracker
+                </a>{" "}
+                so you can see what's moving the needle.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
