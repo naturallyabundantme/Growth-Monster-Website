@@ -83,7 +83,7 @@ const STEPS: SessionStep[] = [
     icon: ClipboardList,
     tips: [
       "One primary KPI per goal — measurability is everything",
-      "Pick a leading metric (inputs) + a lagging metric (results)",
+      "Leading (inputs) and lagging metrics (results)",
       "Set target metrics so you know what 'done' looks like",
     ],
   },
@@ -100,6 +100,21 @@ const STEPS: SessionStep[] = [
     tips: [
       "Log inputs daily — consistency beats intensity",
       "Review your KPIs weekly, not just at day 90",
+    ],
+  },
+  {
+    id: 6,
+    label: "Step 6",
+    title: "Repeat in 90 Days",
+    subtitle: "Track long term on the CEO Dashboard",
+    image:
+      "https://vibe.filesafe.space/1778784211345089200/assets/aa457e8f-3082-4a66-92da-926ab5103b7e.png",
+    description:
+      "A single sprint is just the start. At day 90, we review what worked, what didn't, and roll the next sprint on the CEO Dashboard — your long-term command centre for tracking every KPI, sprint after sprint. This is how a one-off plan becomes a repeatable growth system you run quarter after quarter.",
+    icon: CheckCircle2,
+    tips: [
+      "Book a 90-day review before the sprint ends",
+      "Carry forward the wins, retire what didn't move the needle",
       "Use the CEO Dashboard to stay on course long term",
     ],
   },
@@ -110,7 +125,7 @@ const OVERVIEW_ICONS = [
   { icon: ClipboardList, label: "Review 3 pillars" },
   { icon: Target, label: "Set 3 goals" },
   { icon: LineChart, label: "Assign KPIs" },
-  { icon: CheckCircle2, label: "Track daily" },
+  { icon: CheckCircle2, label: "Repeat in 90 days" },
 ];
 
 export const RoadmapSessionGuide: React.FC = () => {

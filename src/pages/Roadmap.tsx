@@ -261,6 +261,13 @@ const Roadmap = () => {
         {/* Visual Session Guide */}
         <RoadmapSessionGuide />
 
+        <RoadmapStarterPrompt
+          strategyNotes={strategyNotes}
+          systemsNotes={systemsNotes}
+          teamNotes={teamNotes}
+          goals={goals}
+        />
+
         {/* Deliverables Grid */}
         <RoadmapDeliverablesSection />
 
@@ -314,13 +321,6 @@ const Roadmap = () => {
             />
 
             <RoadmapCrmSubmit
-              strategyNotes={strategyNotes}
-              systemsNotes={systemsNotes}
-              teamNotes={teamNotes}
-              goals={goals}
-            />
-
-            <RoadmapStarterPrompt
               strategyNotes={strategyNotes}
               systemsNotes={systemsNotes}
               teamNotes={teamNotes}
