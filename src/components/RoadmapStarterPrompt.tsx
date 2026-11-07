@@ -196,8 +196,17 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
               </span>
               <span>
                 Copy the starter prompt — it's auto-filled with your pillar
-                notes and goals — and open the Agent to get targeted,
-                personalised guidance for your 90-day sprint.
+                notes and goals — and{" "}
+                <a
+                  href={AGENT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackRoadmapMilestone("agent_link_clicked")}
+                  className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
+                >
+                  open the Agent
+                </a>{" "}
+                to get targeted, personalised guidance for your 90-day sprint.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
