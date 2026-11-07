@@ -121,7 +121,10 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
   };
 
   return (
-    <div className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg">
+    <div
+      id="agent"
+      className="rounded-3xl border border-border bg-card overflow-hidden shadow-lg scroll-mt-24"
+    >
       {/* Header */}
       <div className="flex items-start sm:items-center justify-between gap-4 p-6 md:p-8 border-b border-border bg-secondary/40">
         <div className="flex items-center gap-3">

@@ -22,7 +22,7 @@ interface SessionStep {
   tips: string[];
 }
 
-const STEPS: SessionStep[] = [
+export const SESSION_STEPS: SessionStep[] = [
   {
     id: 1,
     label: "Step 1",
@@ -130,10 +130,11 @@ const OVERVIEW_ICONS = [
 
 export const RoadmapSessionGuide: React.FC = () => {
   const [active, setActive] = useState(0);
-  const step = STEPS[active];
+  const step = SESSION_STEPS[active];
   const Icon = step.icon;
 
-  const goNext = () => setActive((p) => Math.min(p + 1, STEPS.length - 1));
+  const goNext = () =>
+    setActive((p) => Math.min(p + 1, SESSION_STEPS.length - 1));
   const goPrev = () => setActive((p) => Math.max(p - 1, 0));
 
   return (
@@ -240,7 +241,7 @@ export const RoadmapSessionGuide: React.FC = () => {
 
             {/* Progress dots */}
             <div className="flex items-center gap-2">
-              {STEPS.map((s, i) => (
+              {SESSION_STEPS.map((s, i) => (
                 <button
                   key={s.id}
                   type="button"
@@ -255,7 +256,7 @@ export const RoadmapSessionGuide: React.FC = () => {
               ))}
             </div>
 
-            {active === STEPS.length - 1 ? (
+            {active === SESSION_STEPS.length - 1 ? (
               <a
                 href="#workshop"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-95 transition-all shadow-md shadow-primary/20 cursor-pointer"

@@ -17,6 +17,7 @@ import { RoadmapExportSync } from "@/components/RoadmapExportSync";
 import RoadmapCrmSubmit from "@/components/RoadmapCrmSubmit";
 import { RoadmapStarterPrompt } from "@/components/RoadmapStarterPrompt";
 import { RoadmapNextSteps } from "@/components/RoadmapNextSteps";
+import RoadmapSideNav from "@/components/RoadmapSideNav";
 
 interface WorkspaceState {
   strategyNotes: string;
@@ -176,6 +177,8 @@ const Roadmap = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
+      {/* Floating side step navigation */}
+      <RoadmapSideNav />
       {/* Top Banner */}
       <div className="bg-primary/15 border-b border-primary/30 px-4 py-2 text-center text-xs font-medium text-primary flex items-center justify-center gap-2">
         <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
