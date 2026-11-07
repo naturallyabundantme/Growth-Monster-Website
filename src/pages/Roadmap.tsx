@@ -356,9 +356,6 @@ const Roadmap = () => {
           </div>
         </section>
 
-        {/* Deliverables Grid */}
-        <RoadmapDeliverablesSection />
-
         {/* Upgrade Banner */}
         <section className="rounded-3xl border border-primary/40 bg-gradient-to-b from-card via-card to-background p-8 md:p-12 text-center space-y-5 relative overflow-hidden shadow-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
@@ -390,6 +387,9 @@ const Roadmap = () => {
             </a>
           </div>
         </section>
+
+        {/* Deliverables Grid */}
+        <RoadmapDeliverablesSection />
       </main>
     </div>
   );
