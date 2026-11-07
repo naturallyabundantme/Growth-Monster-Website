@@ -137,34 +137,6 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
             </h3>
           </div>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <a
-            href={AGENT_URL}
-            onClick={() => trackRoadmapMilestone("agent_link_clicked")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary text-secondary-foreground border border-border text-sm font-bold hover:opacity-90 transition-opacity shadow-md cursor-pointer"
-          >
-            <MessageSquareText className="w-4 h-4" />
-            <span className="hidden sm:inline">Open the Agent</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-95 transition-opacity shadow-md shadow-primary/20 cursor-pointer shrink-0"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4" />
-                Copied!
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                <span className="hidden sm:inline">Copy Starter Prompt</span>
-              </>
-            )}
-          </button>
-        </div>
       </div>
 
       {/* Body */}
