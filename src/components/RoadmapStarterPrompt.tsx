@@ -195,8 +195,14 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                 2
               </span>
               <span>
-                Copy the starter prompt — it's auto-filled with your pillar
-                notes and goals — and{" "}
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="font-semibold text-primary underline underline-offset-2 hover:opacity-80 cursor-pointer"
+                >
+                  Copy the starter prompt
+                </button>{" "}
+                — it's auto-filled with your pillar notes and goals — and{" "}
                 <a
                   href={AGENT_URL}
                   target="_blank"
