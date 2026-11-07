@@ -119,3 +119,29 @@ export const trackRoadmapMilestone = (
     },
   });
 };
+
+// --- Opt-in form validation & bot guard ---
+// Lightweight client-side guard so blank or bot-filled submissions never reach
+// the CRM analytics. A real visitor must supply a name, a valid email and a phone.
+
+// Honeypot — bots tend to fill "company_url" / "website"; humans never see it
+// because the field is visually hidden and tabIndex is -1.
+export const HONEYPOT_FIELD = "company_url";
+
+export const isHoneypotFilled = (value: string): boolean =>
+  (value || "").trim().length > 0;
+
+export const isValidOptinSubmission = (
+  name: string,
+  email: string,
+  phone: string,
+): boolean => {
+  const n = (name || "").trim();
+  const e = (email || "").trim();
+  const p = (phone || "").trim();
+  if (!n || !e || !p) return false;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return false;
+  // Reject names that are only symbols/whitespace/digits (common bot garbage).
+  if (/^[\s\W\d]+$/.test(n)) return false;
+  return true;
+};

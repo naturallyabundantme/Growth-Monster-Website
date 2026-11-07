@@ -15,6 +15,9 @@ import {
   postTrackingEvent,
   getTrackingSessionId,
   TRACKING_IDS,
+  isValidOptinSubmission,
+  HONEYPOT_FIELD,
+  isHoneypotFilled,
 } from "@/lib/tracking";
 
 const WAVING_MONSTER =
@@ -28,12 +31,26 @@ const AcceleratorOptin = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   const navigate = useNavigate();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+
+    // Honeypot: a bot filled the hidden field — silently pretend success but
+    // never send to the CRM, so blank/spam submissions never reach analytics.
+    if (isHoneypotFilled(honeypot)) {
+      setSubmitted(true);
+      sessionStorage.setItem("accelerator_access", "granted");
+      setTimeout(() => {
+        window.location.href = "/accelerator";
+      }, 1200);
+      return;
+    }
+
+    // Block empty / invalid submissions from ever hitting the CRM.
+    if (!isValidOptinSubmission(name, email, phone)) return;
 
     const trimmedName = name.trim();
     const firstSpace = trimmedName.indexOf(" ");
@@ -48,8 +65,8 @@ const AcceleratorOptin = () => {
       formData: {
         first_name: firstName,
         last_name: lastName,
-        email,
-        phone,
+        email: email.trim(),
+        phone: phone.trim(),
       },
       formLabels: {
         first_name: "First Name",
@@ -201,6 +218,20 @@ const AcceleratorOptin = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+              {/* Honeypot — hidden from humans, bots fill it */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+              >
+                <input
+                  type="text"
+                  name={HONEYPOT_FIELD}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div className="space-y-1.5">
                 <Label htmlFor="name" className="text-sm font-semibold">
                   Full Name

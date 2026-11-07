@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,6 +22,9 @@ import {
   postTrackingEvent,
   getTrackingSessionId,
   TRACKING_IDS,
+  isValidOptinSubmission,
+  HONEYPOT_FIELD,
+  isHoneypotFilled,
 } from "@/lib/tracking";
 
 const WAVING_MONSTER =
@@ -34,40 +37,26 @@ const ChallengeOptin = () => {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   const navigate = useNavigate();
 
-  // Page view tracking
-  useEffect(() => {
-    postTrackingEvent({
-      type: "external_form_submission",
-      timestamp: Date.now(),
-      formId: "5-day-client-growth-challenge",
-      formData: { page_view: "5-day_challenge_optin_landed" },
-      formLabels: {
-        page_view: "5-Day Client Growth Challenge Opt-In — Page View",
-      },
-      url: window.location.href,
-      title: document.title,
-      path: window.location.pathname,
-      trackingId: TRACKING_IDS.trackingId,
-      locationId: TRACKING_IDS.locationId,
-      projectId: TRACKING_IDS.projectId,
-      sessionId: getTrackingSessionId(),
-      properties: {
-        deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
-          ? "mobile"
-          : "desktop",
-        source: "ai_studio",
-        projectId: TRACKING_IDS.projectId,
-        formName: "5-Day Client Growth Challenge Opt-In — Page View",
-      },
-    });
-  }, []);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+
+    // Honeypot: a bot filled the hidden field — silently pretend success but
+    // never send to the CRM, so blank/spam submissions never reach analytics.
+    if (isHoneypotFilled(honeypot)) {
+      setSubmitted(true);
+      sessionStorage.setItem("challenge_access", "granted");
+      setTimeout(() => {
+        window.location.href = CHALLENGE_URL;
+      }, 1200);
+      return;
+    }
+
+    // Block empty / invalid submissions from ever hitting the CRM.
+    if (!isValidOptinSubmission(name, email, phone)) return;
 
     const trimmedName = name.trim();
     const firstSpace = trimmedName.indexOf(" ");
@@ -82,8 +71,8 @@ const ChallengeOptin = () => {
       formData: {
         first_name: firstName,
         last_name: lastName,
-        email,
-        phone,
+        email: email.trim(),
+        phone: phone.trim(),
       },
       formLabels: {
         first_name: "First Name",
@@ -240,6 +229,20 @@ const ChallengeOptin = () => {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+              {/* Honeypot — hidden from humans, bots fill it */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+              >
+                <input
+                  type="text"
+                  name={HONEYPOT_FIELD}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div className="space-y-1.5">
                 <Label
                   htmlFor="challenge-name"

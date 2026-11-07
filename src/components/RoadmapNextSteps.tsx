@@ -62,8 +62,11 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               Your Next Steps
             </div>
             <h3 className="text-xl md:text-2xl font-extrabold font-display text-foreground tracking-tight">
-              Get Expert Eyes On Your 90-Day Plan
+              Turn This Into Your Plan
             </h3>
+            <p className="text-sm text-muted-foreground mt-1">
+              Get expert eyes on your 90-day plan
+            </p>
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
