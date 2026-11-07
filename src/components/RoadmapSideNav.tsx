@@ -80,9 +80,9 @@ export const RoadmapSideNav: React.FC = () => {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Toggle step navigation"
-        className="lg:hidden fixed bottom-6 right-6 z-50 w-14 h-14 rounded-2xl bg-primary text-primary-foreground shadow-2xl shadow-primary/40 flex items-center justify-center cursor-pointer"
+        className="lg:hidden fixed bottom-5 right-5 z-50 w-11 h-11 rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/30 flex items-center justify-center cursor-pointer"
       >
-        <Compass className="w-6 h-6" />
+        <Compass className="w-5 h-5" />
       </button>
 
       {/* Mobile drawer */}
@@ -92,11 +92,11 @@ export const RoadmapSideNav: React.FC = () => {
           onClick={() => setOpen(false)}
         >
           <div
-            className="absolute right-0 top-0 bottom-0 w-72 max-w-[80vw] bg-card border-l border-border p-5 overflow-y-auto shadow-2xl"
+            className="absolute right-0 top-0 bottom-0 w-64 max-w-[80vw] bg-card border-l border-border p-4 overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="text-[11px] font-mono font-bold text-primary uppercase tracking-wider mb-3">
-              Your Process Steps
+            <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider mb-3">
+              Your process steps
             </div>
             <SideNavList
               activeId={activeId}
@@ -108,17 +108,15 @@ export const RoadmapSideNav: React.FC = () => {
         </div>
       )}
 
-      {/* Desktop floating side menu */}
-      <aside className="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-5 z-30 flex-col gap-1.5 max-h-[82vh] overflow-y-auto p-1">
-        <div className="rounded-2xl border border-border bg-card/90 backdrop-blur-md shadow-xl p-2.5">
-          <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider mb-2 px-1.5">
-            Your process
-          </div>
+      {/* Desktop floating compact icon rail */}
+      <aside className="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-3 z-30">
+        <div className="rounded-2xl border border-border bg-card/85 backdrop-blur-md shadow-lg p-1.5 flex flex-col gap-1">
           <SideNavList
             activeId={activeId}
             items={NAV_ITEMS}
             onJump={scrollTo}
             onTop={scrollToTop}
+            compact
           />
         </div>
       </aside>
@@ -131,31 +129,66 @@ const SideNavList: React.FC<{
   items: NavItem[];
   onJump: (id: string) => void;
   onTop: () => void;
-}> = ({ activeId, items, onJump, onTop }) => (
+  compact?: boolean;
+}> = ({ activeId, items, onJump, onTop, compact }) => (
   <nav className="flex flex-col gap-1">
     {items.map((item, i) => {
       const Icon = item.icon;
       const isActive = !!item.id && activeId === item.id;
+      const handleClick = () => {
+        if (item.href) {
+          trackRoadmapMilestone("agent_link_clicked");
+          window.open(item.href, "_blank", "noopener,noreferrer");
+        } else if (item.id) {
+          onJump(item.id);
+        } else {
+          onTop();
+        }
+      };
+
+      if (compact) {
+        return (
+          <button
+            key={i}
+            type="button"
+            onClick={handleClick}
+            aria-label={item.label}
+            aria-current={isActive ? "true" : undefined}
+            className={`group relative flex items-center justify-center w-9 h-9 rounded-xl transition-all cursor-pointer ${
+              isActive
+                ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                : "text-muted-foreground hover:text-foreground hover:bg-muted"
+            }`}
+          >
+            <Icon className="w-4 h-4" />
+            <span
+              className={`absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-bold font-mono flex items-center justify-center ${
+                isActive
+                  ? "bg-primary-foreground text-primary"
+                  : "bg-muted text-muted-foreground border border-border"
+              }`}
+            >
+              {i + 1}
+            </span>
+            {/* Hover label that slides out to the left, clear of the rail */}
+            <span className="pointer-events-none absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-foreground px-2 py-1 text-[11px] font-semibold text-background opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 z-10">
+              {item.label}
+            </span>
+          </button>
+        );
+      }
+
       return (
         <button
           key={i}
           type="button"
-          onClick={() => {
-            if (item.href) {
-              trackRoadmapMilestone("agent_link_clicked");
-              window.open(item.href, "_blank", "noopener,noreferrer");
-            } else if (item.id) {
-              onJump(item.id);
-            } else {
-              onTop();
-            }
-          }}
+          onClick={handleClick}
+          aria-current={isActive ? "true" : undefined}
           className={`group inline-flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
             isActive
               ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
               : "text-muted-foreground hover:text-foreground hover:bg-muted"
           }`}
-          aria-current={isActive ? "true" : undefined}
         >
           <span
             className={`flex items-center justify-center w-6 h-6 rounded-lg text-[10px] font-bold font-mono shrink-0 ${
