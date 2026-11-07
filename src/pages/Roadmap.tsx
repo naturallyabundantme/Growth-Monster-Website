@@ -308,6 +308,28 @@ const Roadmap = () => {
               handleManualSave={handleManualSave}
             />
 
+            <div className="rounded-3xl border border-primary/30 bg-primary/5 p-6 md:p-8 text-center space-y-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
+                <Target className="w-3.5 h-3.5" />
+                Your 90-Day Growth Blueprint
+              </div>
+              <h3 className="text-2xl font-bold font-display text-foreground">
+                {3 - goalsDefinedCount === 0
+                  ? "All 3 Goals Defined!"
+                  : `${3 - goalsDefinedCount} Goals To Go`}
+              </h3>
+              <p className="text-xs md:text-sm text-muted-foreground max-w-xl mx-auto">
+                {3 - goalsDefinedCount === 0
+                  ? "Your 90-day execution framework is locked in. Export to Markdown, download as CSV, or sync directly into your spreadsheets."
+                  : "Finish defining all three goals above, then sync them into your Growth Tracking Spreadsheet and Process Checklist."}
+              </p>
+              <div className="flex items-center justify-center gap-4 text-xs font-mono text-primary font-semibold pt-2">
+                <span>{pillarsReviewedCount}/3 pillars reviewed</span>
+                <span>•</span>
+                <span>{goalsDefinedCount}/3 goals defined</span>
+              </div>
+            </div>
+
             <RoadmapExportSync
               strategyNotes={strategyNotes}
               systemsNotes={systemsNotes}
@@ -331,28 +353,6 @@ const Roadmap = () => {
               teamNotes={teamNotes}
               goals={goals}
             />
-
-            <div className="rounded-3xl border border-primary/30 bg-primary/5 p-6 md:p-8 text-center space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-wider">
-                <Target className="w-3.5 h-3.5" />
-                Your 90-Day Growth Blueprint
-              </div>
-              <h3 className="text-2xl font-bold font-display text-foreground">
-                {3 - goalsDefinedCount === 0
-                  ? "All 3 Goals Defined!"
-                  : `${3 - goalsDefinedCount} Goals To Go`}
-              </h3>
-              <p className="text-xs md:text-sm text-muted-foreground max-w-xl mx-auto">
-                {3 - goalsDefinedCount === 0
-                  ? "Your 90-day execution framework is locked in. Export to Markdown, download as CSV, or sync directly into your spreadsheets."
-                  : "Finish defining all three goals above, then sync them into your Growth Tracking Spreadsheet and Process Checklist."}
-              </p>
-              <div className="flex items-center justify-center gap-4 text-xs font-mono text-primary font-semibold pt-2">
-                <span>{pillarsReviewedCount}/3 pillars reviewed</span>
-                <span>•</span>
-                <span>{goalsDefinedCount}/3 goals defined</span>
-              </div>
-            </div>
           </div>
         </section>
 
