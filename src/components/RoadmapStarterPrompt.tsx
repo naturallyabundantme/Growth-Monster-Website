@@ -10,12 +10,12 @@ import { toast } from "sonner";
 import { GoalItem } from "./RoadmapGoalsStep";
 import { trackRoadmapMilestone } from "@/lib/tracking";
 
-const AGENT_URL =
+export const AGENT_URL =
   "https://gemini.google.com/gem/13cM05V-0Sq0D8AkARF0gLE853ceWYBLM?usp=sharing";
 
-const GOAL_SETTING_SHEET_URL =
+export const GOAL_SETTING_SHEET_URL =
   "https://docs.google.com/spreadsheets/d/1QhcZqGzhK2ETW34H8quV6iHKZDxUtMufecXF9NZCDRk/copy";
-const ACTIVITY_TRACKER_URL =
+export const ACTIVITY_TRACKER_URL =
   "https://docs.google.com/spreadsheets/d/1tlCAmguJmmx8Af1URCryk4mDfaulfTQwbEadzoQGeMQ/copy";
 
 interface StarterPromptProps {
@@ -25,7 +25,7 @@ interface StarterPromptProps {
   goals: GoalItem[];
 }
 
-const buildPrompt = (
+export const buildPrompt = (
   strategyNotes: string,
   systemsNotes: string,
   teamNotes: string,
