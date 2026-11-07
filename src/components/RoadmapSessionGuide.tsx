@@ -108,13 +108,13 @@ const STEPS: SessionStep[] = [
     title: "Repeat in 90 Days",
     subtitle: "Track long term on the CEO Dashboard",
     image:
-      "https://vibe.filesafe.space/1778784211345089200/assets/aa457e8f-3082-4a66-92da-926ab5103b7e.png",
+      "https://vibe.filesafe.space/1778784211345089200/assets/e20b2a06-85a3-4816-893b-9a8a37db5828.png",
     description:
       "A single sprint is just the start. At day 90, we review what worked, what didn't, and roll the next sprint on the CEO Dashboard — your long-term command centre for tracking every KPI, sprint after sprint. This is how a one-off plan becomes a repeatable growth system you run quarter after quarter.",
     icon: CheckCircle2,
     tips: [
       "Book a 90-day review before the sprint ends",
-      "Carry forward the wins, retire what didn't move the needle",
+      "Carry forward the wins, retire what didn't work out",
       "Use the CEO Dashboard to stay on course long term",
     ],
   },
@@ -255,15 +255,24 @@ export const RoadmapSessionGuide: React.FC = () => {
               ))}
             </div>
 
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={active === STEPS.length - 1}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-95 transition-all shadow-md shadow-primary/20 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-            >
-              <span className="hidden sm:inline">Next</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
+            {active === STEPS.length - 1 ? (
+              <a
+                href="#workshop"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-95 transition-all shadow-md shadow-primary/20 cursor-pointer"
+              >
+                <span>Growth Roadmap Builder</span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={goNext}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-95 transition-all shadow-md shadow-primary/20 cursor-pointer"
+              >
+                <span className="hidden sm:inline">Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
       </div>
