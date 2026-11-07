@@ -268,9 +268,6 @@ const Roadmap = () => {
           goals={goals}
         />
 
-        {/* Deliverables Grid */}
-        <RoadmapDeliverablesSection />
-
         {/* Goal Builder Workshop */}
         <section id="workshop" className="scroll-mt-24">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -350,6 +347,9 @@ const Roadmap = () => {
             </div>
           </div>
         </section>
+
+        {/* Deliverables Grid */}
+        <RoadmapDeliverablesSection />
 
         {/* Upgrade Banner */}
         <section className="rounded-3xl border border-primary/40 bg-gradient-to-b from-card via-card to-background p-8 md:p-12 text-center space-y-5 relative overflow-hidden shadow-2xl">

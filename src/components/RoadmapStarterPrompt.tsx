@@ -179,8 +179,15 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                 1
               </span>
               <span>
-                Copy the starter prompt and open the Agent above to kick off
-                your chat.
+                If you can, work through the{" "}
+                <a
+                  href="#workshop"
+                  className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
+                >
+                  Goal Builder
+                </a>{" "}
+                below — review your pillars, commit to your 3 goals, and assign
+                the KPIs that prove they're working.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
@@ -188,8 +195,17 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                 2
               </span>
               <span>
-                Work through your pillars, goals and KPIs — inputting them into
-                the Goal Builder below or directly into your{" "}
+                Copy the starter prompt — it's auto-filled with your pillar
+                notes and goals — and open the Agent to get targeted,
+                personalised guidance for your 90-day sprint.
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+                3
+              </span>
+              <span>
+                Or input your goals directly into your{" "}
                 <a
                   href={GOAL_SETTING_SHEET_URL}
                   target="_blank"
@@ -203,7 +219,7 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
             </li>
             <li className="flex items-start gap-2.5">
               <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
-                3
+                4
               </span>
               <span>
                 Track your daily execution using the{" "}
@@ -216,16 +232,6 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                   Input &amp; Activity Tracker
                 </a>{" "}
                 so you can see what's moving the needle.
-              </span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
-                4
-              </span>
-              <span>
-                Use the prompt below — it's auto-filled with your pillar notes
-                and goals — to get targeted, personalised guidance from the
-                Agent for your 90-day sprint.
               </span>
             </li>
           </ol>
