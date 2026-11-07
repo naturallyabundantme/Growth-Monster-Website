@@ -232,8 +232,8 @@ export const RoadmapDeliverablesSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Bonuses */}
-      <div className="space-y-5">
+      {/* Bonuses — Keep Historical Records (CEO Dashboard) */}
+      <div id="ceo-dashboard" className="space-y-5 scroll-mt-24">
         <div className="flex items-center gap-3">
           <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-secondary border border-border text-foreground shrink-0">
             <Gift className="w-4 h-4" />

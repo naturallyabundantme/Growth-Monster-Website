@@ -262,15 +262,8 @@ const Roadmap = () => {
           </div>
         </section>
 
-        {/* Visual Session Guide */}
+        {/* Visual Session Guide — Overview */}
         <RoadmapSessionGuide />
-
-        <RoadmapStarterPrompt
-          strategyNotes={strategyNotes}
-          systemsNotes={systemsNotes}
-          teamNotes={teamNotes}
-          goals={goals}
-        />
 
         {/* Goal Builder Workshop */}
         <section id="workshop" className="scroll-mt-24">
@@ -333,16 +326,6 @@ const Roadmap = () => {
               </div>
             </div>
 
-            <RoadmapExportSync
-              strategyNotes={strategyNotes}
-              systemsNotes={systemsNotes}
-              teamNotes={teamNotes}
-              goals={goals}
-              sheetSyncUrl={sheetSyncUrl}
-              setSheetSyncUrl={setSheetSyncUrl}
-              persistState={persistState}
-            />
-
             <RoadmapCrmSubmit
               strategyNotes={strategyNotes}
               systemsNotes={systemsNotes}
@@ -357,6 +340,27 @@ const Roadmap = () => {
               goals={goals}
             />
           </div>
+        </section>
+
+        {/* Copy Prompt */}
+        <RoadmapStarterPrompt
+          strategyNotes={strategyNotes}
+          systemsNotes={systemsNotes}
+          teamNotes={teamNotes}
+          goals={goals}
+        />
+
+        {/* Record Results */}
+        <section id="record" className="scroll-mt-24">
+          <RoadmapExportSync
+            strategyNotes={strategyNotes}
+            systemsNotes={systemsNotes}
+            teamNotes={teamNotes}
+            goals={goals}
+            sheetSyncUrl={sheetSyncUrl}
+            setSheetSyncUrl={setSheetSyncUrl}
+            persistState={persistState}
+          />
         </section>
 
         {/* Upgrade Banner */}

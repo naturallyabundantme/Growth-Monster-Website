@@ -161,7 +161,7 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                 >
                   Goal Builder
                 </a>{" "}
-                below — review your pillars, commit to your 3 goals, and assign
+                above — review your pillars, commit to your 3 goals, and assign
                 the KPIs that prove they're working.
               </span>
             </li>

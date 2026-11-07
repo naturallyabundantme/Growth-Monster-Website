@@ -1,85 +1,76 @@
 import React, { useState, useEffect } from "react";
 import {
-  CalendarClock,
-  Users,
+  Eye,
   Target,
-  ClipboardList,
-  LineChart,
-  CheckCircle2,
-  Compass,
-  Download,
+  Copy,
   Bot,
+  FileSpreadsheet,
+  LineChart,
+  Gauge,
+  RotateCcw,
+  Compass,
 } from "lucide-react";
-import { SESSION_STEPS } from "./RoadmapSessionGuide";
+import { AGENT_URL } from "./RoadmapStarterPrompt";
+import { trackRoadmapMilestone } from "@/lib/tracking";
 
 interface NavItem {
-  id: string;
+  id?: string; // scroll target
+  href?: string; // external link
   label: string;
   icon: React.ElementType;
 }
 
-const STEP_ICONS = [
-  CalendarClock,
-  Users,
-  Target,
-  ClipboardList,
-  LineChart,
-  CheckCircle2,
-];
-
+// The full Growth Roadmap process, in order:
+// Overview > Goal Builder > Copy Prompt > AI Chat > Record Results >
+// Track Performance > Keep Historical Records (CEO Dashboard) > Repeat
 const NAV_ITEMS: NavItem[] = [
-  ...SESSION_STEPS.map((s, i) => ({
-    id: `session-guide`,
-    label: s.label,
-    icon: STEP_ICONS[i] ?? Compass,
-  })),
-  {
-    id: "workshop",
-    label: "Goal Builder",
-    icon: Compass,
-  },
-  {
-    id: "agent",
-    label: "Growth Roadmap Agent",
-    icon: Bot,
-  },
-  {
-    id: "deliverables",
-    label: "Growth Roadmap Assets",
-    icon: Download,
-  },
+  { id: "session-guide", label: "Overview", icon: Eye },
+  { id: "workshop", label: "Goal Builder", icon: Target },
+  { id: "agent", label: "Copy Prompt", icon: Copy },
+  { href: AGENT_URL, label: "AI Chat", icon: Bot },
+  { id: "record", label: "Record Results", icon: FileSpreadsheet },
+  { id: "deliverables", label: "Track Performance", icon: LineChart },
+  { id: "ceo-dashboard", label: "CEO Dashboard", icon: Gauge },
+  { label: "Repeat", icon: RotateCcw },
 ];
 
 export const RoadmapSideNav: React.FC = () => {
   const [activeId, setActiveId] = useState<string>("");
   const [open, setOpen] = useState(false);
 
+  // Scroll-spy: highlight the last step whose top has passed the offset line.
+  // Iterating in NAV order (which matches page order) and overwriting handles
+  // nested anchors (e.g. #ceo-dashboard inside #deliverables) correctly.
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
+    const offset = 160;
+    const onScroll = () => {
+      let current = "";
+      for (const item of NAV_ITEMS) {
+        if (!item.id) continue;
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= offset) {
+          current = item.id;
         }
-      },
-      {
-        rootMargin: "-20% 0px -70% 0px",
-        threshold: 0,
-      },
-    );
-    sections.forEach((s) => s && observer.observe(s));
-    return () => observer.disconnect();
+      }
+      setActiveId(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
-      setOpen(false);
     }
+    setOpen(false);
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpen(false);
   };
 
   return (
@@ -111,21 +102,23 @@ export const RoadmapSideNav: React.FC = () => {
               activeId={activeId}
               items={NAV_ITEMS}
               onJump={scrollTo}
+              onTop={scrollToTop}
             />
           </div>
         </div>
       )}
 
       {/* Desktop floating side menu */}
-      <aside className="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-5 z-30 flex-col gap-1.5 max-h-[78vh] overflow-y-auto p-1">
+      <aside className="hidden lg:flex fixed top-1/2 -translate-y-1/2 right-5 z-30 flex-col gap-1.5 max-h-[82vh] overflow-y-auto p-1">
         <div className="rounded-2xl border border-border bg-card/90 backdrop-blur-md shadow-xl p-2.5">
           <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-wider mb-2 px-1.5">
-            Go to step
+            Your process
           </div>
           <SideNavList
             activeId={activeId}
             items={NAV_ITEMS}
             onJump={scrollTo}
+            onTop={scrollToTop}
           />
         </div>
       </aside>
@@ -137,16 +130,26 @@ const SideNavList: React.FC<{
   activeId: string;
   items: NavItem[];
   onJump: (id: string) => void;
-}> = ({ activeId, items, onJump }) => (
+  onTop: () => void;
+}> = ({ activeId, items, onJump, onTop }) => (
   <nav className="flex flex-col gap-1">
     {items.map((item, i) => {
       const Icon = item.icon;
-      const isActive = activeId === item.id;
+      const isActive = !!item.id && activeId === item.id;
       return (
         <button
           key={i}
           type="button"
-          onClick={() => onJump(item.id)}
+          onClick={() => {
+            if (item.href) {
+              trackRoadmapMilestone("agent_link_clicked");
+              window.open(item.href, "_blank", "noopener,noreferrer");
+            } else if (item.id) {
+              onJump(item.id);
+            } else {
+              onTop();
+            }
+          }}
           className={`group inline-flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
             isActive
               ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
@@ -161,7 +164,7 @@ const SideNavList: React.FC<{
                 : "bg-muted text-muted-foreground group-hover:text-foreground"
             }`}
           >
-            {i < 6 ? i + 1 : <Icon className="w-3.5 h-3.5" />}
+            {i + 1}
           </span>
           <span className="leading-tight text-left">{item.label}</span>
           <Icon
