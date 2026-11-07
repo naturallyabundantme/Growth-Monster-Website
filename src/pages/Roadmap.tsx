@@ -15,7 +15,6 @@ import { RoadmapReviewStep } from "@/components/RoadmapReviewStep";
 import { RoadmapGoalsStep, GoalItem } from "@/components/RoadmapGoalsStep";
 import { RoadmapExportSync } from "@/components/RoadmapExportSync";
 import RoadmapCrmSubmit from "@/components/RoadmapCrmSubmit";
-import { RoadmapStarterPrompt } from "@/components/RoadmapStarterPrompt";
 import { RoadmapNextSteps } from "@/components/RoadmapNextSteps";
 import RoadmapSideNav from "@/components/RoadmapSideNav";
 
@@ -333,22 +332,16 @@ const Roadmap = () => {
               goals={goals}
             />
 
-            <RoadmapNextSteps
-              strategyNotes={strategyNotes}
-              systemsNotes={systemsNotes}
-              teamNotes={teamNotes}
-              goals={goals}
-            />
+            <div id="next-steps" className="scroll-mt-24">
+              <RoadmapNextSteps
+                strategyNotes={strategyNotes}
+                systemsNotes={systemsNotes}
+                teamNotes={teamNotes}
+                goals={goals}
+              />
+            </div>
           </div>
         </section>
-
-        {/* Copy Prompt */}
-        <RoadmapStarterPrompt
-          strategyNotes={strategyNotes}
-          systemsNotes={systemsNotes}
-          teamNotes={teamNotes}
-          goals={goals}
-        />
 
         {/* Record Results */}
         <section id="record" className="scroll-mt-24">

@@ -26,7 +26,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: "session-guide", label: "Overview", icon: Eye },
   { id: "workshop", label: "Goal Builder", icon: Target },
-  { id: "agent", label: "Copy Prompt", icon: Copy },
+  { id: "next-steps", label: "Copy Prompt", icon: Copy },
   { href: AGENT_URL, label: "AI Chat", icon: Bot },
   { id: "record", label: "Record Results", icon: FileSpreadsheet },
   { id: "deliverables", label: "Track Performance", icon: LineChart },
