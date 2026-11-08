@@ -138,7 +138,7 @@ const SideNavList: React.FC<{
       const handleClick = () => {
         if (item.href) {
           trackRoadmapMilestone("agent_link_clicked");
-          window.open(item.href, "_blank", "noopener,noreferrer");
+          window.open(item.href, "_blank", "noopener");
         } else if (item.id) {
           onJump(item.id);
         } else {

@@ -73,7 +73,7 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
           <a
             href={AGENT_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             onClick={() => trackRoadmapMilestone("agent_link_clicked")}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary text-secondary-foreground border border-border text-sm font-bold hover:opacity-90 transition-opacity shadow-md cursor-pointer"
           >
@@ -126,7 +126,7 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               <a
                 href={AGENT_URL}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 onClick={() => trackRoadmapMilestone("agent_link_clicked")}
                 className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
               >
