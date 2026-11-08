@@ -4,11 +4,22 @@ import {
   Download,
   FileSpreadsheet,
   CheckCircle2,
+  ChevronDown,
+  ListChecks,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { parseCampaignCsv, downloadCsvTemplate } from "./csvImport";
 import type { AdSetAuditItem, KpiBenchmarks } from "./types";
+
+const META_EXPORT_STEPS = [
+  "Log in to Meta Ads Manager at ads.facebook.com and open your account.",
+  "Use the date picker (top-right) to set Yesterday, then switch to a 3-day and 7-day range so each window is available.",
+  "Click Columns → Customize Columns and add: Ad Set Name, Campaign Name, Ad Name, Spend, Amount Spent, Cost per Result (CPL), ROAS (Purchase ROAS), Results / Leads, and any Cost per Call / Tracked Calls columns.",
+  "Break down rows by Ad Set so each ad set is its own line (Breakdown → By Ad Set).",
+  "Click the Export / Download button (top-right) and choose 'Export selected rows to spreadsheet'.",
+  "Open the downloaded file, save as .csv (UTF-8), then drop it in the upload box above — we'll auto-classify each ad set into Keep / Monitor / Kill using your target KPIs.",
+];
 
 interface AdAuditCsvUploadProps {
   onImport: (items: AdSetAuditItem[]) => void;
@@ -135,6 +146,26 @@ export const AdAuditCsvUpload: React.FC<AdAuditCsvUploadProps> = ({
           e.target.value = "";
         }}
       />
+
+      <details className="mt-4 group">
+        <summary className="cursor-pointer flex items-center gap-2 text-xs font-bold text-primary/80 hover:text-primary transition-colors select-none">
+          <ListChecks className="w-3.5 h-3.5" />
+          How to export your Meta Ads CSV
+          <ChevronDown className="w-3.5 h-3.5 ml-auto group-open:rotate-180 transition-transform" />
+        </summary>
+        <ol className="mt-3 ml-1 space-y-2 list-decimal list-inside text-xs text-muted-foreground leading-relaxed">
+          {META_EXPORT_STEPS.map((step, i) => (
+            <li key={i} className="pl-1">
+              <span className="font-medium text-foreground/90">{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-[11px] text-muted-foreground/70">
+          Not sure of the exact column shape? Click{" "}
+          <span className="font-bold text-primary">CSV Template</span> above to
+          download the format we expect.
+        </p>
+      </details>
     </div>
   );
 };
