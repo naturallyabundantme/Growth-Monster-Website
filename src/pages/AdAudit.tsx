@@ -73,7 +73,7 @@ export const AdAudit: React.FC = () => {
       0,
     );
     const totalCalls = adSets.reduce(
-      (sum, a) => sum + (Number(a.hyrosCalls) || 0),
+      (sum, a) => sum + (Number(a.trackedCalls) || 0),
       0,
     );
     const totalLeads = adSets.reduce(
@@ -129,7 +129,7 @@ export const AdAudit: React.FC = () => {
       cpc7Day: 0,
       cpl7Day: 0,
       roas7Day: 0,
-      hyrosCalls: 0,
+      trackedCalls: 0,
       fbLeads: 0,
       status: "MONITOR",
       notes: "Newly added ad set for daily evaluation.",
@@ -258,9 +258,9 @@ export const AdAudit: React.FC = () => {
                 Traffic Light Indicator System: Create, Keep or Kill
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-                Centralise your Meta and Hyros metrics across Yesterday, 3-day,
-                and 7-day windows. Make rapid, emotion-free budget decisions to
-                protect your ROAS and scale winning angles.
+                Centralise your Meta and call tracking metrics across Yesterday,
+                3-day, and 7-day windows. Make rapid, emotion-free budget
+                decisions to protect your ROAS and scale winning angles.
               </p>
             </div>
 

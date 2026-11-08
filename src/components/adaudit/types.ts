@@ -20,7 +20,7 @@ export interface AdSetAuditItem {
   cpl7Day: number;
   roas7Day: number;
   // Tracking verification
-  hyrosCalls: number;
+  trackedCalls: number;
   fbLeads: number;
   // Decision & Notes
   status: AdStatus;
@@ -57,7 +57,7 @@ export const INITIAL_AD_SETS: AdSetAuditItem[] = [
     cpc7Day: 84,
     cpl7Day: 16.8,
     roas7Day: 2.45,
-    hyrosCalls: 8,
+    trackedCalls: 8,
     fbLeads: 42,
     status: "KEEP",
     notes:
@@ -80,7 +80,7 @@ export const INITIAL_AD_SETS: AdSetAuditItem[] = [
     cpc7Day: 96,
     cpl7Day: 17.5,
     roas7Day: 2.1,
-    hyrosCalls: 2,
+    trackedCalls: 2,
     fbLeads: 16,
     status: "MONITOR",
     notes:
@@ -103,11 +103,11 @@ export const INITIAL_AD_SETS: AdSetAuditItem[] = [
     cpc7Day: 185,
     cpl7Day: 38.0,
     roas7Day: 0.81,
-    hyrosCalls: 0,
+    trackedCalls: 0,
     fbLeads: 11,
     status: "KILL",
     notes:
-      "Consistent 3-day loss. Zero Hyros qualified calls recorded. Spent $400+ without traction.",
+      "Consistent 3-day loss. Zero tracked calls recorded. Spent $400+ without traction.",
     actionTaken: "Turned OFF ad set immediately to prevent budget bleed.",
   },
   {
@@ -126,7 +126,7 @@ export const INITIAL_AD_SETS: AdSetAuditItem[] = [
     cpc7Day: 0,
     cpl7Day: 0,
     roas7Day: 0,
-    hyrosCalls: 3,
+    trackedCalls: 3,
     fbLeads: 14,
     status: "CREATE",
     notes:

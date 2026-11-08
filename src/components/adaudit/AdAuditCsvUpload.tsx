@@ -67,8 +67,9 @@ export const AdAuditCsvUpload: React.FC<AdAuditCsvUploadProps> = ({
               Upload your campaign performance CSV
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5 max-w-md leading-relaxed">
-              Drop your Meta / Hyros export and we'll auto-classify every ad set
-              into <span className="text-emerald-400 font-bold">KEEP</span>,{" "}
+              Drop your Meta / call tracking export and we'll auto-classify
+              every ad set into{" "}
+              <span className="text-emerald-400 font-bold">KEEP</span>,{" "}
               <span className="text-amber-400 font-bold">MONITOR</span>, or{" "}
               <span className="text-rose-400 font-bold">KILL</span> using your
               target KPIs above. You can still edit any decision after.

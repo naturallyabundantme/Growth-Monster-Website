@@ -100,7 +100,7 @@ export const AdAuditTable: React.FC<AdAuditTableProps> = ({
                 <th className="py-3.5 px-3 text-center bg-card/40">
                   7-Day Window
                 </th>
-                <th className="py-3.5 px-3 text-center">Tracking (Hyros/FB)</th>
+                <th className="py-3.5 px-3 text-center">Tracked Calls</th>
                 <th className="py-3.5 px-4 w-72">
                   Action &amp; Decision Notes
                 </th>
@@ -320,10 +320,10 @@ export const AdAuditTable: React.FC<AdAuditTableProps> = ({
                       <div className="space-y-1 font-mono text-[11px]">
                         <div className="flex justify-between items-center gap-2">
                           <span className="text-[10px] text-muted-foreground">
-                            Hyros:
+                            Tracked:
                           </span>
                           <span className="font-bold text-foreground">
-                            {ad.hyrosCalls} calls
+                            {ad.trackedCalls} calls
                           </span>
                         </div>
                         <div className="flex justify-between items-center gap-2">

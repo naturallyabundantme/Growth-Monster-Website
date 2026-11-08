@@ -100,7 +100,11 @@ const detectBaseMetric = (h: string): BaseMetric | null => {
   if (/budget|daily budget/.test(h)) return "budget";
   if (/campaign/.test(h)) return "campaign";
   if (/ad set|adset|ad-set/.test(h)) return "adSetName";
-  if (/calls|phone call|booked call|hyros|call count|number of calls/.test(h))
+  if (
+    /calls|phone call|booked call|tracked calls|call count|number of calls/.test(
+      h,
+    )
+  )
     return "calls";
   if (/leads|number of leads|lead count|results|number of results/.test(h))
     return "leads";
@@ -123,7 +127,7 @@ export const recommendAdStatus = (
     | "roasYesterday"
     | "roas3Day"
     | "roas7Day"
-    | "hyrosCalls"
+    | "trackedCalls"
   >,
   kpis: KpiBenchmarks,
 ): AdStatus => {
@@ -134,7 +138,7 @@ export const recommendAdStatus = (
   if (
     cpc > 0 &&
     cpc > kpis.targetCostPerCall * 1.5 &&
-    (roas < 1.0 || ad.hyrosCalls === 0)
+    (roas < 1.0 || ad.trackedCalls === 0)
   ) {
     return "KILL";
   }
@@ -148,7 +152,7 @@ export const recommendAdStatus = (
   return "MONITOR";
 };
 
-// --- main import: parse an Ads Manager / Hyros CSV into classified ad sets ---
+// --- main import: parse an Ads Manager / call tracking CSV into classified ad sets ---
 
 export const parseCampaignCsv = (
   csvText: string,
@@ -222,7 +226,7 @@ export const parseCampaignCsv = (
       cpc7Day: g(cols.cpc7),
       cpl7Day: g(cols.cpl7),
       roas7Day: g(cols.roas7),
-      hyrosCalls: g(callsIdx),
+      trackedCalls: g(callsIdx),
       fbLeads: g(leadsIdx),
       status: "MONITOR",
       notes: "Imported from CSV — auto-classified by your target KPIs.",
@@ -259,7 +263,7 @@ export const AUDIT_CSV_HEADERS: string[] = [
   "CPC 7-Day",
   "CPL 7-Day",
   "ROAS 7-Day",
-  "Hyros Calls",
+  "Tracked Calls",
   "FB Leads",
   "Action Taken",
   "Notes",
@@ -281,7 +285,7 @@ export const adSetToCsvRow = (a: AdSetAuditItem): (string | number)[] => [
   a.cpc7Day,
   a.cpl7Day,
   a.roas7Day,
-  a.hyrosCalls,
+  a.trackedCalls,
   a.fbLeads,
   a.actionTaken,
   a.notes,

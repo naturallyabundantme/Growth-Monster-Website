@@ -217,7 +217,7 @@ export const AdAuditOptin: React.FC = () => {
                 </div>
                 <div className="text-xs text-muted-foreground">
                   Interactive calculator, CSV export, daily 3-step decision
-                  matrix &amp; Hyros/Meta reconciliation.
+                  matrix &amp; Tracked Calls/Meta reconciliation.
                 </div>
               </div>
             </div>
