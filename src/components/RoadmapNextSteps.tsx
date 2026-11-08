@@ -167,8 +167,17 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               4
             </span>
             <span>
-              Paste your starter prompt into the agent chat for targeted,
-              personalised guidance for your 90-day sprint.
+              Paste your starter prompt into{" "}
+              <a
+                href={AGENT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackRoadmapMilestone("agent_link_clicked")}
+                className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
+              >
+                the agent chat
+              </a>{" "}
+              for targeted, personalised guidance for your 90-day sprint.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
