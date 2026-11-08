@@ -23,6 +23,11 @@ import {
 import { AdAuditTable } from "@/components/adaudit/AdAuditTable";
 import { AdAuditSopDoc } from "@/components/adaudit/AdAuditSopDoc";
 import { AdAuditSpreadsheetView } from "@/components/adaudit/AdAuditSpreadsheetView";
+import {
+  recommendAdStatus,
+  parseCampaignCsv,
+} from "@/components/adaudit/csvImport";
+import { AdAuditCsvUpload } from "@/components/adaudit/AdAuditCsvUpload";
 
 export const AdAudit: React.FC = () => {
   const [kpis, setKpis] = useState<KpiBenchmarks>(() => {
@@ -102,34 +107,14 @@ export const AdAudit: React.FC = () => {
   const getRecommendation = (
     ad: AdSetAuditItem,
   ): { status: AdStatus; reason: string } => {
-    const cpc = ad.cpc3Day || ad.cpcYesterday;
-    const cpl = ad.cpl3Day || ad.cplYesterday;
-    const roas = ad.roas3Day || ad.roasYesterday;
-
-    if (
-      cpc > 0 &&
-      cpc > kpis.targetCostPerCall * 1.5 &&
-      (roas < 1.0 || ad.hyrosCalls === 0)
-    ) {
-      return {
-        status: "KILL",
-        reason: "Cost per call is >50% above target with low volume.",
-      };
-    }
-    if (
-      cpc <= kpis.targetCostPerCall &&
-      cpl <= kpis.targetCostPerLead &&
-      roas >= kpis.targetRoas
-    ) {
-      return {
-        status: "KEEP",
-        reason: "Beating all target KPIs (CPC, CPL, ROAS).",
-      };
-    }
-    return {
-      status: "MONITOR",
-      reason: "Mixed metrics — watch closely for 24-48 hours.",
-    };
+    const status = recommendAdStatus(ad, kpis);
+    const reason =
+      status === "KILL"
+        ? "Cost per call is >50% above target with low volume."
+        : status === "KEEP"
+          ? "Beating all target KPIs (CPC, CPL, ROAS)."
+          : "Mixed metrics — watch closely for 24-48 hours.";
+    return { status, reason };
   };
 
   const handleAddAdSet = () => {
@@ -176,6 +161,16 @@ export const AdAudit: React.FC = () => {
       setKpis(DEFAULT_KPIS);
       toast.success("Reset to default SOP template data.");
     }
+  };
+
+  const handleImportCsv = (items: AdSetAuditItem[]) => {
+    setAdSets(items);
+    setFilterStatus("ALL");
+    setActiveTab("audit");
+    toast.success(
+      `Imported ${items.length} ad sets — auto-classified into Keep / Monitor / Kill by your target KPIs.`,
+    );
+    trackRoadmapMilestone("ad_audit_csv_imported", { adSets: items.length });
   };
 
   const handleExportCsv = () => {
@@ -438,6 +433,8 @@ export const AdAudit: React.FC = () => {
       <main className="flex-1 container mx-auto px-4 py-8">
         {activeTab === "audit" && (
           <div className="space-y-6">
+            <AdAuditCsvUpload onImport={handleImportCsv} kpis={kpis} />
+
             {/* Stat Summary Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
               <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5">
