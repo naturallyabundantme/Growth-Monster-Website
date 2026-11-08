@@ -114,7 +114,7 @@ export const AdAuditOptin: React.FC = () => {
 
           <Link to="/" className="flex items-center gap-2">
             <img
-              src="https://vibe.filesafe.space/1778784211345089200/attachments/6d5d130b-d697-4050-b58a-3bf4cd9b4018.png"
+              src="https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png"
               alt="Growth Monster Logo"
               className="w-8 h-8 rounded-full border border-primary/40 shadow-sm"
             />
