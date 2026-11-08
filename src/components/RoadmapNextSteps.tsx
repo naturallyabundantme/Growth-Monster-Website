@@ -1,12 +1,5 @@
 import React, { useMemo, useState } from "react";
-import {
-  Copy,
-  Check,
-  ArrowUpRight,
-  ListChecks,
-  FileSpreadsheet,
-  Link2,
-} from "lucide-react";
+import { Copy, Check, ListChecks, FileSpreadsheet, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { GoalItem } from "./RoadmapGoalsStep";
 import { trackRoadmapMilestone } from "@/lib/tracking";
@@ -56,12 +49,12 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
       await navigator.clipboard?.writeText(AGENT_URL);
       setUrlCopied(true);
       toast.success(
-        "Agent URL copied! Paste directly into your browser address bar.",
+        "Agent link copied! Open a new tab and paste it into your address bar.",
       );
       trackRoadmapMilestone("agent_url_copied");
       setTimeout(() => setUrlCopied(false), 2500);
     } catch {
-      toast.error("Couldn't copy URL automatically.");
+      toast.error("Couldn't copy the link automatically.");
     }
   };
 
@@ -103,31 +96,21 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               </>
             )}
           </button>
-          <a
-            href={AGENT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackRoadmapMilestone("agent_link_clicked")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary text-secondary-foreground border border-border text-sm font-bold hover:opacity-90 transition-opacity shadow-md cursor-pointer"
-          >
-            <ArrowUpRight className="w-4 h-4" />
-            <span className="hidden sm:inline">Open the Agent</span>
-          </a>
           <button
             type="button"
             onClick={handleCopyUrl}
-            title="Copy Agent URL directly to paste in a new tab"
-            className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-muted text-muted-foreground hover:text-foreground border border-border text-xs font-semibold hover:bg-muted/80 transition-colors cursor-pointer"
+            title="Copy the agent's web address to paste into a new tab"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-secondary text-secondary-foreground border border-border text-sm font-bold hover:opacity-90 transition-opacity shadow-md cursor-pointer shrink-0"
           >
             {urlCopied ? (
               <>
-                <Check className="w-3.5 h-3.5 text-primary" />
-                <span className="hidden md:inline">URL Copied!</span>
+                <Check className="w-4 h-4 text-primary" />
+                <span className="hidden sm:inline">Link Copied!</span>
               </>
             ) : (
               <>
-                <Link2 className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">Copy Link</span>
+                <Link2 className="w-4 h-4" />
+                <span className="hidden sm:inline">Copy Agent Link</span>
               </>
             )}
           </button>
@@ -135,8 +118,8 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
       </div>
 
       {/* Body */}
-      <div className="p-6 md:p-8 space-y-4">
-        <ol className="space-y-2.5 text-sm text-muted-foreground leading-relaxed">
+      <div className="p-6 md:p-8 space-y-5">
+        <ol className="space-y-3 text-sm text-muted-foreground leading-relaxed">
           <li className="flex items-start gap-2.5">
             <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
               1
@@ -157,30 +140,40 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               2
             </span>
             <span>
-              <a
-                href={AGENT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackRoadmapMilestone("agent_link_clicked")}
-                className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
-              >
-                Open the AI Agent
-              </a>{" "}
-              (or{" "}
               <button
                 type="button"
                 onClick={handleCopyUrl}
                 className="font-semibold text-primary underline underline-offset-2 hover:opacity-80 cursor-pointer"
               >
-                copy the direct link
-              </button>
-              ) and paste the prompt to get targeted, personalised guidance for
-              your 90-day sprint.
+                Copy the Agent link
+              </button>{" "}
+              — this grabs the Growth Roadmap Agent's web address.
             </span>
           </li>
           <li className="flex items-start gap-2.5">
             <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
               3
+            </span>
+            <span>
+              Open a{" "}
+              <strong className="text-foreground font-semibold">
+                new browser tab
+              </strong>{" "}
+              and paste the link into your address bar to launch the agent.
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+              4
+            </span>
+            <span>
+              Paste your starter prompt into the agent chat for targeted,
+              personalised guidance for your 90-day sprint.
+            </span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <span className="shrink-0 w-5 h-5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold flex items-center justify-center mt-0.5">
+              5
             </span>
             <span>
               Drop the results straight into your{" "}
