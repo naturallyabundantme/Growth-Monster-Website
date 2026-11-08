@@ -14,7 +14,7 @@ import type { AdSetAuditItem, KpiBenchmarks } from "./types";
 
 const META_EXPORT_STEPS = [
   "Log in to Meta Ads Manager at ads.facebook.com and open your account.",
-  "Use the date picker (top-right) to set Yesterday, then switch to a 3-day and 7-day range so each window is available.",
+  "Use the date picker (top-right) to select the maximum data range available — we'll pull Yesterday, 3-day, and 7-day windows from the full export.",
   "Click Columns → Customize Columns and add: Ad Set Name, Campaign Name, Ad Name, Spend, Amount Spent, Cost per Result (CPL), ROAS (Purchase ROAS), Results / Leads, and any Cost per Call / Tracked Calls columns.",
   "Break down rows by Ad Set so each ad set is its own line (Breakdown → By Ad Set).",
   "Click the Export / Download button (top-right) and choose 'Export selected rows to spreadsheet'.",
