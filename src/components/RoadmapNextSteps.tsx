@@ -70,16 +70,6 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <a
-            href={AGENT_URL}
-            target="_blank"
-            rel="noopener"
-            onClick={() => trackRoadmapMilestone("agent_link_clicked")}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary text-secondary-foreground border border-border text-sm font-bold hover:opacity-90 transition-opacity shadow-md cursor-pointer"
-          >
-            <ArrowUpRight className="w-4 h-4" />
-            <span className="hidden sm:inline">Open the Agent</span>
-          </a>
           <button
             type="button"
             onClick={handleCopy}
@@ -97,6 +87,16 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               </>
             )}
           </button>
+          <a
+            href={AGENT_URL}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackRoadmapMilestone("agent_link_clicked")}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary text-secondary-foreground border border-border text-sm font-bold hover:opacity-90 transition-opacity shadow-md cursor-pointer"
+          >
+            <ArrowUpRight className="w-4 h-4" />
+            <span className="hidden sm:inline">Open the Agent</span>
+          </a>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ export const RoadmapNextSteps: React.FC<NextStepsProps> = ({
               <a
                 href={AGENT_URL}
                 target="_blank"
-                rel="noopener"
+                rel="noreferrer"
                 onClick={() => trackRoadmapMilestone("agent_link_clicked")}
                 className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
               >
