@@ -149,6 +149,8 @@ const DeliverableCard: React.FC<{ item: Deliverable }> = ({ item }) => (
 
     <a
       href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
       className="mt-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold hover:opacity-95 transition-all shadow-md shadow-primary/20 cursor-pointer"
     >
       <span>Open Template / Resource</span>

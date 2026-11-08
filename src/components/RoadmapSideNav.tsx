@@ -135,11 +135,52 @@ const SideNavList: React.FC<{
     {items.map((item, i) => {
       const Icon = item.icon;
       const isActive = !!item.id && activeId === item.id;
+      if (item.href) {
+        if (compact) {
+          return (
+            <a
+              key={i}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackRoadmapMilestone("agent_link_clicked")}
+              aria-label={item.label}
+              className="group relative flex items-center justify-center w-9 h-9 rounded-xl transition-all cursor-pointer text-muted-foreground hover:text-foreground hover:bg-muted"
+            >
+              <Icon className="w-4 h-4" />
+              <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full text-[9px] font-bold font-mono flex items-center justify-center bg-muted text-muted-foreground border border-border">
+                {i + 1}
+              </span>
+              <span className="pointer-events-none absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-foreground px-2 py-1 text-[11px] font-semibold text-background opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 z-10">
+                {item.label}
+              </span>
+            </a>
+          );
+        }
+
+        return (
+          <a
+            key={i}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => {
+              trackRoadmapMilestone("agent_link_clicked");
+              onTop();
+            }}
+            className="group inline-flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-all cursor-pointer text-muted-foreground hover:text-foreground hover:bg-muted"
+          >
+            <span className="flex items-center justify-center w-6 h-6 rounded-lg text-[10px] font-bold font-mono shrink-0 bg-muted text-muted-foreground group-hover:text-foreground">
+              {i + 1}
+            </span>
+            <span className="leading-tight text-left">{item.label}</span>
+            <Icon className="w-3.5 h-3.5 ml-auto shrink-0 opacity-0 group-hover:opacity-60" />
+          </a>
+        );
+      }
+
       const handleClick = () => {
-        if (item.href) {
-          trackRoadmapMilestone("agent_link_clicked");
-          window.open(item.href, "_blank", "noreferrer");
-        } else if (item.id) {
+        if (item.id) {
           onJump(item.id);
         } else {
           onTop();
@@ -170,7 +211,6 @@ const SideNavList: React.FC<{
             >
               {i + 1}
             </span>
-            {/* Hover label that slides out to the left, clear of the rail */}
             <span className="pointer-events-none absolute right-full mr-2.5 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-foreground px-2 py-1 text-[11px] font-semibold text-background opacity-0 -translate-x-1 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 z-10">
               {item.label}
             </span>

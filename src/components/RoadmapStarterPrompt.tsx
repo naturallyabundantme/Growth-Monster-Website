@@ -181,7 +181,7 @@ export const RoadmapStarterPrompt: React.FC<StarterPromptProps> = ({
                 <a
                   href={AGENT_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onClick={() => trackRoadmapMilestone("agent_link_clicked")}
                   className="font-semibold text-primary underline underline-offset-2 hover:opacity-80"
                 >
