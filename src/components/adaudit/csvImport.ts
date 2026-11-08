@@ -235,7 +235,7 @@ export const parseCampaignCsv = (
   return items;
 };
 
-// --- downloadable template so users know the expected column shape ---
+// --- shared CSV structure: single source of truth for template + export ---
 
 const csvCell = (v: string | number): string => {
   const s = String(v);
@@ -243,76 +243,106 @@ const csvCell = (v: string | number): string => {
   return `"${s.replace(/"/g, '""')}"`;
 };
 
-export const downloadCsvTemplate = () => {
-  const headers = [
-    "Ad Set Name",
-    "Campaign Name",
-    "Creative Hook",
-    "Status",
-    "Current Budget",
-    "Spend Yesterday",
-    "CPC Yesterday",
-    "CPL Yesterday",
-    "ROAS Yesterday",
-    "CPC 3-Day",
-    "CPL 3-Day",
-    "ROAS 3-Day",
-    "CPC 7-Day",
-    "CPL 7-Day",
-    "ROAS 7-Day",
-    "Hyros Calls",
-    "FB Leads",
-    "Action Taken",
-    "Notes",
-  ];
-  const exampleRows: (string | number)[][] = [
-    [
-      "Angle A - Scale (Broad VSL)",
-      "TOF | Dynamic CBO",
-      "Are you still relying on organic referrals?",
-      "",
-      250,
-      180,
-      72,
-      14.5,
-      2.8,
-      78,
-      15.2,
-      2.65,
-      84,
-      16.8,
-      2.45,
-      8,
-      42,
-      "",
-      "",
-    ],
-    [
-      "Angle C - Cold Call Comparison (Shorts)",
-      "TOF | Dynamic CBO",
-      "Cold DMs are dead in 2026",
-      "",
-      0,
-      145,
-      215,
-      42,
-      0.6,
-      198,
-      39.5,
-      0.72,
-      185,
-      38,
-      0.81,
-      0,
-      11,
-      "",
-      "",
-    ],
-  ];
+export const AUDIT_CSV_HEADERS: string[] = [
+  "Ad Set Name",
+  "Campaign Name",
+  "Creative Hook",
+  "Status",
+  "Current Budget",
+  "Spend Yesterday",
+  "CPC Yesterday",
+  "CPL Yesterday",
+  "ROAS Yesterday",
+  "CPC 3-Day",
+  "CPL 3-Day",
+  "ROAS 3-Day",
+  "CPC 7-Day",
+  "CPL 7-Day",
+  "ROAS 7-Day",
+  "Hyros Calls",
+  "FB Leads",
+  "Action Taken",
+  "Notes",
+];
 
+export const adSetToCsvRow = (a: AdSetAuditItem): (string | number)[] => [
+  a.adSetName,
+  a.campaignName,
+  a.creativeHook,
+  a.status,
+  a.currentBudget,
+  a.spendYesterday,
+  a.cpcYesterday,
+  a.cplYesterday,
+  a.roasYesterday,
+  a.cpc3Day,
+  a.cpl3Day,
+  a.roas3Day,
+  a.cpc7Day,
+  a.cpl7Day,
+  a.roas7Day,
+  a.hyrosCalls,
+  a.fbLeads,
+  a.actionTaken,
+  a.notes,
+];
+
+export const buildAuditCsv = (items: AdSetAuditItem[]): string =>
+  [AUDIT_CSV_HEADERS, ...items.map(adSetToCsvRow)]
+    .map((r) => r.map(csvCell).join(","))
+    .join("\n");
+
+// --- downloadable template so users know the expected column shape ---
+
+const TEMPLATE_EXAMPLE_ROWS: (string | number)[][] = [
+  [
+    "Angle A - Scale (Broad VSL)",
+    "TOF | Dynamic CBO",
+    "Are you still relying on organic referrals?",
+    "",
+    250,
+    180,
+    72,
+    14.5,
+    2.8,
+    78,
+    15.2,
+    2.65,
+    84,
+    16.8,
+    2.45,
+    8,
+    42,
+    "",
+    "",
+  ],
+  [
+    "Angle C - Cold Call Comparison (Shorts)",
+    "TOF | Dynamic CBO",
+    "Cold DMs are dead in 2026",
+    "",
+    0,
+    145,
+    215,
+    42,
+    0.6,
+    198,
+    39.5,
+    0.72,
+    185,
+    38,
+    0.81,
+    0,
+    11,
+    "",
+    "",
+  ],
+];
+
+export const downloadCsvTemplate = () => {
   const csv = [
-    headers.map(csvCell).join(","),
-    ...exampleRows.map((r) => r.map(csvCell).join(",")),
+    AUDIT_CSV_HEADERS.map(csvCell).join(","),
+    ...TEMPLATE_EXAMPLE_ROWS.map((r) => r.map(csvCell).join(",")),
   ].join("\n");
 
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });

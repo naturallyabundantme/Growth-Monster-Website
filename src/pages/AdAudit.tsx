@@ -21,11 +21,9 @@ import {
   INITIAL_AD_SETS,
 } from "@/components/adaudit/types";
 import { AdAuditTable } from "@/components/adaudit/AdAuditTable";
-import { AdAuditSopDoc } from "@/components/adaudit/AdAuditSopDoc";
-import { AdAuditSpreadsheetView } from "@/components/adaudit/AdAuditSpreadsheetView";
 import {
   recommendAdStatus,
-  parseCampaignCsv,
+  buildAuditCsv,
 } from "@/components/adaudit/csvImport";
 import { AdAuditCsvUpload } from "@/components/adaudit/AdAuditCsvUpload";
 
@@ -48,9 +46,6 @@ export const AdAudit: React.FC = () => {
     }
   });
 
-  const [activeTab, setActiveTab] = useState<"audit" | "sop" | "visual">(
-    "audit",
-  );
   const [filterStatus, setFilterStatus] = useState<string>("ALL");
 
   React.useEffect(() => {
@@ -166,7 +161,6 @@ export const AdAudit: React.FC = () => {
   const handleImportCsv = (items: AdSetAuditItem[]) => {
     setAdSets(items);
     setFilterStatus("ALL");
-    setActiveTab("audit");
     toast.success(
       `Imported ${items.length} ad sets — auto-classified into Keep / Monitor / Kill by your target KPIs.`,
     );
@@ -174,54 +168,7 @@ export const AdAudit: React.FC = () => {
   };
 
   const handleExportCsv = () => {
-    const headers = [
-      "Ad Set Name",
-      "Campaign",
-      "Creative Hook",
-      "Status",
-      "Current Budget",
-      "Spend Yesterday",
-      "CPC Yesterday",
-      "CPL Yesterday",
-      "ROAS Yesterday",
-      "CPC 3-Day",
-      "CPL 3-Day",
-      "ROAS 3-Day",
-      "CPC 7-Day",
-      "CPL 7-Day",
-      "ROAS 7-Day",
-      "Hyros Calls",
-      "FB Leads",
-      "Action Taken",
-      "Notes",
-    ];
-
-    const rows = adSets.map((a) => [
-      `"${a.adSetName.replace(/"/g, '""')}"`,
-      `"${a.campaignName.replace(/"/g, '""')}"`,
-      `"${a.creativeHook.replace(/"/g, '""')}"`,
-      a.status,
-      a.currentBudget,
-      a.spendYesterday,
-      a.cpcYesterday,
-      a.cplYesterday,
-      a.roasYesterday,
-      a.cpc3Day,
-      a.cpl3Day,
-      a.roas3Day,
-      a.cpc7Day,
-      a.cpl7Day,
-      a.roas7Day,
-      a.hyrosCalls,
-      a.fbLeads,
-      `"${a.actionTaken.replace(/"/g, '""')}"`,
-      `"${a.notes.replace(/"/g, '""')}"`,
-    ]);
-
-    const csvContent = [
-      headers.join(","),
-      ...rows.map((r) => r.join(",")),
-    ].join("\n");
+    const csvContent = buildAuditCsv(adSets);
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -389,147 +336,104 @@ export const AdAudit: React.FC = () => {
               </div>
             </div>
           </div>
-
-          {/* Sub Navigation Tabs */}
-          <div className="flex items-center gap-2 mt-6 pt-6 border-t border-border/50">
-            <button
-              type="button"
-              onClick={() => setActiveTab("audit")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                activeTab === "audit"
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                  : "bg-card border border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Interactive Audit Matrix ({adSets.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("sop")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                activeTab === "sop"
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                  : "bg-card border border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Training Document &amp; SOP
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("visual")}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                activeTab === "visual"
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25"
-                  : "bg-card border border-border text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Reference Spreadsheet View
-            </button>
-          </div>
         </div>
       </section>
 
       {/* Main Content Area */}
       <main className="flex-1 container mx-auto px-4 py-8">
-        {activeTab === "audit" && (
-          <div className="space-y-6">
-            <AdAuditCsvUpload onImport={handleImportCsv} kpis={kpis} />
+        <div className="space-y-6">
+          <AdAuditCsvUpload onImport={handleImportCsv} kpis={kpis} />
 
-            {/* Stat Summary Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
-              <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase text-emerald-400">
-                    KEEP (Scale)
-                  </span>
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                </div>
-                <div className="text-2xl font-black text-foreground mt-2">
-                  {stats.keep}
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Meeting/beating KPIs
-                </div>
+          {/* Stat Summary Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
+            <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase text-emerald-400">
+                  KEEP (Scale)
+                </span>
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
               </div>
-
-              <div className="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase text-amber-400">
-                    MONITOR (24h)
-                  </span>
-                  <AlertTriangle className="w-4 h-4 text-amber-400" />
-                </div>
-                <div className="text-2xl font-black text-foreground mt-2">
-                  {stats.monitor}
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Borderline / recent edit
-                </div>
+              <div className="text-2xl font-black text-foreground mt-2">
+                {stats.keep}
               </div>
-
-              <div className="p-4 rounded-2xl border border-rose-500/30 bg-rose-500/5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase text-rose-400">
-                    KILL (Stop)
-                  </span>
-                  <XCircle className="w-4 h-4 text-rose-400" />
-                </div>
-                <div className="text-2xl font-black text-foreground mt-2">
-                  {stats.kill}
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Bleeding spend &gt; 3d
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl border border-cyan-500/30 bg-cyan-500/5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold uppercase text-cyan-400">
-                    CREATE / UPDATE
-                  </span>
-                  <Sparkles className="w-4 h-4 text-cyan-400" />
-                </div>
-                <div className="text-2xl font-black text-foreground mt-2">
-                  {stats.create}
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Dupe wins / refresh
-                </div>
-              </div>
-
-              <div className="col-span-2 sm:col-span-4 lg:col-span-1 p-4 rounded-2xl border border-border bg-card">
-                <div className="text-xs font-extrabold uppercase text-muted-foreground">
-                  Yesterday Spend / Budget
-                </div>
-                <div className="text-2xl font-black text-foreground mt-2">
-                  ${stats.totalSpend.toLocaleString()}
-                </div>
-                <div className="text-[11px] text-muted-foreground mt-0.5">
-                  Target Daily: ${stats.totalBudget.toLocaleString()}
-                </div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">
+                Meeting/beating KPIs
               </div>
             </div>
 
-            {/* Table Component */}
-            <AdAuditTable
-              adSets={adSets}
-              filteredAdSets={filteredAdSets}
-              filterStatus={filterStatus}
-              kpis={kpis}
-              onFilterChange={setFilterStatus}
-              onAddAdSet={handleAddAdSet}
-              onResetDefaults={handleResetDefaults}
-              onUpdateAdSet={handleUpdateAdSet}
-              onDeleteAdSet={handleDeleteAdSet}
-              getRecommendation={getRecommendation}
-              getMetricColor={getMetricColor}
-            />
+            <div className="p-4 rounded-2xl border border-amber-500/30 bg-amber-500/5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase text-amber-400">
+                  MONITOR (24h)
+                </span>
+                <AlertTriangle className="w-4 h-4 text-amber-400" />
+              </div>
+              <div className="text-2xl font-black text-foreground mt-2">
+                {stats.monitor}
+              </div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">
+                Borderline / recent edit
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl border border-rose-500/30 bg-rose-500/5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase text-rose-400">
+                  KILL (Stop)
+                </span>
+                <XCircle className="w-4 h-4 text-rose-400" />
+              </div>
+              <div className="text-2xl font-black text-foreground mt-2">
+                {stats.kill}
+              </div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">
+                Bleeding spend &gt; 3d
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl border border-cyan-500/30 bg-cyan-500/5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold uppercase text-cyan-400">
+                  CREATE / UPDATE
+                </span>
+                <Sparkles className="w-4 h-4 text-cyan-400" />
+              </div>
+              <div className="text-2xl font-black text-foreground mt-2">
+                {stats.create}
+              </div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">
+                Dupe wins / refresh
+              </div>
+            </div>
+
+            <div className="col-span-2 sm:col-span-4 lg:col-span-1 p-4 rounded-2xl border border-border bg-card">
+              <div className="text-xs font-extrabold uppercase text-muted-foreground">
+                Yesterday Spend / Budget
+              </div>
+              <div className="text-2xl font-black text-foreground mt-2">
+                ${stats.totalSpend.toLocaleString()}
+              </div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">
+                Target Daily: ${stats.totalBudget.toLocaleString()}
+              </div>
+            </div>
           </div>
-        )}
 
-        {activeTab === "sop" && <AdAuditSopDoc />}
-
-        {activeTab === "visual" && <AdAuditSpreadsheetView />}
+          {/* Table Component */}
+          <AdAuditTable
+            adSets={adSets}
+            filteredAdSets={filteredAdSets}
+            filterStatus={filterStatus}
+            kpis={kpis}
+            onFilterChange={setFilterStatus}
+            onAddAdSet={handleAddAdSet}
+            onResetDefaults={handleResetDefaults}
+            onUpdateAdSet={handleUpdateAdSet}
+            onDeleteAdSet={handleDeleteAdSet}
+            getRecommendation={getRecommendation}
+            getMetricColor={getMetricColor}
+          />
+        </div>
       </main>
     </div>
   );
