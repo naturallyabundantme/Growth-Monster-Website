@@ -94,7 +94,7 @@ export const AdAuditCsvUpload: React.FC<AdAuditCsvUploadProps> = ({
           className="gap-1.5 text-xs font-bold shrink-0"
         >
           <Download className="w-3.5 h-3.5" />
-          CSV Template
+          Meta CSV Template
         </Button>
       </div>
 
@@ -162,8 +162,9 @@ export const AdAuditCsvUpload: React.FC<AdAuditCsvUploadProps> = ({
         </ol>
         <p className="mt-3 text-[11px] text-muted-foreground/70">
           Not sure of the exact column shape? Click{" "}
-          <span className="font-bold text-primary">CSV Template</span> above to
-          download the format we expect.
+          <span className="font-bold text-primary">Meta CSV Template</span>{" "}
+          above to download an example export directly formatted to Meta's
+          native structure.
         </p>
       </details>
     </div>
