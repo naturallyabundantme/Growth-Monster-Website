@@ -173,3 +173,289 @@ export const buildInitialStages = (
     } as FunnelStage;
   });
 };
+
+// --- Full VSL Funnel Tracking Metrics (26 metrics across 4 sections) ---
+
+export type MetricSection =
+  "ADVERTISING" | "FUNNEL" | "SALES" | "PROFITABILITY";
+export type MetricFormat = "currency" | "percent" | "number";
+
+export interface FunnelMetricDef {
+  id: number;
+  section: MetricSection;
+  name: string;
+  targetRange: string;
+  format: MetricFormat;
+  computed: boolean;
+  formula?: string;
+}
+
+export const METRIC_DEFS: FunnelMetricDef[] = [
+  {
+    id: 1,
+    section: "ADVERTISING",
+    name: "Ad Spend",
+    targetRange: "Pull Real data",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 2,
+    section: "ADVERTISING",
+    name: "CPM",
+    targetRange: "$30 - $60",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 3,
+    section: "ADVERTISING",
+    name: "CTR (All)",
+    targetRange: "3% - 4%",
+    format: "percent",
+    computed: false,
+  },
+  {
+    id: 4,
+    section: "ADVERTISING",
+    name: 'Cost per CTR ("CPC All")',
+    targetRange: "$1.50 - $3.00",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 5,
+    section: "ADVERTISING",
+    name: "Outbound CTR (Link Clicks)",
+    targetRange: "1% - 1.5%",
+    format: "percent",
+    computed: false,
+  },
+  {
+    id: 6,
+    section: "ADVERTISING",
+    name: "Cost per Outbound or Link Click",
+    targetRange: "Cold: $3 - $5; Retargeting: $20 - $40",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 7,
+    section: "ADVERTISING",
+    name: "Nº of Clicks",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 8,
+    section: "ADVERTISING",
+    name: "Nº of Landing Page Views",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 9,
+    section: "ADVERTISING",
+    name: "Landing Page View %",
+    targetRange: "Min: 80% | Max: 90%+",
+    format: "percent",
+    computed: true,
+    formula: "Landing Page Views ÷ Clicks",
+  },
+  {
+    id: 10,
+    section: "FUNNEL",
+    name: "Nº of Leads",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 11,
+    section: "FUNNEL",
+    name: "Optin Rate",
+    targetRange: "Min: 20% | Target: 40% | Amazing: 60%",
+    format: "percent",
+    computed: true,
+    formula: "Leads ÷ Landing Page Views",
+  },
+  {
+    id: 12,
+    section: "FUNNEL",
+    name: "Cost per Lead",
+    targetRange: "$5 - $20 max",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 13,
+    section: "FUNNEL",
+    name: "VSL Watch Rate",
+    targetRange: "Min: 20% (startup) | Target: 60%",
+    format: "percent",
+    computed: false,
+  },
+  {
+    id: 14,
+    section: "FUNNEL",
+    name: "Nº of Calendar Page Views",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 15,
+    section: "FUNNEL",
+    name: "VSL Page → Calendar Page Conversion Rate",
+    targetRange: "Target: 10%",
+    format: "percent",
+    computed: true,
+    formula: "Calendar Views ÷ Leads",
+  },
+  {
+    id: 16,
+    section: "FUNNEL",
+    name: "Nº of Bookings",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 17,
+    section: "FUNNEL",
+    name: "Booking Page Completion Rate",
+    targetRange: "Target: 80%",
+    format: "percent",
+    computed: true,
+    formula: "Bookings ÷ Calendar Views",
+  },
+  {
+    id: 18,
+    section: "FUNNEL",
+    name: "Cost per Booked Call",
+    targetRange: "$150 - $200",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 19,
+    section: "SALES",
+    name: "Nº of People who Showed-Up",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 20,
+    section: "SALES",
+    name: "Show-Up Rate",
+    targetRange: "60%",
+    format: "percent",
+    computed: true,
+    formula: "Showed-Up ÷ Bookings",
+  },
+  {
+    id: 21,
+    section: "SALES",
+    name: "Nº of Deals Closed",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 22,
+    section: "SALES",
+    name: "Close Rate (of people who showed-up)",
+    targetRange: "20% - 25%",
+    format: "percent",
+    computed: true,
+    formula: "Deals Closed ÷ Showed-Up",
+  },
+  {
+    id: 23,
+    section: "PROFITABILITY",
+    name: "Estimated Lifetime Value of Sales",
+    targetRange: "Add your revenue number",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 24,
+    section: "PROFITABILITY",
+    name: "Return on Ad Spend (ROAS)",
+    targetRange: "Needs to be at least 2",
+    format: "number",
+    computed: true,
+    formula: "LTV ÷ Ad Spend",
+  },
+  {
+    id: 25,
+    section: "PROFITABILITY",
+    name: "Marketing Expenses (weekly)",
+    targetRange: "e.g. $4000/mo = $1000/wk",
+    format: "currency",
+    computed: false,
+  },
+  {
+    id: 26,
+    section: "PROFITABILITY",
+    name: "Return on Marketing Investment (ROMI)",
+    targetRange: "—",
+    format: "percent",
+    computed: true,
+    formula: "LTV ÷ (Ad Spend + Marketing Expenses)",
+  },
+];
+
+export const DEFAULT_METRIC_VALUES: Record<number, string> = {
+  1: "500",
+  2: "45",
+  3: "3.50",
+  4: "3.20",
+  5: "0.90",
+  6: "3.00",
+  7: "167",
+  8: "160",
+  9: "",
+  10: "24",
+  11: "",
+  12: "75",
+  13: "50",
+  14: "10",
+  15: "",
+  16: "9",
+  17: "",
+  18: "56",
+  19: "2",
+  20: "",
+  21: "1",
+  22: "",
+  23: "20000",
+  24: "",
+  25: "1000",
+  26: "",
+};
+
+export const computeDerivedMetrics = (
+  values: Record<number, string>,
+): Record<number, string> => {
+  const num = (id: number) => parseFloat(values[id] || "") || 0;
+  const out = { ...values };
+  const pct = (v: number) =>
+    v > 0 ? (Math.round(v * 100) / 100).toString() : "";
+  const round = (v: number) =>
+    v > 0 ? (Math.round(v * 100) / 100).toString() : "";
+
+  out[9] = num(7) > 0 ? pct((num(8) / num(7)) * 100) : "";
+  out[11] = num(8) > 0 ? pct((num(10) / num(8)) * 100) : "";
+  out[15] = num(10) > 0 ? pct((num(14) / num(10)) * 100) : "";
+  out[17] = num(14) > 0 ? pct((num(16) / num(14)) * 100) : "";
+  out[20] = num(16) > 0 ? pct((num(19) / num(16)) * 100) : "";
+  out[22] = num(19) > 0 ? pct((num(21) / num(19)) * 100) : "";
+  out[24] = num(1) > 0 ? round(num(23) / num(1)) : "";
+  out[26] =
+    num(1) + num(25) > 0 ? pct((num(23) / (num(1) + num(25))) * 100) : "";
+  return out;
+};

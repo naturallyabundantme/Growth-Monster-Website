@@ -21,6 +21,7 @@ import {
   FunnelBenchmarks,
   DEFAULT_BENCHMARKS,
   buildInitialStages,
+  DEFAULT_METRIC_VALUES,
 } from "@/components/funnelaudit/types";
 import { FunnelAuditTable } from "@/components/funnelaudit/FunnelAuditTable";
 import {
@@ -28,6 +29,7 @@ import {
   recomputeStages,
 } from "@/components/funnelaudit/funnelCsv";
 import { FunnelCsvUpload } from "@/components/funnelaudit/FunnelCsvUpload";
+import { FunnelMetricsPanel } from "@/components/funnelaudit/FunnelMetricsPanel";
 
 export const FunnelAudit: React.FC = () => {
   const [benchmarks, setBenchmarks] = useState<FunnelBenchmarks>(() => {
@@ -50,12 +52,24 @@ export const FunnelAudit: React.FC = () => {
 
   const [filterStatus, setFilterStatus] = useState<string>("ALL");
 
+  const [metricValues, setMetricValues] = useState<Record<number, string>>(
+    () => {
+      try {
+        const saved = localStorage.getItem("gm_funnel_metrics");
+        return saved ? JSON.parse(saved) : { ...DEFAULT_METRIC_VALUES };
+      } catch {
+        return { ...DEFAULT_METRIC_VALUES };
+      }
+    },
+  );
+
   React.useEffect(() => {
     try {
       localStorage.setItem("gm_funnel_benchmarks", JSON.stringify(benchmarks));
       localStorage.setItem("gm_funnel_stages", JSON.stringify(stages));
+      localStorage.setItem("gm_funnel_metrics", JSON.stringify(metricValues));
     } catch {}
-  }, [benchmarks, stages]);
+  }, [benchmarks, stages, metricValues]);
 
   const stats = useMemo(() => {
     const total = stages.length;
@@ -416,6 +430,12 @@ export const FunnelAudit: React.FC = () => {
               ))}
             </ol>
           </div>
+
+          {/* Full 26-Metric Tracking Panel */}
+          <FunnelMetricsPanel
+            values={metricValues}
+            onValuesChange={setMetricValues}
+          />
 
           {/* Table Component */}
           <FunnelAuditTable

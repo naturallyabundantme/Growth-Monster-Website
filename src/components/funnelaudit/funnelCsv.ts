@@ -5,6 +5,8 @@ import {
   computeConversionRate,
   computePriorities,
   getStageNextStep,
+  METRIC_DEFS,
+  computeDerivedMetrics,
 } from "./types";
 
 // --- CSV parsing helpers ---
@@ -303,6 +305,91 @@ export const buildFunnelCsv = (stages: FunnelStage[]): string =>
   [FUNNEL_CSV_HEADERS, ...stages.map(stageToCsvRow)]
     .map((r) => r.map(csvCell).join(","))
     .join("\n");
+
+// --- Full VSL Funnel Tracking metrics CSV (all 26 metrics across 4 sections) ---
+
+export const FUNNEL_METRICS_CSV_HEADERS = [
+  "Section",
+  "#",
+  "Metric",
+  "KPI Target Range",
+  "Example Stats (1 week)",
+  "Week 1 (Mon-Sun)",
+  "Week 2 (Mon-Sun)",
+  "Week 3 (Mon-Sun)",
+  "Week 4 (Mon-Sun)",
+  "MTD",
+];
+
+export const buildMetricsCsv = (
+  values: Record<number, string>,
+  exampleStats: Record<number, string>,
+): string => {
+  const rows: (string | number)[][] = [
+    FUNNEL_METRICS_CSV_HEADERS,
+    ...METRIC_DEFS.map((m) => {
+      const computed = computeDerivedMetrics(values);
+      return [
+        m.section,
+        m.id,
+        m.name,
+        m.targetRange,
+        exampleStats[m.id] ?? "",
+        computed[m.id] ?? values[m.id] ?? "",
+        "",
+        "",
+        "",
+        "",
+      ];
+    }),
+  ];
+  return rows.map((r) => r.map(csvCell).join(",")).join("\n");
+};
+
+export const downloadMetricsCsv = (
+  values: Record<number, string>,
+  exampleStats: Record<number, string>,
+) => {
+  const csv = buildMetricsCsv(values, exampleStats);
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "growth-monster-funnel-metrics-tracking.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
+
+// Parse the full 26-metric CSV back into a values map by metric id (# column)
+export const parseMetricsCsv = (
+  csvText: string,
+): Record<number, string> | null => {
+  const delim = detectDelimiter(csvText);
+  const rows = parseCsvRows(csvText, delim);
+  if (rows.length < 2) return null;
+
+  const out: Record<number, string> = {};
+  let found = false;
+  for (const row of rows) {
+    // Find the # column — second column typically holds the metric id
+    const idRaw = (row[1] || "").replace(/[^0-9]/g, "");
+    const id = parseInt(idRaw, 10);
+    if (!id || id < 1 || id > 26) continue;
+    // Look for a data column with a numeric value (Week 1 / Example / MTD)
+    const dataCols = [5, 6, 7, 8, 9, 4];
+    for (const col of dataCols) {
+      const val = (row[col] || "").trim();
+      if (val && /-?[0-9]/.test(val)) {
+        out[id] = val;
+        found = true;
+        break;
+      }
+    }
+  }
+  return found ? out : null;
+};
 
 // --- official Funnel Tracking spreadsheet structure (mirrors Google Sheet exactly) ---
 
