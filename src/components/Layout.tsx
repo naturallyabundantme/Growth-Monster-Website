@@ -124,6 +124,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
+                  <a href="/funnel-audit-optin" className="cursor-pointer">
+                    Funnel Performance Audit
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a href="/challenge-optin" className="cursor-pointer">
                     5 Day Challenge
                   </a>
@@ -284,6 +289,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                   <SheetClose asChild>
                     <a
+                      href="/funnel-audit-optin"
+                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Funnel Performance Audit
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
                       href="/challenge-optin"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
@@ -440,6 +453,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="hover:text-primary transition-colors"
                   >
                     Ad Performance Audit
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/funnel-audit-optin"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Funnel Performance Audit
                   </a>
                 </li>
                 <li>

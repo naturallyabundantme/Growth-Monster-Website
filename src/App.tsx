@@ -13,6 +13,8 @@ import ChallengeOptin from "./pages/ChallengeOptin";
 import Challenge from "./pages/Challenge";
 import AdAuditOptin from "./pages/AdAuditOptin";
 import AdAudit from "./pages/AdAudit";
+import FunnelAuditOptin from "./pages/FunnelAuditOptin";
+import FunnelAudit from "./pages/FunnelAudit";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +42,8 @@ const App = () => (
           <Route path="/challenge" element={<Challenge />} />
           <Route path="/ad-audit-optin" element={<AdAuditOptin />} />
           <Route path="/ad-audit" element={<AdAudit />} />
+          <Route path="/funnel-audit-optin" element={<FunnelAuditOptin />} />
+          <Route path="/funnel-audit" element={<FunnelAudit />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"

@@ -1,0 +1,170 @@
+import React, { useRef, useState } from "react";
+import {
+  UploadCloud,
+  Download,
+  FileSpreadsheet,
+  CheckCircle2,
+  ChevronDown,
+  ListChecks,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { parseFunnelCsv, downloadFunnelTemplate } from "./funnelCsv";
+import type { FunnelStage, FunnelBenchmarks } from "./types";
+
+const EXPORT_STEPS = [
+  "Open your analytics platform (Google Analytics, CRM dashboard, or funnel tracker).",
+  "Export or note the volume at each funnel stage: Visitors, Leads/Opt-ins, Booked Calls, Showed Calls, Closed Deals.",
+  "If exporting a CSV, include a 'Stage' column and a 'Volume' column — or use column headers matching each stage name.",
+  "Save the file as .csv (UTF-8), then drop it in the upload box above.",
+  "We'll auto-classify each stage into Healthy / Watch / Bottleneck / Critical and rank your next-step priorities.",
+];
+
+interface FunnelCsvUploadProps {
+  onImport: (stages: FunnelStage[]) => void;
+  benchmarks: FunnelBenchmarks;
+}
+
+export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
+  onImport,
+  benchmarks,
+}) => {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [dragOver, setDragOver] = useState(false);
+  const [lastFile, setLastFile] = useState<string | null>(null);
+
+  const handleFile = async (file: File) => {
+    const isCsv =
+      file.name.toLowerCase().endsWith(".csv") || file.type === "text/csv";
+    if (!isCsv) {
+      toast.error("Please upload a .csv file.");
+      return;
+    }
+    try {
+      const text = await file.text();
+      const stages = parseFunnelCsv(text, benchmarks);
+      if (stages.length === 0) {
+        toast.error(
+          "No funnel stages found. Check that your column headers match the template.",
+        );
+        return;
+      }
+      setLastFile(file.name);
+      onImport(stages);
+    } catch {
+      toast.error(
+        "Couldn't read that CSV. Try the downloadable template format.",
+      );
+    }
+  };
+
+  const onDrop: React.DragEventHandler<HTMLDivElement> = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) void handleFile(file);
+  };
+
+  return (
+    <div className="rounded-2xl border border-dashed border-primary/30 bg-card/60 p-5 sm:p-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <div className="shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <UploadCloud className="w-5 h-5 text-primary" />
+          </div>
+          <div>
+            <h3 className="text-sm font-extrabold text-foreground font-display">
+              Upload your funnel performance CSV
+            </h3>
+            <p className="text-xs text-muted-foreground mt-0.5 max-w-md leading-relaxed">
+              Drop your funnel export and we'll auto-classify every stage into{" "}
+              <span className="text-emerald-400 font-bold">HEALTHY</span>,{" "}
+              <span className="text-amber-400 font-bold">WATCH</span>,{" "}
+              <span className="text-orange-400 font-bold">BOTTLENECK</span>, or{" "}
+              <span className="text-rose-400 font-bold">CRITICAL</span> and rank
+              your next-step priorities.
+            </p>
+          </div>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={downloadFunnelTemplate}
+          className="gap-1.5 text-xs font-bold shrink-0"
+        >
+          <Download className="w-3.5 h-3.5" />
+          CSV Template
+        </Button>
+      </div>
+
+      <div
+        onClick={() => inputRef.current?.click()}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragOver(true);
+        }}
+        onDragLeave={() => setDragOver(false)}
+        onDrop={onDrop}
+        className={`mt-4 rounded-xl border-2 border-dashed transition-colors cursor-pointer text-center py-6 px-4 ${
+          dragOver
+            ? "border-primary bg-primary/10"
+            : "border-border hover:border-primary/50 hover:bg-muted/20"
+        }`}
+      >
+        {lastFile ? (
+          <div className="flex flex-col items-center gap-1.5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+            <span className="text-xs font-bold text-foreground">
+              {lastFile}
+            </span>
+            <span className="text-[11px] text-muted-foreground">
+              Click to upload another
+            </span>
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-1.5">
+            <FileSpreadsheet className="w-5 h-5 text-muted-foreground/60" />
+            <span className="text-xs font-semibold text-foreground">
+              Drag & drop your CSV here, or click to browse
+            </span>
+            <span className="text-[11px] text-muted-foreground">
+              Looks for: Stage, Volume, Visitors, Leads, Booked, Showed, Closed
+            </span>
+          </div>
+        )}
+      </div>
+
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".csv,text/csv"
+        className="hidden"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) void handleFile(file);
+          e.target.value = "";
+        }}
+      />
+
+      <details className="mt-4 group">
+        <summary className="cursor-pointer flex items-center gap-2 text-xs font-bold text-primary/80 hover:text-primary transition-colors select-none">
+          <ListChecks className="w-3.5 h-3.5" />
+          How to export your funnel data
+          <ChevronDown className="w-3.5 h-3.5 ml-auto group-open:rotate-180 transition-transform" />
+        </summary>
+        <ol className="mt-3 ml-1 space-y-2 list-decimal list-inside text-xs text-muted-foreground leading-relaxed">
+          {EXPORT_STEPS.map((step, i) => (
+            <li key={i} className="pl-1">
+              <span className="font-medium text-foreground/90">{step}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-3 text-[11px] text-muted-foreground/70">
+          Not sure of the exact shape? Click{" "}
+          <span className="font-bold text-primary">CSV Template</span> above to
+          download an example export.
+        </p>
+      </details>
+    </div>
+  );
+};
