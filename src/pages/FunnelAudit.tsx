@@ -215,10 +215,10 @@ export const FunnelAudit: React.FC = () => {
                 Sales Funnel Performance Audit
               </h1>
               <p className="text-sm sm:text-base text-muted-foreground mt-2 leading-relaxed">
-                Track every stage of your funnel — from visitors to closed
-                deals. Spot the exact bottleneck, get a prioritised next-step
-                action plan, and fix the leak that's costing you the most
-                revenue.
+                Track every stage of your funnel — from ad clicks to closed
+                deals. Spot the exact bottleneck (even clicks going nowhere),
+                get a prioritised next-step action plan, and fix the leak that's
+                costing you the most revenue.
               </p>
             </div>
 
@@ -235,6 +235,7 @@ export const FunnelAudit: React.FC = () => {
               <div className="space-y-2.5 text-xs">
                 {(
                   [
+                    ["Target LPV Rate", "targetLandingPageViewRate", "%"],
                     ["Target Opt-in Rate", "targetOptInRate", "%"],
                     ["Target Booking Rate", "targetBookingRate", "%"],
                     ["Target Show Rate", "targetShowRate", "%"],

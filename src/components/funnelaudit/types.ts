@@ -13,13 +13,15 @@ export interface FunnelStage {
 }
 
 export interface FunnelBenchmarks {
-  targetOptInRate: number; // visit -> lead
+  targetLandingPageViewRate: number; // ad clicks -> landing page views
+  targetOptInRate: number; // landing page views -> lead
   targetBookingRate: number; // lead -> booked
   targetShowRate: number; // booked -> showed
   targetCloseRate: number; // showed -> closed
 }
 
 export const DEFAULT_BENCHMARKS: FunnelBenchmarks = {
+  targetLandingPageViewRate: 85,
   targetOptInRate: 25,
   targetBookingRate: 30,
   targetShowRate: 75,
@@ -27,7 +29,8 @@ export const DEFAULT_BENCHMARKS: FunnelBenchmarks = {
 };
 
 const STAGE_KEYS = [
-  "Traffic / Visitors",
+  "Ad Clicks",
+  "Landing Page Views",
   "Leads / Opt-ins",
   "Booked Calls",
   "Showed Calls",
@@ -38,13 +41,23 @@ export const NEXT_STEP_LIBRARY: Record<
   string,
   Record<FunnelStageStatus, string>
 > = {
-  "Traffic / Visitors": {
-    HEALTHY: "Maintain volume. Test 1 new ad angle per month to expand reach.",
+  "Ad Clicks": {
+    HEALTHY:
+      "Maintain click volume. Test 1 new ad angle per month to expand reach.",
     WATCH: "Monitor CTR. Refresh 1 underperforming creative this week.",
     BOTTLENECK:
       "Scale traffic: add 2 new ad angles, increase daily budget 20%, expand audiences.",
     CRITICAL:
       "Stop the bleed: pause losing ads, rebuild targeting, relaunch with fresh creatives.",
+  },
+  "Landing Page Views": {
+    HEALTHY: "Maintain page load speed. Keep Landing Page View % above 80%.",
+    WATCH:
+      "Check mobile load speed — 1-2s slower than desktop is quietly costing you views.",
+    BOTTLENECK:
+      "Fix page load speed, fix broken redirect links, confirm the tracking pixel fires on every page load.",
+    CRITICAL:
+      "Critical drop-off: clicks aren't reaching your page. Fix load speed, broken redirect, or tracking issue immediately — this is wasted ad spend.",
   },
   "Leads / Opt-ins": {
     HEALTHY: "Maintain opt-in page. A/B test a new headline quarterly.",
@@ -132,9 +145,11 @@ export const computePriorities = (stages: FunnelStage[]): FunnelStage[] => {
 export const buildInitialStages = (
   benchmarks: FunnelBenchmarks,
 ): FunnelStage[] => {
-  const volumes = [4000, 920, 260, 188, 52];
+  // Ad Clicks -> Landing Page Views -> Leads -> Booked -> Showed -> Closed
+  const volumes = [4200, 4000, 920, 260, 188, 52];
   const targets = [
     100,
+    benchmarks.targetLandingPageViewRate,
     benchmarks.targetOptInRate,
     benchmarks.targetBookingRate,
     benchmarks.targetShowRate,

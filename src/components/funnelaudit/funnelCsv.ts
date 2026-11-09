@@ -1,7 +1,6 @@
 import {
   FunnelStage,
   FunnelBenchmarks,
-  FunnelStageStatus,
   recommendStageStatus,
   computeConversionRate,
   computePriorities,
@@ -75,9 +74,12 @@ const parseNum = (raw: string | undefined): number => {
 // into our Funnel Stages for the audit & bottleneck ranker.
 const METRIC_TO_STAGE: { key: string; regex: RegExp }[] = [
   {
-    key: "Traffic / Visitors",
-    regex:
-      /landing page view|n.? of landing page views|n.? of clicks|click|visitor|traffic/,
+    key: "Ad Clicks",
+    regex: /n.? of clicks|outbound click|link click|clicks|click|ad click/,
+  },
+  {
+    key: "Landing Page Views",
+    regex: /landing page view|n.? of landing page views|page view/,
   },
   {
     key: "Leads / Opt-ins",
@@ -116,7 +118,8 @@ export const parseFunnelCsv = (
   if (rows.length < 2) return [];
 
   const targets: Record<string, number> = {
-    "Traffic / Visitors": 100,
+    "Ad Clicks": 100,
+    "Landing Page Views": benchmarks.targetLandingPageViewRate,
     "Leads / Opt-ins": benchmarks.targetOptInRate,
     "Booked Calls": benchmarks.targetBookingRate,
     "Showed Calls": benchmarks.targetShowRate,
@@ -130,7 +133,7 @@ export const parseFunnelCsv = (
   // Row contains section (ADVERTISING, FUNNNEL, SALES, PROFITABILITY) or metric names in col 2/3
   const isOfficialFormat = rows.some((r) =>
     r.some((c) =>
-      /nº of leads|landing page view|nº of bookings|nº of deals closed/i.test(
+      /nº of leads|landing page view|nº of bookings|nº of deals closed|nº of clicks/i.test(
         c,
       ),
     ),
@@ -162,12 +165,10 @@ export const parseFunnelCsv = (
       if (val <= 0) continue;
 
       // Map specific row metrics to stages (prioritise counts over rates)
-      if (/landing page view/i.test(metricLabel)) {
-        if (!collected.has("Traffic / Visitors"))
-          collected.set("Traffic / Visitors", val);
-      } else if (/nº of clicks|clicks/i.test(metricLabel)) {
-        if (!collected.has("Traffic / Visitors"))
-          collected.set("Traffic / Visitors", val);
+      if (/nº of clicks|clicks/i.test(metricLabel)) {
+        if (!collected.has("Ad Clicks")) collected.set("Ad Clicks", val);
+      } else if (/landing page view/i.test(metricLabel)) {
+        collected.set("Landing Page Views", val);
       } else if (/nº of leads|leads/i.test(metricLabel)) {
         collected.set("Leads / Opt-ins", val);
       } else if (/nº of bookings|bookings/i.test(metricLabel)) {
@@ -219,7 +220,8 @@ export const parseFunnelCsv = (
   if (collected.size === 0) return [];
 
   const order = [
-    "Traffic / Visitors",
+    "Ad Clicks",
+    "Landing Page Views",
     "Leads / Opt-ins",
     "Booked Calls",
     "Showed Calls",

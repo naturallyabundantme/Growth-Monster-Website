@@ -145,11 +145,12 @@ export const FunnelAuditOptin: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Plug in your funnel numbers — visitors, leads, booked calls,
-              showed calls, closed deals. Our Funnel Tracking Performance system
-              instantly flags which stage is healthy, which to watch, which is a
-              bottleneck, and which is critical — then ranks your next steps by
-              revenue impact.
+              Plug in your funnel numbers — ad clicks, landing page views,
+              leads, booked calls, showed calls, closed deals. Our Funnel
+              Tracking Performance system instantly flags which stage is
+              healthy, which to watch, which is a bottleneck, and which is
+              critical — even clicks going nowhere — then ranks your next steps
+              by revenue impact.
             </p>
 
             {/* Feature Pills */}
