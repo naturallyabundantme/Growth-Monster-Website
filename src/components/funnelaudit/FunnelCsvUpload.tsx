@@ -118,6 +118,12 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
     if (file) void handleFile(file);
   };
 
+  // Column letters A through L (0-indexed 0-11)
+  const COL_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
+    letter: colLabel(i),
+    header: headers?.[i] ?? "",
+  }));
+
   const Select = ({
     label,
     value,
@@ -127,53 +133,50 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
     value: string;
     onChange: (v: string) => void;
   }) => {
-    if (!headerOptions) {
-      return (
-        <div className="flex items-center gap-1.5 bg-background border border-border px-2.5 py-1 rounded-lg">
-          <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
-            {label}:
-          </span>
-          <select
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer"
-          >
-            <option value="MTD" className="bg-card text-foreground">
-              MTD (Col J / MTD)
-            </option>
-            <option value="Week 1" className="bg-card text-foreground">
-              Week 1
-            </option>
-            <option value="Week 2" className="bg-card text-foreground">
-              Week 2
-            </option>
-            <option value="Week 3" className="bg-card text-foreground">
-              Week 3
-            </option>
-            <option value="Week 4" className="bg-card text-foreground">
-              Week 4
-            </option>
-          </select>
-        </div>
-      );
-    }
+    // Normalise the current value to a 0-indexed number string so the
+    // A-L option list always has a matching selected option.
+    const normalizeValue = (v: string): string => {
+      const s = String(v ?? "")
+        .toLowerCase()
+        .trim();
+      if (/^[a-l]$/.test(s)) return String(s.charCodeAt(0) - 97);
+      if (/col(umn)?\s*([a-l])/i.test(s)) {
+        const m = s.match(/col(umn)?\s*([a-l])/i);
+        if (m && m[2]) return String(m[2].toLowerCase().charCodeAt(0) - 97);
+      }
+      if (/^\d+$/.test(s)) {
+        const n = parseInt(s, 10);
+        if (n >= 0 && n <= 11) return String(n);
+      }
+      // Named columns (MTD, Week 1..) map to their default index
+      if (/mtd/.test(s)) return "9";
+      if (/week 1/.test(s)) return "5";
+      if (/week 2/.test(s)) return "6";
+      if (/week 3/.test(s)) return "7";
+      if (/week 4/.test(s)) return "8";
+      if (/metric/.test(s)) return "2";
+      if (/kpi target/.test(s)) return "3";
+      return "9";
+    };
+    const selected = normalizeValue(value);
     return (
       <div className="flex items-center gap-1.5 bg-background border border-border px-2.5 py-1 rounded-lg">
         <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
           {label}:
         </span>
         <select
-          value={value}
+          value={selected}
           onChange={(e) => onChange(e.target.value)}
-          className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer max-w-[150px] truncate"
+          className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer max-w-[160px] truncate"
         >
-          {headerOptions.map((o) => (
+          {COL_OPTIONS.map((o, i) => (
             <option
-              key={o.value}
-              value={o.value}
+              key={o.letter}
+              value={String(i)}
               className="bg-card text-foreground"
             >
-              {colLabel(Number(o.value))} · {o.label || "(blank)"}
+              {o.letter}
+              {o.header ? ` · ${o.header}` : ""}
             </option>
           ))}
         </select>
