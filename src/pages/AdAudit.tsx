@@ -408,13 +408,13 @@ export const AdAudit: React.FC = () => {
 
             <div className="col-span-2 sm:col-span-4 lg:col-span-1 p-4 rounded-2xl border border-border bg-card">
               <div className="text-xs font-extrabold uppercase text-muted-foreground">
-                Yesterday Spend / Budget
+                Amount Spent
               </div>
               <div className="text-2xl font-black text-foreground mt-2">
                 ${stats.totalSpend.toLocaleString()}
               </div>
               <div className="text-[11px] text-muted-foreground mt-0.5">
-                Target Daily: ${stats.totalBudget.toLocaleString()}
+                Total Budget: ${stats.totalBudget.toLocaleString()}
               </div>
             </div>
           </div>
