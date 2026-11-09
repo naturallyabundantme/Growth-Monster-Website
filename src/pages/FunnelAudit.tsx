@@ -43,8 +43,26 @@ export const FunnelAudit: React.FC = () => {
 
   const [stages, setStages] = useState<FunnelStage[]>(() => {
     try {
-      const saved = localStorage.getItem("gm_funnel_stages");
-      return saved ? JSON.parse(saved) : buildInitialStages(DEFAULT_BENCHMARKS);
+      const saved = localStorage.getItem("gm_funnel_stages_v2");
+      if (saved) {
+        const parsed: FunnelStage[] = JSON.parse(saved);
+        // Ensure all 8 expected stages are present; otherwise rebuild
+        const expected = [
+          "Ad Clicks",
+          "Landing Page Views",
+          "Leads / Opt-ins",
+          "VSL Watchers",
+          "Calendar Page Views",
+          "Booked Calls",
+          "Showed Calls",
+          "Closed Deals",
+        ];
+        const hasAll = expected.every((name) =>
+          parsed.some((s) => s.stageName === name),
+        );
+        if (hasAll) return parsed;
+      }
+      return buildInitialStages(DEFAULT_BENCHMARKS);
     } catch {
       return buildInitialStages(DEFAULT_BENCHMARKS);
     }
@@ -55,7 +73,7 @@ export const FunnelAudit: React.FC = () => {
   const [metricValues, setMetricValues] = useState<Record<number, string>>(
     () => {
       try {
-        const saved = localStorage.getItem("gm_funnel_metrics");
+        const saved = localStorage.getItem("gm_funnel_metrics_v2");
         return saved ? JSON.parse(saved) : { ...DEFAULT_METRIC_VALUES };
       } catch {
         return { ...DEFAULT_METRIC_VALUES };
@@ -66,8 +84,11 @@ export const FunnelAudit: React.FC = () => {
   React.useEffect(() => {
     try {
       localStorage.setItem("gm_funnel_benchmarks", JSON.stringify(benchmarks));
-      localStorage.setItem("gm_funnel_stages", JSON.stringify(stages));
-      localStorage.setItem("gm_funnel_metrics", JSON.stringify(metricValues));
+      localStorage.setItem("gm_funnel_stages_v2", JSON.stringify(stages));
+      localStorage.setItem(
+        "gm_funnel_metrics_v2",
+        JSON.stringify(metricValues),
+      );
     } catch {}
   }, [benchmarks, stages, metricValues]);
 
@@ -137,6 +158,10 @@ export const FunnelAudit: React.FC = () => {
     if (confirm("Reset funnel audit back to original example data?")) {
       setStages(buildInitialStages(benchmarks));
       setBenchmarks(DEFAULT_BENCHMARKS);
+      try {
+        localStorage.removeItem("gm_funnel_stages_v2");
+        localStorage.removeItem("gm_funnel_metrics_v2");
+      } catch {}
       toast.success("Reset to default template data.");
     }
   };
