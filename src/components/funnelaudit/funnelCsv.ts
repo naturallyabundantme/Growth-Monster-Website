@@ -355,6 +355,7 @@ export const FUNNEL_METRICS_CSV_HEADERS = [
 export const buildMetricsCsv = (
   values: Record<number, string>,
   exampleStats: Record<number, string>,
+  targetRanges?: Record<number, string>,
 ): string => {
   const rows: (string | number)[][] = [
     FUNNEL_METRICS_CSV_HEADERS,
@@ -364,7 +365,7 @@ export const buildMetricsCsv = (
         m.section,
         m.id,
         m.name,
-        m.targetRange,
+        targetRanges?.[m.id] ?? m.targetRange,
         exampleStats[m.id] ?? "",
         computed[m.id] ?? values[m.id] ?? "",
         "",
@@ -380,8 +381,9 @@ export const buildMetricsCsv = (
 export const downloadMetricsCsv = (
   values: Record<number, string>,
   exampleStats: Record<number, string>,
+  targetRanges?: Record<number, string>,
 ) => {
-  const csv = buildMetricsCsv(values, exampleStats);
+  const csv = buildMetricsCsv(values, exampleStats, targetRanges);
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");

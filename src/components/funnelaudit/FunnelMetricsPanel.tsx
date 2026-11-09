@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Download, RotateCcw, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,9 +55,17 @@ interface MetricRowProps {
   def: FunnelMetricDef;
   value: string;
   onChange: (id: number, value: string) => void;
+  targetRangeValue: string;
+  onTargetRangeChange: (id: number, value: string) => void;
 }
 
-const MetricRow: React.FC<MetricRowProps> = ({ def, value, onChange }) => (
+const MetricRow: React.FC<MetricRowProps> = ({
+  def,
+  value,
+  onChange,
+  targetRangeValue,
+  onTargetRangeChange,
+}) => (
   <tr className="hover:bg-muted/30 transition-colors group">
     <td className="py-2.5 px-3 align-top text-center w-12">
       <span className="text-[11px] font-mono font-bold text-muted-foreground">
@@ -79,8 +87,14 @@ const MetricRow: React.FC<MetricRowProps> = ({ def, value, onChange }) => (
         </div>
       )}
     </td>
-    <td className="py-2.5 px-3 align-top text-[11px] text-muted-foreground max-w-[180px]">
-      {def.targetRange}
+    <td className="py-2.5 px-3 align-top max-w-[220px]">
+      <Input
+        type="text"
+        value={targetRangeValue}
+        onChange={(e) => onTargetRangeChange(def.id, e.target.value)}
+        placeholder={def.targetRange}
+        className="font-mono text-[11px] h-7 bg-background/60 border-transparent hover:border-border focus:border-primary px-2 text-muted-foreground"
+      />
     </td>
     <td className="py-2.5 px-3 align-top text-center w-36">
       {def.computed ? (
@@ -116,6 +130,29 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   onValuesChange,
 }) => {
   const [showFormulas, setShowFormulas] = useState(false);
+  const [targetRanges, setTargetRanges] = useState<Record<number, string>>(
+    () => {
+      try {
+        const saved = localStorage.getItem("gm_funnel_target_ranges");
+        return saved ? JSON.parse(saved) : {};
+      } catch {
+        return {};
+      }
+    },
+  );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "gm_funnel_target_ranges",
+        JSON.stringify(targetRanges),
+      );
+    } catch {}
+  }, [targetRanges]);
+
+  const handleTargetRangeChange = (id: number, val: string) => {
+    setTargetRanges((prev) => ({ ...prev, [id]: val }));
+  };
 
   const computed = useMemo(() => computeDerivedMetrics(values), [values]);
   const exampleStats = useMemo(() => ({ ...DEFAULT_METRIC_VALUES }), []);
@@ -125,13 +162,17 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   };
 
   const handleExport = () => {
-    downloadMetricsCsv(computed, exampleStats);
+    downloadMetricsCsv(computed, exampleStats, targetRanges);
     toast.success("Funnel metrics CSV exported — all 26 metrics included!");
   };
 
   const handleReset = () => {
     onValuesChange({ ...DEFAULT_METRIC_VALUES });
-    toast.info("Metrics reset to example template values.");
+    setTargetRanges({});
+    try {
+      localStorage.removeItem("gm_funnel_target_ranges");
+    } catch {}
+    toast.info("Metrics reset to template values.");
   };
 
   const handleImport = async (file: File) => {
@@ -254,6 +295,8 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
                       def={def}
                       value={computed[def.id] ?? ""}
                       onChange={handleChange}
+                      targetRangeValue={targetRanges[def.id] ?? def.targetRange}
+                      onTargetRangeChange={handleTargetRangeChange}
                     />
                   ))}
                 </React.Fragment>
