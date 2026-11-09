@@ -125,6 +125,7 @@ const matchStageKey = (text: string): string | null => {
 export const parseFunnelCsv = (
   csvText: string,
   benchmarks: FunnelBenchmarks,
+  targetColumn?: string, // e.g. "MTD" (Column J / Column 9), "Week 1", "Week 2", "Week 3", "Week 4", or explicit column letter/index
 ): FunnelStage[] => {
   const delim = detectDelimiter(csvText);
   const rows = parseCsvRows(csvText, delim);
@@ -156,8 +157,6 @@ export const parseFunnelCsv = (
   );
 
   if (isOfficialFormat) {
-    // Find the data column index — prefer MTD (overall/cumulative campaign data),
-    // never the sample "Example Stats" column.
     let headerRowIdx = rows.findIndex((r) =>
       r.some((c) => /metric|kpi target/i.test(c)),
     );
@@ -165,11 +164,35 @@ export const parseFunnelCsv = (
     const headerRow = rows[headerRowIdx].map(normalizeHeader);
 
     const findCol = (re: RegExp) => headerRow.findIndex((h) => re.test(h));
-    // MTD first, then the latest week (4), then Week 1 — never "Example Stats".
-    let dataCol = findCol(/^mtd$/);
-    if (dataCol === -1) dataCol = findCol(/week 4/);
-    if (dataCol === -1) dataCol = findCol(/week 1/);
-    if (dataCol === -1) dataCol = 9; // MTD column position in the standard sheet
+
+    // Determine target column index
+    let dataCol = -1;
+    if (targetColumn) {
+      const colNorm = targetColumn.toLowerCase().trim();
+      // Handle letter names like "Column J", "J", "Col J"
+      if (/^[a-z]$/.test(colNorm)) {
+        dataCol = colNorm.charCodeAt(0) - 97;
+      } else if (/col(umn)?\s*([a-z])/i.test(colNorm)) {
+        const match = colNorm.match(/col(umn)?\s*([a-z])/i);
+        if (match && match[2]) {
+          dataCol = match[2].toLowerCase().charCodeAt(0) - 97;
+        }
+      } else {
+        // Try matching header title
+        dataCol = findCol(new RegExp(`^${colNorm.replace(/[^a-z0-9]/g, "")}$`));
+        if (dataCol === -1) {
+          dataCol = findCol(new RegExp(colNorm.replace(/[^a-z0-9]/g, "")));
+        }
+      }
+    }
+
+    // Default priority if column wasn't specified or found
+    if (dataCol === -1 || dataCol < 0) {
+      dataCol = findCol(/^mtd$/);
+      if (dataCol === -1) dataCol = findCol(/week 4/);
+      if (dataCol === -1) dataCol = findCol(/week 1/);
+      if (dataCol === -1) dataCol = 9; // Column J index (0-indexed 9)
+    }
 
     // Metric column
     let metricCol = findCol(/metric/);
@@ -189,7 +212,6 @@ export const parseFunnelCsv = (
       } else if (/nº of leads|leads/i.test(metricLabel)) {
         collected.set("Leads / Opt-ins", val);
       } else if (/vsl watch/i.test(metricLabel)) {
-        // VSL Watch Rate is a percentage — store it to derive watcher count
         vslWatchRate = val;
       } else if (
         /nº of calendar page view|calendar page view/i.test(metricLabel)
@@ -423,6 +445,7 @@ export const downloadMetricsCsv = (
 // Reads MTD (overall/cumulative) data when present — never the "Example Stats" sample column.
 export const parseMetricsCsv = (
   csvText: string,
+  targetColumn?: string, // e.g. "MTD" (Column J / Column 9), "Week 1", etc.
 ): Record<number, string> | null => {
   const delim = detectDelimiter(csvText);
   const rows = parseCsvRows(csvText, delim);
@@ -433,17 +456,43 @@ export const parseMetricsCsv = (
     r.some((c) => /metric|kpi target/i.test(c)),
   );
   const header = headerIdx >= 0 ? rows[headerIdx].map(normalizeHeader) : [];
-  const mtdCol = header.length ? header.findIndex((h) => /^mtd$/.test(h)) : -1;
   const exampleCol = header.length
     ? header.findIndex((h) => /example stat/.test(h))
     : -1;
-  // Candidate data columns: MTD first, then latest week → earliest week.
+
   const dataCols: number[] = [];
-  if (mtdCol >= 0) dataCols.push(mtdCol);
-  for (let c = header.length - 1; c >= 0; c--) {
-    if (/week/.test(header[c]) && c !== mtdCol) dataCols.push(c);
+
+  if (targetColumn) {
+    const colNorm = targetColumn.toLowerCase().trim();
+    let specifiedCol = -1;
+    if (/^[a-z]$/.test(colNorm)) {
+      specifiedCol = colNorm.charCodeAt(0) - 97;
+    } else if (/col(umn)?\s*([a-z])/i.test(colNorm)) {
+      const match = colNorm.match(/col(umn)?\s*([a-z])/i);
+      if (match && match[2]) {
+        specifiedCol = match[2].toLowerCase().charCodeAt(0) - 97;
+      }
+    } else if (header.length) {
+      specifiedCol = header.findIndex((h) =>
+        h.includes(colNorm.replace(/[^a-z0-9]/g, "")),
+      );
+    }
+    if (specifiedCol >= 0) {
+      dataCols.push(specifiedCol);
+    }
   }
-  if (dataCols.length === 0) dataCols.push(9, 8, 7, 6, 5); // standard layout fallback
+
+  if (dataCols.length === 0) {
+    const mtdCol = header.length
+      ? header.findIndex((h) => /^mtd$/.test(h))
+      : -1;
+    if (mtdCol >= 0) dataCols.push(mtdCol);
+    for (let c = header.length - 1; c >= 0; c--) {
+      if (/week/.test(header[c]) && c !== mtdCol) dataCols.push(c);
+    }
+    if (dataCols.length === 0) dataCols.push(9, 8, 7, 6, 5); // Column J default fallback
+  }
+
   const cols = dataCols.filter((c) => c !== exampleCol); // never sample data
 
   const out: Record<number, string> = {};

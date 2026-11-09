@@ -32,6 +32,7 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [lastFile, setLastFile] = useState<string | null>(null);
+  const [targetCol, setTargetColumn] = useState<string>("MTD");
 
   const handleFile = async (file: File) => {
     const isCsv =
@@ -42,10 +43,10 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
     }
     try {
       const text = await file.text();
-      const stages = parseFunnelCsv(text, benchmarks);
+      const stages = parseFunnelCsv(text, benchmarks, targetCol);
       if (stages.length === 0) {
         toast.error(
-          "No funnel stages found. Check that your column headers match the template.",
+          `No funnel stages found in column "${targetCol}". Check that your CSV contains metrics in this column.`,
         );
         return;
       }
@@ -77,24 +78,55 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
               Upload your funnel performance CSV
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5 max-w-md leading-relaxed">
-              Drop your funnel export and we'll auto-classify every stage into{" "}
+              Drop your Google Sheet / Excel CSV export and we'll auto-classify
+              every stage into{" "}
               <span className="text-emerald-400 font-bold">HEALTHY</span>,{" "}
               <span className="text-amber-400 font-bold">WATCH</span>,{" "}
               <span className="text-orange-400 font-bold">BOTTLENECK</span>, or{" "}
-              <span className="text-rose-400 font-bold">CRITICAL</span> and rank
-              your next-step priorities.
+              <span className="text-rose-400 font-bold">CRITICAL</span>.
             </p>
           </div>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={downloadFunnelTemplate}
-          className="gap-1.5 text-xs font-bold shrink-0"
-        >
-          <Download className="w-3.5 h-3.5" />
-          CSV Template
-        </Button>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Data Column Selector */}
+          <div className="flex items-center gap-1.5 bg-background border border-border px-2.5 py-1 rounded-lg">
+            <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
+              Import Column:
+            </span>
+            <select
+              value={targetCol}
+              onChange={(e) => setTargetColumn(e.target.value)}
+              className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer"
+            >
+              <option value="MTD" className="bg-card text-foreground">
+                MTD (Col J / MTD)
+              </option>
+              <option value="Week 1" className="bg-card text-foreground">
+                Week 1
+              </option>
+              <option value="Week 2" className="bg-card text-foreground">
+                Week 2
+              </option>
+              <option value="Week 3" className="bg-card text-foreground">
+                Week 3
+              </option>
+              <option value="Week 4" className="bg-card text-foreground">
+                Week 4
+              </option>
+            </select>
+          </div>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={downloadFunnelTemplate}
+            className="gap-1.5 text-xs font-bold shrink-0"
+          >
+            <Download className="w-3.5 h-3.5" />
+            CSV Template
+          </Button>
+        </div>
       </div>
 
       <div

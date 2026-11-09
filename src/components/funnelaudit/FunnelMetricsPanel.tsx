@@ -241,7 +241,7 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
       });
       onValuesChange({ ...blank, ...parsed });
       toast.success(
-        `Imported ${Object.keys(parsed).length} metric values from your Funnel Tracking Sheet.`,
+        `Imported ${Object.keys(parsed).length} metric values from your Funnel Tracking Sheet (MTD / Column J).`,
       );
     } catch {
       toast.error("Couldn't read that CSV.");
