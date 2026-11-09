@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useMemo } from "react";
 import {
   UploadCloud,
   Download,
@@ -9,7 +9,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { parseFunnelCsv, downloadFunnelTemplate } from "./funnelCsv";
+import {
+  parseFunnelCsv,
+  parseMetricsCsvWithColumns,
+  downloadFunnelTemplate,
+} from "./funnelCsv";
 import type { FunnelStage, FunnelBenchmarks } from "./types";
 
 const EXPORT_STEPS = [
@@ -17,22 +21,48 @@ const EXPORT_STEPS = [
   "Fill out your numbers under Week 1, Week 2, Week 3, Week 4, or MTD.",
   "Key metrics tracked: Ad Spend, Landing Page Views (#8), Leads (#10), Bookings (#16), Showed-Up (#19), and Deals Closed (#21).",
   "Save or export as .csv, then drop it into the upload box above.",
-  "We'll auto-extract your funnel numbers, classify each stage into Healthy / Watch / Bottleneck / Critical, and rank your next-step priorities.",
+  "Pick your Metric, Data, and Benchmark columns below so we read the right values from your sheet.",
+  "We'll auto-extract your funnel numbers, classify each stage into Healthy / Watch / Bottleneck / Critical, and rank your next-step priorities by ROI.",
 ];
+
+// Build a short column-letter label (A, B, …, AA) from a 0-indexed column.
+const colLabel = (i: number): string => {
+  let s = "";
+  let n = i;
+  while (true) {
+    s = String.fromCharCode(65 + (n % 26)) + s;
+    n = Math.floor(n / 26) - 1;
+    if (n < 0) break;
+  }
+  return s;
+};
 
 interface FunnelCsvUploadProps {
   onImport: (stages: FunnelStage[]) => void;
+  onMetricsImport: (
+    values: Record<number, string>,
+    targets?: Record<number, number>,
+  ) => void;
   benchmarks: FunnelBenchmarks;
 }
 
 export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
   onImport,
+  onMetricsImport,
   benchmarks,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragOver, setDragOver] = useState(false);
   const [lastFile, setLastFile] = useState<string | null>(null);
   const [targetCol, setTargetColumn] = useState<string>("MTD");
+  const [metricCol, setMetricCol] = useState<string>("Metric");
+  const [benchmarkCol, setBenchmarkCol] = useState<string>("KPI Target Range");
+  const [headers, setHeaders] = useState<string[] | null>(null);
+
+  const headerOptions = useMemo(() => {
+    if (!headers) return null;
+    return headers.map((h, i) => ({ label: h || colLabel(i), value: i }));
+  }, [headers]);
 
   const handleFile = async (file: File) => {
     const isCsv =
@@ -43,6 +73,16 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
     }
     try {
       const text = await file.text();
+      // Capture headers for the column selectors.
+      const firstLine = text.split(/\r?\n/, 1)[0] || "";
+      setHeaders(
+        firstLine
+          .split(
+            firstLine.includes(";") && !firstLine.includes(",") ? ";" : ",",
+          )
+          .map((h) => h.replace(/^"|"$/g, "").trim()),
+      );
+
       const stages = parseFunnelCsv(text, benchmarks, targetCol);
       if (stages.length === 0) {
         toast.error(
@@ -50,8 +90,20 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
         );
         return;
       }
+      const metrics = parseMetricsCsvWithColumns(
+        text,
+        targetCol,
+        metricCol,
+        benchmarkCol,
+      );
+      if (metrics && Object.keys(metrics.values).length > 0) {
+        onMetricsImport(metrics.values, metrics.targets);
+      }
       setLastFile(file.name);
       onImport(stages);
+      toast.success(
+        `Imported ${stages.length} funnel stages + ${metrics ? Object.keys(metrics.values).length : 0} metrics from column "${targetCol}".`,
+      );
     } catch {
       toast.error(
         "Couldn't read that CSV. Try the downloadable template format.",
@@ -64,6 +116,69 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
     setDragOver(false);
     const file = e.dataTransfer.files?.[0];
     if (file) void handleFile(file);
+  };
+
+  const Select = ({
+    label,
+    value,
+    onChange,
+  }: {
+    label: string;
+    value: string;
+    onChange: (v: string) => void;
+  }) => {
+    if (!headerOptions) {
+      return (
+        <div className="flex items-center gap-1.5 bg-background border border-border px-2.5 py-1 rounded-lg">
+          <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
+            {label}:
+          </span>
+          <select
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer"
+          >
+            <option value="MTD" className="bg-card text-foreground">
+              MTD (Col J / MTD)
+            </option>
+            <option value="Week 1" className="bg-card text-foreground">
+              Week 1
+            </option>
+            <option value="Week 2" className="bg-card text-foreground">
+              Week 2
+            </option>
+            <option value="Week 3" className="bg-card text-foreground">
+              Week 3
+            </option>
+            <option value="Week 4" className="bg-card text-foreground">
+              Week 4
+            </option>
+          </select>
+        </div>
+      );
+    }
+    return (
+      <div className="flex items-center gap-1.5 bg-background border border-border px-2.5 py-1 rounded-lg">
+        <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
+          {label}:
+        </span>
+        <select
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer max-w-[150px] truncate"
+        >
+          {headerOptions.map((o) => (
+            <option
+              key={o.value}
+              value={o.value}
+              className="bg-card text-foreground"
+            >
+              {colLabel(Number(o.value))} · {o.label || "(blank)"}
+            </option>
+          ))}
+        </select>
+      </div>
+    );
   };
 
   return (
@@ -89,33 +204,21 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Data Column Selector */}
-          <div className="flex items-center gap-1.5 bg-background border border-border px-2.5 py-1 rounded-lg">
-            <span className="text-[11px] font-bold text-muted-foreground whitespace-nowrap">
-              Import Column:
-            </span>
-            <select
-              value={targetCol}
-              onChange={(e) => setTargetColumn(e.target.value)}
-              className="bg-transparent text-xs font-extrabold text-primary focus:outline-none cursor-pointer"
-            >
-              <option value="MTD" className="bg-card text-foreground">
-                MTD (Col J / MTD)
-              </option>
-              <option value="Week 1" className="bg-card text-foreground">
-                Week 1
-              </option>
-              <option value="Week 2" className="bg-card text-foreground">
-                Week 2
-              </option>
-              <option value="Week 3" className="bg-card text-foreground">
-                Week 3
-              </option>
-              <option value="Week 4" className="bg-card text-foreground">
-                Week 4
-              </option>
-            </select>
-          </div>
+          <Select
+            label="Metric Col"
+            value={String(metricCol)}
+            onChange={(v) => setMetricCol(v)}
+          />
+          <Select
+            label="Data Col"
+            value={String(targetCol)}
+            onChange={(v) => setTargetColumn(v)}
+          />
+          <Select
+            label="Bench Col"
+            value={String(benchmarkCol)}
+            onChange={(v) => setBenchmarkCol(v)}
+          />
 
           <Button
             variant="outline"

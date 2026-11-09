@@ -30,6 +30,9 @@ import {
 } from "@/components/funnelaudit/funnelCsv";
 import { FunnelCsvUpload } from "@/components/funnelaudit/FunnelCsvUpload";
 import { FunnelMetricsPanel } from "@/components/funnelaudit/FunnelMetricsPanel";
+import { RoiPanel } from "@/components/funnelaudit/RoiPanel";
+import { DEFAULT_LEVER_TARGETS } from "@/components/funnelaudit/roi";
+import { TrafficSource } from "@/components/funnelaudit/types";
 
 export const FunnelAudit: React.FC = () => {
   const [benchmarks, setBenchmarks] = useState<FunnelBenchmarks>(() => {
@@ -81,6 +84,28 @@ export const FunnelAudit: React.FC = () => {
     },
   );
 
+  const [leverTargets, setLeverTargets] = useState<Record<number, number>>(
+    () => {
+      try {
+        const saved = localStorage.getItem("gm_funnel_lever_targets");
+        return saved
+          ? { ...DEFAULT_LEVER_TARGETS, ...JSON.parse(saved) }
+          : DEFAULT_LEVER_TARGETS;
+      } catch {
+        return DEFAULT_LEVER_TARGETS;
+      }
+    },
+  );
+
+  const [trafficSource, setTrafficSource] = useState<TrafficSource>(() => {
+    try {
+      const saved = localStorage.getItem("gm_funnel_traffic_source");
+      return (saved as TrafficSource) || "ads";
+    } catch {
+      return "ads";
+    }
+  });
+
   React.useEffect(() => {
     try {
       localStorage.setItem("gm_funnel_benchmarks", JSON.stringify(benchmarks));
@@ -89,8 +114,13 @@ export const FunnelAudit: React.FC = () => {
         "gm_funnel_metrics_v2",
         JSON.stringify(metricValues),
       );
+      localStorage.setItem(
+        "gm_funnel_lever_targets",
+        JSON.stringify(leverTargets),
+      );
+      localStorage.setItem("gm_funnel_traffic_source", trafficSource);
     } catch {}
-  }, [benchmarks, stages, metricValues]);
+  }, [benchmarks, stages, metricValues, leverTargets, trafficSource]);
 
   const stats = useMemo(() => {
     const total = stages.length;
@@ -175,6 +205,31 @@ export const FunnelAudit: React.FC = () => {
     trackRoadmapMilestone("funnel_audit_csv_imported", {
       stages: imported.length,
     });
+  };
+
+  const handleMetricsImport = (imported: Record<number, string>) => {
+    setMetricValues(imported);
+    toast.success(
+      `Imported ${Object.keys(imported).length} metric values — benchmarks + data updated.`,
+    );
+  };
+
+  const handleTargetsImport = (imported: Record<number, number>) => {
+    if (Object.keys(imported).length > 0) {
+      setLeverTargets((prev) => ({ ...prev, ...imported }));
+    }
+  };
+
+  // When the CSV upload returns both values + targets, route them accordingly.
+  const handleMetricsAndTargetsImport = (
+    imported: Record<number, string>,
+    targets?: Record<number, number>,
+  ) => {
+    setMetricValues(imported);
+    if (targets) handleTargetsImport(targets);
+    toast.success(
+      `Imported ${Object.keys(imported).length} metric values — benchmarks + data updated.`,
+    );
   };
 
   const handleExportCsv = () => {
@@ -315,7 +370,11 @@ export const FunnelAudit: React.FC = () => {
       {/* Main Content */}
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="space-y-6">
-          <FunnelCsvUpload onImport={handleImportCsv} benchmarks={benchmarks} />
+          <FunnelCsvUpload
+            onImport={handleImportCsv}
+            onMetricsImport={handleMetricsAndTargetsImport}
+            benchmarks={benchmarks}
+          />
 
           {/* Stat Summary Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -458,10 +517,19 @@ export const FunnelAudit: React.FC = () => {
             </ol>
           </div>
 
+          {/* ROI Priority Analysis */}
+          <RoiPanel
+            values={metricValues}
+            targets={leverTargets}
+            trafficSource={trafficSource}
+          />
+
           {/* Full 26-Metric Tracking Panel */}
           <FunnelMetricsPanel
             values={metricValues}
             onValuesChange={setMetricValues}
+            trafficSource={trafficSource}
+            onTrafficSourceChange={setTrafficSource}
           />
 
           {/* Table Component */}

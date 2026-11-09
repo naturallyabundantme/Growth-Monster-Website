@@ -441,77 +441,83 @@ export const downloadMetricsCsv = (
   URL.revokeObjectURL(url);
 };
 
-// Parse the full 26-metric CSV back into a values map by metric id (# column).
-// Reads MTD (overall/cumulative) data when present — never the "Example Stats" sample column.
-export const parseMetricsCsv = (
+// Column-aware import: read the data + benchmark + metric columns by index
+// (the selector passes the 0-indexed column number as a string). Returns both
+// the metric values keyed by metric id and the parsed benchmark targets.
+export const parseMetricsCsvWithColumns = (
   csvText: string,
-  targetColumn?: string, // e.g. "MTD" (Column J / Column 9), "Week 1", etc.
-): Record<number, string> | null => {
+  dataColumn: string, // column letter, header title, or 0-indexed number
+  metricColumn: string,
+  benchmarkColumn: string,
+): {
+  values: Record<number, string>;
+  targets: Record<number, number>;
+} | null => {
   const delim = detectDelimiter(csvText);
   const rows = parseCsvRows(csvText, delim);
   if (rows.length < 2) return null;
 
-  // Detect column positions from the header so we read MTD, not sample data.
   const headerIdx = rows.findIndex((r) =>
-    r.some((c) => /metric|kpi target/i.test(c)),
+    r.some((c) => /metric|kpi target|notes/i.test(c)),
   );
   const header = headerIdx >= 0 ? rows[headerIdx].map(normalizeHeader) : [];
   const exampleCol = header.length
     ? header.findIndex((h) => /example stat/.test(h))
     : -1;
 
-  const dataCols: number[] = [];
-
-  if (targetColumn) {
-    const colNorm = targetColumn.toLowerCase().trim();
-    let specifiedCol = -1;
-    if (/^[a-z]$/.test(colNorm)) {
-      specifiedCol = colNorm.charCodeAt(0) - 97;
-    } else if (/col(umn)?\s*([a-z])/i.test(colNorm)) {
-      const match = colNorm.match(/col(umn)?\s*([a-z])/i);
-      if (match && match[2]) {
-        specifiedCol = match[2].toLowerCase().charCodeAt(0) - 97;
-      }
-    } else if (header.length) {
-      specifiedCol = header.findIndex((h) =>
-        h.includes(colNorm.replace(/[^a-z0-9]/g, "")),
+  const resolveCol = (spec: string, fallbackRegex: RegExp): number => {
+    const s = String(spec ?? "")
+      .toLowerCase()
+      .trim();
+    if (s === "" || s === "auto") return -1;
+    if (/^[a-z]$/.test(s)) return s.charCodeAt(0) - 97;
+    if (/col(umn)?\s*([a-z])/i.test(s)) {
+      const m = s.match(/col(umn)?\s*([a-z])/i);
+      if (m && m[2]) return m[2].toLowerCase().charCodeAt(0) - 97;
+    }
+    if (/^\d+$/.test(s)) return parseInt(s, 10);
+    if (header.length) {
+      const idx = header.findIndex((h) =>
+        h.includes(s.replace(/[^a-z0-9]/g, "")),
       );
+      if (idx >= 0) return idx;
     }
-    if (specifiedCol >= 0) {
-      dataCols.push(specifiedCol);
-    }
-  }
+    return header.length ? header.findIndex((h) => fallbackRegex.test(h)) : -1;
+  };
 
-  if (dataCols.length === 0) {
-    const mtdCol = header.length
-      ? header.findIndex((h) => /^mtd$/.test(h))
-      : -1;
-    if (mtdCol >= 0) dataCols.push(mtdCol);
-    for (let c = header.length - 1; c >= 0; c--) {
-      if (/week/.test(header[c]) && c !== mtdCol) dataCols.push(c);
-    }
-    if (dataCols.length === 0) dataCols.push(9, 8, 7, 6, 5); // Column J default fallback
-  }
+  let dataCol = resolveCol(dataColumn, /^mtd$/);
+  if (dataCol < 0)
+    dataCol = header.length ? header.findIndex((h) => /^mtd$/.test(h)) : -1;
+  if (dataCol < 0) dataCol = 9; // Column J default
 
-  const cols = dataCols.filter((c) => c !== exampleCol); // never sample data
+  let metricCol = resolveCol(metricColumn, /metric/);
+  if (metricCol < 0) metricCol = 2;
+
+  let benchCol = resolveCol(benchmarkColumn, /kpi target/);
+  if (benchCol < 0) benchCol = 3;
 
   const out: Record<number, string> = {};
+  const targets: Record<number, number> = {};
   let found = false;
+
   for (const row of rows) {
-    // Find the # column — second column typically holds the metric id
-    const idRaw = (row[1] || "").replace(/[^0-9]/g, "");
+    const idRaw = (row[1] || row[metricCol] || "").replace(/[^0-9]/g, "");
     const id = parseInt(idRaw, 10);
     if (!id || id < 1 || id > 50) continue;
-    for (const col of cols) {
-      const val = (row[col] || "").trim();
-      if (val && /-?[0-9]/.test(val)) {
-        out[id] = val;
-        found = true;
-        break;
-      }
+
+    const val = (row[dataCol] || "").trim();
+    if (val && /-?[0-9]/.test(val) && dataCol !== exampleCol) {
+      out[id] = val;
+      found = true;
+    }
+    const bench = (row[benchCol] || "").trim();
+    if (bench) {
+      const n = parseFloat(bench.replace(/[^0-9.\-]/g, ""));
+      if (!isNaN(n)) targets[id] = n;
     }
   }
-  return found ? out : null;
+
+  return found ? { values: out, targets } : null;
 };
 
 // --- official Funnel Tracking spreadsheet structure (mirrors Google Sheet exactly) ---

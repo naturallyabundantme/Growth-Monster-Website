@@ -14,7 +14,7 @@ import {
   TrafficSource,
   TRAFFIC_SOURCE_LABEL,
 } from "./types";
-import { downloadMetricsCsv, parseMetricsCsv } from "./funnelCsv";
+import { downloadMetricsCsv, parseMetricsCsvWithColumns } from "./funnelCsv";
 
 const DOWNSTREAM_SECTIONS: MetricSection[] = [
   "FUNNEL",
@@ -129,21 +129,17 @@ const MetricRow: React.FC<MetricRowProps> = ({
 interface FunnelMetricsPanelProps {
   values: Record<number, string>;
   onValuesChange: (values: Record<number, string>) => void;
+  trafficSource: TrafficSource;
+  onTrafficSourceChange: (src: TrafficSource) => void;
 }
 
 export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   values,
   onValuesChange,
+  trafficSource,
+  onTrafficSourceChange,
 }) => {
   const [showFormulas, setShowFormulas] = useState(false);
-  const [trafficSource, setTrafficSource] = useState<TrafficSource>(() => {
-    try {
-      const saved = localStorage.getItem("gm_funnel_traffic_source");
-      return (saved as TrafficSource) || "ads";
-    } catch {
-      return "ads";
-    }
-  });
   const [targetRanges, setTargetRanges] = useState<Record<number, string>>(
     () => {
       try {
@@ -157,16 +153,22 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
 
   useEffect(() => {
     try {
-      localStorage.setItem("gm_funnel_traffic_source", trafficSource);
       localStorage.setItem(
         "gm_funnel_target_ranges",
         JSON.stringify(targetRanges),
       );
     } catch {}
-  }, [trafficSource, targetRanges]);
+  }, [targetRanges]);
 
   const handleTargetRangeChange = (id: number, val: string) => {
     setTargetRanges((prev) => ({ ...prev, [id]: val }));
+  };
+
+  const setTrafficSource = (src: TrafficSource) => {
+    onTrafficSourceChange(src);
+    try {
+      localStorage.setItem("gm_funnel_traffic_source", src);
+    } catch {}
   };
 
   const computed = useMemo(
@@ -228,20 +230,25 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
     }
     try {
       const text = await file.text();
-      const parsed = parseMetricsCsv(text);
+      const parsed = parseMetricsCsvWithColumns(
+        text,
+        "MTD",
+        "Metric",
+        "KPI Target Range",
+      );
       if (!parsed) {
         toast.error("No metric values found in that CSV.");
         return;
       }
       // Start blank so metrics the user hasn't provided stay empty (no sample data),
-      // then overlay only the values actually imported from their sheet.
+      // then overlay only the values actually imported from your sheet.
       const blank: Record<number, string> = {};
       [...METRIC_DEFS, ...ORGANIC_METRIC_DEFS].forEach((m) => {
         blank[m.id] = "";
       });
-      onValuesChange({ ...blank, ...parsed });
+      onValuesChange({ ...blank, ...parsed.values });
       toast.success(
-        `Imported ${Object.keys(parsed).length} metric values from your Funnel Tracking Sheet (MTD / Column J).`,
+        `Imported ${Object.keys(parsed.values).length} metric values from your Funnel Tracking Sheet (MTD / Column J).`,
       );
     } catch {
       toast.error("Couldn't read that CSV.");
