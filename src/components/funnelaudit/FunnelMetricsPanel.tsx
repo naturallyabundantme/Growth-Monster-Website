@@ -146,7 +146,13 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
         toast.error("No metric values found in that CSV.");
         return;
       }
-      onValuesChange({ ...DEFAULT_METRIC_VALUES, ...parsed });
+      // Start blank so metrics the user hasn't provided stay empty (no sample data),
+      // then overlay only the values actually imported from their sheet.
+      const blank: Record<number, string> = {};
+      METRIC_DEFS.forEach((m) => {
+        blank[m.id] = "";
+      });
+      onValuesChange({ ...blank, ...parsed });
       toast.success(
         `Imported ${Object.keys(parsed).length} metric values from your Funnel Tracking Sheet.`,
       );

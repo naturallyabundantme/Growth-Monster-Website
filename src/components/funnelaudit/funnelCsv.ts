@@ -153,22 +153,23 @@ export const parseFunnelCsv = (
   );
 
   if (isOfficialFormat) {
-    // Find the data column index: prefer Week 1, or Example Stats, or MTD, or first numeric after Metric
+    // Find the data column index — prefer MTD (overall/cumulative campaign data),
+    // never the sample "Example Stats" column.
     let headerRowIdx = rows.findIndex((r) =>
       r.some((c) => /metric|kpi target/i.test(c)),
     );
     if (headerRowIdx === -1) headerRowIdx = 0;
     const headerRow = rows[headerRowIdx].map(normalizeHeader);
 
-    // Look for data column: "week 1", "example stats", "mtd", etc.
-    let dataCol = headerRow.findIndex((h) => /week 1|example stat|mtd/.test(h));
-    if (dataCol === -1) {
-      // fallback: look for column with numeric values in rows 2-10
-      dataCol = 4; // default column in the official sheet
-    }
+    const findCol = (re: RegExp) => headerRow.findIndex((h) => re.test(h));
+    // MTD first, then the latest week (4), then Week 1 — never "Example Stats".
+    let dataCol = findCol(/^mtd$/);
+    if (dataCol === -1) dataCol = findCol(/week 4/);
+    if (dataCol === -1) dataCol = findCol(/week 1/);
+    if (dataCol === -1) dataCol = 9; // MTD column position in the standard sheet
 
     // Metric column
-    let metricCol = headerRow.findIndex((h) => /metric/.test(h));
+    let metricCol = findCol(/metric/);
     if (metricCol === -1) metricCol = 2; // standard sheet index
 
     for (let i = headerRowIdx + 1; i < rows.length; i++) {
@@ -392,13 +393,32 @@ export const downloadMetricsCsv = (
   URL.revokeObjectURL(url);
 };
 
-// Parse the full 26-metric CSV back into a values map by metric id (# column)
+// Parse the full 26-metric CSV back into a values map by metric id (# column).
+// Reads MTD (overall/cumulative) data when present — never the "Example Stats" sample column.
 export const parseMetricsCsv = (
   csvText: string,
 ): Record<number, string> | null => {
   const delim = detectDelimiter(csvText);
   const rows = parseCsvRows(csvText, delim);
   if (rows.length < 2) return null;
+
+  // Detect column positions from the header so we read MTD, not sample data.
+  const headerIdx = rows.findIndex((r) =>
+    r.some((c) => /metric|kpi target/i.test(c)),
+  );
+  const header = headerIdx >= 0 ? rows[headerIdx].map(normalizeHeader) : [];
+  const mtdCol = header.length ? header.findIndex((h) => /^mtd$/.test(h)) : -1;
+  const exampleCol = header.length
+    ? header.findIndex((h) => /example stat/.test(h))
+    : -1;
+  // Candidate data columns: MTD first, then latest week → earliest week.
+  const dataCols: number[] = [];
+  if (mtdCol >= 0) dataCols.push(mtdCol);
+  for (let c = header.length - 1; c >= 0; c--) {
+    if (/week/.test(header[c]) && c !== mtdCol) dataCols.push(c);
+  }
+  if (dataCols.length === 0) dataCols.push(9, 8, 7, 6, 5); // standard layout fallback
+  const cols = dataCols.filter((c) => c !== exampleCol); // never sample data
 
   const out: Record<number, string> = {};
   let found = false;
@@ -407,9 +427,7 @@ export const parseMetricsCsv = (
     const idRaw = (row[1] || "").replace(/[^0-9]/g, "");
     const id = parseInt(idRaw, 10);
     if (!id || id < 1 || id > 26) continue;
-    // Look for a data column with a numeric value (Week 1 / Example / MTD)
-    const dataCols = [5, 6, 7, 8, 9, 4];
-    for (const col of dataCols) {
+    for (const col of cols) {
       const val = (row[col] || "").trim();
       if (val && /-?[0-9]/.test(val)) {
         out[id] = val;
