@@ -64,6 +64,7 @@ const parseCsvRows = (text: string, delim: string): string[][] => {
 
 const normalizeHeader = (h: string): string =>
   h
+    .replace(/^\uFEFF/, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
@@ -83,21 +84,22 @@ const detectWindow = (h: string): WindowKey => {
 };
 
 const detectBaseMetric = (h: string): BaseMetric | null => {
-  if (/roas|return on ad/.test(h)) return "roas";
+  if (/roas|return on ad|purchase roas|website purchase roas/.test(h))
+    return "roas";
   if (
-    /cost per call|cpc|cost per appointment|cost per booking|cost per phone/.test(
+    /cost per call|cost per appointment|cost per booking|cost per phone|cpc|cost per click|cost per link click/.test(
       h,
     )
   )
     return "cpc";
   if (
-    /cost per lead|cpl|cost per result|cost per signup|cost per conversion/.test(
+    /cost per lead|cpl|cost per result|cost per signup|cost per conversion|cost per acquisition|cpa/.test(
       h,
     )
   )
     return "cpl";
   if (/spend|spent|amount spent/.test(h)) return "spend";
-  if (/budget|daily budget/.test(h)) return "budget";
+  if (/budget|daily budget|lifetime budget/.test(h)) return "budget";
   if (/campaign/.test(h)) return "campaign";
   if (/ad set|adset|ad-set/.test(h)) return "adSetName";
   if (
@@ -106,9 +108,13 @@ const detectBaseMetric = (h: string): BaseMetric | null => {
     )
   )
     return "calls";
-  if (/leads|number of leads|lead count|results|number of results/.test(h))
+  if (
+    /leads|number of leads|lead count|results|number of results|on facebook leads/.test(
+      h,
+    )
+  )
     return "leads";
-  if (/ad name|creative|hook|headline|ad copy|ad title| ad |^ad$/.test(h))
+  if (/ad name|creative|hook|headline|ad copy|ad title|^ad$/.test(h))
     return "creative";
   return null;
 };
