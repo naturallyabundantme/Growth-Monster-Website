@@ -203,8 +203,16 @@ export const buildInitialStages = (
 // --- Full VSL Funnel Tracking Metrics (26 metrics across 4 sections) ---
 
 export type MetricSection =
-  "ADVERTISING" | "FUNNEL" | "SALES" | "PROFITABILITY";
+  "ADVERTISING" | "ORGANIC" | "FUNNEL" | "SALES" | "PROFITABILITY";
 export type MetricFormat = "currency" | "percent" | "number";
+
+export type TrafficSource = "ads" | "organic" | "both";
+
+export const TRAFFIC_SOURCE_LABEL: Record<TrafficSource, string> = {
+  ads: "Paid Ads",
+  organic: "Organic Social",
+  both: "Ads + Organic",
+};
 
 export interface FunnelMetricDef {
   id: number;
@@ -435,6 +443,101 @@ export const METRIC_DEFS: FunnelMetricDef[] = [
   },
 ];
 
+// --- Organic Social top-of-funnel metrics (swaps in for the paid Advertising
+// section when the user selects Organic Social / Ads + Organic). IDs 40-50
+// keep them clear of the paid metrics (1-9) and downstream funnel (10-26). ---
+export const ORGANIC_METRIC_DEFS: FunnelMetricDef[] = [
+  {
+    id: 40,
+    section: "ORGANIC",
+    name: "Posts Published",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 41,
+    section: "ORGANIC",
+    name: "Organic Impressions",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 42,
+    section: "ORGANIC",
+    name: "Organic Reach",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 43,
+    section: "ORGANIC",
+    name: "Engagement Rate",
+    targetRange: "Min: 3% | Target: 6%+",
+    format: "percent",
+    computed: false,
+  },
+  {
+    id: 44,
+    section: "ORGANIC",
+    name: "Profile Visits",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 45,
+    section: "ORGANIC",
+    name: "Organic Link Clicks",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 46,
+    section: "ORGANIC",
+    name: "Organic Landing Page Views",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 47,
+    section: "ORGANIC",
+    name: "Organic LPV %",
+    targetRange: "Min: 80% | Max: 90%+",
+    format: "percent",
+    computed: true,
+    formula: "Organic LPV ÷ Organic Link Clicks",
+  },
+  {
+    id: 48,
+    section: "ORGANIC",
+    name: "Saves",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 49,
+    section: "ORGANIC",
+    name: "Shares",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+  {
+    id: 50,
+    section: "ORGANIC",
+    name: "Follower Growth",
+    targetRange: "Pull Real data",
+    format: "number",
+    computed: false,
+  },
+];
+
 export const DEFAULT_METRIC_VALUES: Record<number, string> = {
   1: "500",
   2: "45",
@@ -464,8 +567,12 @@ export const DEFAULT_METRIC_VALUES: Record<number, string> = {
   26: "",
 };
 
+// Derived metrics are traffic-source aware: the LPV that bridges into the
+// downstream Optin Rate is the paid LPV (#8) in ads mode, the organic LPV
+// (#46) in organic mode, and their sum in combined mode.
 export const computeDerivedMetrics = (
   values: Record<number, string>,
+  trafficSource: TrafficSource = "ads",
 ): Record<number, string> => {
   const num = (id: number) => parseFloat(values[id] || "") || 0;
   const out = { ...values };
@@ -474,14 +581,31 @@ export const computeDerivedMetrics = (
   const round = (v: number) =>
     v > 0 ? (Math.round(v * 100) / 100).toString() : "";
 
-  out[9] = num(7) > 0 ? pct((num(8) / num(7)) * 100) : "";
-  out[11] = num(8) > 0 ? pct((num(10) / num(8)) * 100) : "";
-  out[15] = num(10) > 0 ? pct((num(14) / num(10)) * 100) : "";
-  out[17] = num(14) > 0 ? pct((num(16) / num(14)) * 100) : "";
-  out[20] = num(16) > 0 ? pct((num(19) / num(16)) * 100) : "";
-  out[22] = num(19) > 0 ? pct((num(21) / num(19)) * 100) : "";
-  out[24] = num(1) > 0 ? round(num(23) / num(1)) : "";
+  const adClicks = num(7);
+  const adLpv = num(8);
+  const orgClicks = num(45);
+  const orgLpv = num(46);
+
+  const lpv =
+    trafficSource === "organic"
+      ? orgLpv
+      : trafficSource === "both"
+        ? adLpv + orgLpv
+        : adLpv;
+
+  // Top-of-funnel conversion % per channel (shown where that channel is visible)
+  out[9] = adClicks > 0 ? pct((adLpv / adClicks) * 100) : ""; // Paid LPV %
+  out[47] = orgClicks > 0 ? pct((orgLpv / orgClicks) * 100) : ""; // Organic LPV %
+
+  // Downstream funnel — uses the effective LPV for this traffic mix
+  out[11] = lpv > 0 ? pct((num(10) / lpv) * 100) : ""; // Optin Rate
+  out[15] = num(10) > 0 ? pct((num(14) / num(10)) * 100) : ""; // VSL → Calendar
+  out[17] = num(14) > 0 ? pct((num(16) / num(14)) * 100) : ""; // Booking completion
+  out[20] = num(16) > 0 ? pct((num(19) / num(16)) * 100) : ""; // Show rate
+  out[22] = num(19) > 0 ? pct((num(21) / num(19)) * 100) : ""; // Close rate
+  // Profitability (ad spend is 0 in organic-only mode → ROAS stays blank)
+  out[24] = num(1) > 0 ? round(num(23) / num(1)) : ""; // ROAS
   out[26] =
-    num(1) + num(25) > 0 ? pct((num(23) / (num(1) + num(25))) * 100) : "";
+    num(1) + num(25) > 0 ? pct((num(23) / (num(1) + num(25))) * 100) : ""; // ROMI
   return out;
 };

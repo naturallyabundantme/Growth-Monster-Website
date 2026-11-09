@@ -1,11 +1,14 @@
 import {
   FunnelStage,
   FunnelBenchmarks,
+  FunnelMetricDef,
+  TrafficSource,
   recommendStageStatus,
   computeConversionRate,
   computePriorities,
   getStageNextStep,
   METRIC_DEFS,
+  ORGANIC_METRIC_DEFS,
   computeDerivedMetrics,
 } from "./types";
 
@@ -352,28 +355,43 @@ export const FUNNEL_METRICS_CSV_HEADERS = [
   "MTD",
 ];
 
+// Build the metric list for the selected traffic source — paid advertising
+// metrics (#1-9), organic social metrics (#40-50), or both — always followed
+// by the shared downstream funnel (#10-26).
+const buildMetricList = (trafficSource: TrafficSource): FunnelMetricDef[] => {
+  const list: FunnelMetricDef[] = [];
+  if (trafficSource === "ads" || trafficSource === "both") {
+    list.push(...METRIC_DEFS.filter((m) => m.section === "ADVERTISING"));
+  }
+  if (trafficSource === "organic" || trafficSource === "both") {
+    list.push(...ORGANIC_METRIC_DEFS);
+  }
+  list.push(...METRIC_DEFS.filter((m) => m.section !== "ADVERTISING"));
+  return list;
+};
+
 export const buildMetricsCsv = (
   values: Record<number, string>,
   exampleStats: Record<number, string>,
   targetRanges?: Record<number, string>,
+  trafficSource: TrafficSource = "ads",
 ): string => {
+  const computed = computeDerivedMetrics(values, trafficSource);
+  const list = buildMetricList(trafficSource);
   const rows: (string | number)[][] = [
     FUNNEL_METRICS_CSV_HEADERS,
-    ...METRIC_DEFS.map((m) => {
-      const computed = computeDerivedMetrics(values);
-      return [
-        m.section,
-        m.id,
-        m.name,
-        targetRanges?.[m.id] ?? m.targetRange,
-        exampleStats[m.id] ?? "",
-        computed[m.id] ?? values[m.id] ?? "",
-        "",
-        "",
-        "",
-        "",
-      ];
-    }),
+    ...list.map((m) => [
+      m.section,
+      m.id,
+      m.name,
+      targetRanges?.[m.id] ?? m.targetRange,
+      exampleStats[m.id] ?? "",
+      computed[m.id] ?? values[m.id] ?? "",
+      "",
+      "",
+      "",
+      "",
+    ]),
   ];
   return rows.map((r) => r.map(csvCell).join(",")).join("\n");
 };
@@ -382,8 +400,14 @@ export const downloadMetricsCsv = (
   values: Record<number, string>,
   exampleStats: Record<number, string>,
   targetRanges?: Record<number, string>,
+  trafficSource: TrafficSource = "ads",
 ) => {
-  const csv = buildMetricsCsv(values, exampleStats, targetRanges);
+  const csv = buildMetricsCsv(
+    values,
+    exampleStats,
+    targetRanges,
+    trafficSource,
+  );
   const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -428,7 +452,7 @@ export const parseMetricsCsv = (
     // Find the # column — second column typically holds the metric id
     const idRaw = (row[1] || "").replace(/[^0-9]/g, "");
     const id = parseInt(idRaw, 10);
-    if (!id || id < 1 || id > 26) continue;
+    if (!id || id < 1 || id > 50) continue;
     for (const col of cols) {
       const val = (row[col] || "").trim();
       if (val && /-?[0-9]/.test(val)) {

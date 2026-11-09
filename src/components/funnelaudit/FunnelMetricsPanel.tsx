@@ -5,23 +5,26 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import {
   METRIC_DEFS,
+  ORGANIC_METRIC_DEFS,
   DEFAULT_METRIC_VALUES,
   computeDerivedMetrics,
   FunnelMetricDef,
   MetricSection,
   MetricFormat,
+  TrafficSource,
+  TRAFFIC_SOURCE_LABEL,
 } from "./types";
 import { downloadMetricsCsv, parseMetricsCsv } from "./funnelCsv";
 
-const SECTION_ORDER: MetricSection[] = [
-  "ADVERTISING",
+const DOWNSTREAM_SECTIONS: MetricSection[] = [
   "FUNNEL",
   "SALES",
   "PROFITABILITY",
 ];
 
 const SECTION_LABEL: Record<MetricSection, string> = {
-  ADVERTISING: "Advertising",
+  ADVERTISING: "Paid Advertising",
+  ORGANIC: "Organic Social",
   FUNNEL: "Funnel",
   SALES: "Sales",
   PROFITABILITY: "Profitability",
@@ -29,10 +32,13 @@ const SECTION_LABEL: Record<MetricSection, string> = {
 
 const SECTION_TONE: Record<MetricSection, string> = {
   ADVERTISING: "text-sky-400",
+  ORGANIC: "text-pink-400",
   FUNNEL: "text-primary",
   SALES: "text-emerald-400",
   PROFITABILITY: "text-amber-400",
 };
+
+const TRAFFIC_SOURCES: TrafficSource[] = ["ads", "organic", "both"];
 
 const formatValue = (
   raw: string,
@@ -130,6 +136,14 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   onValuesChange,
 }) => {
   const [showFormulas, setShowFormulas] = useState(false);
+  const [trafficSource, setTrafficSource] = useState<TrafficSource>(() => {
+    try {
+      const saved = localStorage.getItem("gm_funnel_traffic_source");
+      return (saved as TrafficSource) || "ads";
+    } catch {
+      return "ads";
+    }
+  });
   const [targetRanges, setTargetRanges] = useState<Record<number, string>>(
     () => {
       try {
@@ -143,27 +157,59 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
 
   useEffect(() => {
     try {
+      localStorage.setItem("gm_funnel_traffic_source", trafficSource);
       localStorage.setItem(
         "gm_funnel_target_ranges",
         JSON.stringify(targetRanges),
       );
     } catch {}
-  }, [targetRanges]);
+  }, [trafficSource, targetRanges]);
 
   const handleTargetRangeChange = (id: number, val: string) => {
     setTargetRanges((prev) => ({ ...prev, [id]: val }));
   };
 
-  const computed = useMemo(() => computeDerivedMetrics(values), [values]);
+  const computed = useMemo(
+    () => computeDerivedMetrics(values, trafficSource),
+    [values, trafficSource],
+  );
   const exampleStats = useMemo(() => ({ ...DEFAULT_METRIC_VALUES }), []);
+
+  // Build the visible sections for the selected traffic source.
+  const visibleSections: {
+    section: MetricSection;
+    metrics: FunnelMetricDef[];
+  }[] = [];
+  if (trafficSource === "ads" || trafficSource === "both") {
+    visibleSections.push({
+      section: "ADVERTISING",
+      metrics: METRIC_DEFS.filter((m) => m.section === "ADVERTISING"),
+    });
+  }
+  if (trafficSource === "organic" || trafficSource === "both") {
+    visibleSections.push({ section: "ORGANIC", metrics: ORGANIC_METRIC_DEFS });
+  }
+  DOWNSTREAM_SECTIONS.forEach((section) =>
+    visibleSections.push({
+      section,
+      metrics: METRIC_DEFS.filter((m) => m.section === section),
+    }),
+  );
+
+  const visibleCount = visibleSections.reduce(
+    (n, s) => n + s.metrics.length,
+    0,
+  );
 
   const handleChange = (id: number, val: string) => {
     onValuesChange({ ...values, [id]: val });
   };
 
   const handleExport = () => {
-    downloadMetricsCsv(computed, exampleStats, targetRanges);
-    toast.success("Funnel metrics CSV exported — all 26 metrics included!");
+    downloadMetricsCsv(computed, exampleStats, targetRanges, trafficSource);
+    toast.success(
+      `Funnel metrics CSV exported — ${visibleCount} ${trafficSource === "ads" ? "paid" : trafficSource === "organic" ? "organic" : "combined"} metrics included!`,
+    );
   };
 
   const handleReset = () => {
@@ -190,7 +236,7 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
       // Start blank so metrics the user hasn't provided stay empty (no sample data),
       // then overlay only the values actually imported from their sheet.
       const blank: Record<number, string> = {};
-      METRIC_DEFS.forEach((m) => {
+      [...METRIC_DEFS, ...ORGANIC_METRIC_DEFS].forEach((m) => {
         blank[m.id] = "";
       });
       onValuesChange({ ...blank, ...parsed });
@@ -205,14 +251,35 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   return (
     <div className="rounded-2xl border border-border bg-card shadow-lg overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-border bg-secondary/30">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
-            Full Funnel Tracking Sheet
-          </span>
-          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary border border-primary/30">
-            26 metrics
-          </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+              Full Funnel Tracking Sheet
+            </span>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary border border-primary/30">
+              {visibleCount} metrics
+            </span>
+          </div>
+
+          {/* Traffic source selector */}
+          <div className="inline-flex items-center rounded-lg border border-border bg-secondary/50 p-0.5">
+            {TRAFFIC_SOURCES.map((src) => (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setTrafficSource(src)}
+                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                  trafficSource === src
+                    ? "bg-primary text-primary-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {TRAFFIC_SOURCE_LABEL[src]}
+              </button>
+            ))}
+          </div>
         </div>
+
         <div className="flex items-center gap-2">
           <label className="cursor-pointer">
             <input
@@ -275,33 +342,28 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
             </tr>
           </thead>
           <tbody className="divide-y divide-border/60">
-            {SECTION_ORDER.map((section) => {
-              const sectionMetrics = METRIC_DEFS.filter(
-                (m) => m.section === section,
-              );
-              return (
-                <React.Fragment key={section}>
-                  <tr>
-                    <td
-                      colSpan={5}
-                      className={`py-2 px-3 bg-secondary/20 text-[11px] font-extrabold uppercase tracking-wider ${SECTION_TONE[section]} border-y border-border/40`}
-                    >
-                      {SECTION_LABEL[section]}
-                    </td>
-                  </tr>
-                  {sectionMetrics.map((def) => (
-                    <MetricRow
-                      key={def.id}
-                      def={def}
-                      value={computed[def.id] ?? ""}
-                      onChange={handleChange}
-                      targetRangeValue={targetRanges[def.id] ?? def.targetRange}
-                      onTargetRangeChange={handleTargetRangeChange}
-                    />
-                  ))}
-                </React.Fragment>
-              );
-            })}
+            {visibleSections.map((s) => (
+              <React.Fragment key={s.section}>
+                <tr>
+                  <td
+                    colSpan={5}
+                    className={`py-2 px-3 bg-secondary/20 text-[11px] font-extrabold uppercase tracking-wider ${SECTION_TONE[s.section]} border-y border-border/40`}
+                  >
+                    {SECTION_LABEL[s.section]}
+                  </td>
+                </tr>
+                {s.metrics.map((def) => (
+                  <MetricRow
+                    key={def.id}
+                    def={def}
+                    value={computed[def.id] ?? ""}
+                    onChange={handleChange}
+                    targetRangeValue={targetRanges[def.id] ?? def.targetRange}
+                    onTargetRangeChange={handleTargetRangeChange}
+                  />
+                ))}
+              </React.Fragment>
+            ))}
           </tbody>
         </table>
       </div>
@@ -310,8 +372,15 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
         {showFormulas ? (
           <span>
             <span className="font-bold text-foreground">Auto-calculated</span>{" "}
-            metrics (Optin Rate, LPV %, Show-Up Rate, Close Rate, ROAS, ROMI)
-            recompute live as you type the raw inputs.
+            metrics (LPV %, Optin Rate, VSL→Calendar, Show-Up Rate, Close Rate,
+            ROAS, ROMI) recompute live as you type the raw inputs. The Optin
+            Rate uses your{" "}
+            {trafficSource === "organic"
+              ? "organic"
+              : trafficSource === "both"
+                ? "combined (paid + organic)"
+                : "paid"}{" "}
+            landing page views.
           </span>
         ) : (
           <span>
