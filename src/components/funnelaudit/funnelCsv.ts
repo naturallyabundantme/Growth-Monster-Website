@@ -88,8 +88,16 @@ const METRIC_TO_STAGE: { key: string; regex: RegExp }[] = [
     regex: /n.? of leads|leads?|opt.?in rate|optin rate/,
   },
   {
+    key: "VSL Watchers",
+    regex: /vsl watch|video watch|watch rate|watcher/,
+  },
+  {
+    key: "Calendar Page Views",
+    regex: /n.? of calendar page view|calendar page view|calendar view/,
+  },
+  {
     key: "Booked Calls",
-    regex: /n.? of bookings|booking|booked|calendar page view/,
+    regex: /n.? of bookings|booking|booked/,
   },
   {
     key: "Showed Calls",
@@ -123,13 +131,16 @@ export const parseFunnelCsv = (
     "Ad Clicks": 100,
     "Landing Page Views": benchmarks.targetLandingPageViewRate,
     "Leads / Opt-ins": benchmarks.targetOptInRate,
-    "Booked Calls": benchmarks.targetBookingRate,
+    "VSL Watchers": benchmarks.targetVslWatchRate,
+    "Calendar Page Views": benchmarks.targetCalendarViewRate,
+    "Booked Calls": benchmarks.targetBookingCompletionRate,
     "Showed Calls": benchmarks.targetShowRate,
     "Closed Deals": benchmarks.targetCloseRate,
   };
 
   const stamp = Date.now();
   const collected = new Map<string, number>();
+  let vslWatchRate = 0; // percentage, used to derive VSL Watchers from Leads
 
   // Check if this is the official Funnel Tracking Sheet:
   // Row contains section (ADVERTISING, FUNNNEL, SALES, PROFITABILITY) or metric names in col 2/3
@@ -173,6 +184,13 @@ export const parseFunnelCsv = (
         collected.set("Landing Page Views", val);
       } else if (/nº of leads|leads/i.test(metricLabel)) {
         collected.set("Leads / Opt-ins", val);
+      } else if (/vsl watch/i.test(metricLabel)) {
+        // VSL Watch Rate is a percentage — store it to derive watcher count
+        vslWatchRate = val;
+      } else if (
+        /nº of calendar page view|calendar page view/i.test(metricLabel)
+      ) {
+        collected.set("Calendar Page Views", val);
       } else if (/nº of bookings|bookings/i.test(metricLabel)) {
         collected.set("Booked Calls", val);
       } else if (/nº of people who showed|showed/i.test(metricLabel)) {
@@ -180,6 +198,16 @@ export const parseFunnelCsv = (
       } else if (/nº of deals closed|deals closed/i.test(metricLabel)) {
         collected.set("Closed Deals", val);
       }
+    }
+
+    // Derive VSL Watchers from Leads × VSL Watch Rate (if not already a count)
+    if (
+      !collected.has("VSL Watchers") &&
+      vslWatchRate > 0 &&
+      collected.has("Leads / Opt-ins")
+    ) {
+      const leads = collected.get("Leads / Opt-ins")!;
+      collected.set("VSL Watchers", Math.round((leads * vslWatchRate) / 100));
     }
   } else {
     // Standard row-based or column-based format
@@ -225,6 +253,8 @@ export const parseFunnelCsv = (
     "Ad Clicks",
     "Landing Page Views",
     "Leads / Opt-ins",
+    "VSL Watchers",
+    "Calendar Page Views",
     "Booked Calls",
     "Showed Calls",
     "Closed Deals",

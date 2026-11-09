@@ -15,7 +15,9 @@ export interface FunnelStage {
 export interface FunnelBenchmarks {
   targetLandingPageViewRate: number; // ad clicks -> landing page views
   targetOptInRate: number; // landing page views -> lead
-  targetBookingRate: number; // lead -> booked
+  targetVslWatchRate: number; // leads -> VSL watchers
+  targetCalendarViewRate: number; // VSL watchers -> calendar page views
+  targetBookingCompletionRate: number; // calendar page views -> booked
   targetShowRate: number; // booked -> showed
   targetCloseRate: number; // showed -> closed
 }
@@ -23,7 +25,9 @@ export interface FunnelBenchmarks {
 export const DEFAULT_BENCHMARKS: FunnelBenchmarks = {
   targetLandingPageViewRate: 85,
   targetOptInRate: 25,
-  targetBookingRate: 30,
+  targetVslWatchRate: 60,
+  targetCalendarViewRate: 40,
+  targetBookingCompletionRate: 80,
   targetShowRate: 75,
   targetCloseRate: 30,
 };
@@ -32,6 +36,8 @@ const STAGE_KEYS = [
   "Ad Clicks",
   "Landing Page Views",
   "Leads / Opt-ins",
+  "VSL Watchers",
+  "Calendar Page Views",
   "Booked Calls",
   "Showed Calls",
   "Closed Deals",
@@ -66,6 +72,24 @@ export const NEXT_STEP_LIBRARY: Record<
       "Rewrite landing page headline + CTA, add social proof, reduce form fields.",
     CRITICAL:
       "Rebuild opt-in page: new hook, stronger offer, single CTA, mobile-first.",
+  },
+  "VSL Watchers": {
+    HEALTHY:
+      "Maintain video quality. Test a new hook in the first 5 seconds quarterly.",
+    WATCH: "Shorten the intro. Move the hook to the first 3 seconds.",
+    BOTTLENECK:
+      "Rewrite VSL hook (first 15 seconds), tighten pacing, add pattern interrupts every 2-3 minutes.",
+    CRITICAL:
+      "Rebuild VSL: new script, stronger hook, clearer promise, add B-roll and testimonials. This is where most leads drop off.",
+  },
+  "Calendar Page Views": {
+    HEALTHY:
+      "Maintain CTA placement. Keep the booking prompt visible after the VSL.",
+    WATCH: "Test a mid-VSL calendar CTA overlay.",
+    BOTTLENECK:
+      "Add a clear 'Book Your Call' CTA immediately after the VSL, reduce friction to the calendar page.",
+    CRITICAL:
+      "Fix CTA visibility: add a persistent booking button during the VSL, test an exit-intent calendar prompt.",
   },
   "Booked Calls": {
     HEALTHY: "Maintain booking flow. Keep calendar friction low.",
@@ -145,13 +169,15 @@ export const computePriorities = (stages: FunnelStage[]): FunnelStage[] => {
 export const buildInitialStages = (
   benchmarks: FunnelBenchmarks,
 ): FunnelStage[] => {
-  // Ad Clicks -> Landing Page Views -> Leads -> Booked -> Showed -> Closed
-  const volumes = [4200, 4000, 920, 260, 188, 52];
+  // Ad Clicks -> LPV -> Leads -> VSL Watchers -> Calendar Views -> Booked -> Showed -> Closed
+  const volumes = [4200, 4000, 920, 552, 220, 176, 132, 40];
   const targets = [
     100,
     benchmarks.targetLandingPageViewRate,
     benchmarks.targetOptInRate,
-    benchmarks.targetBookingRate,
+    benchmarks.targetVslWatchRate,
+    benchmarks.targetCalendarViewRate,
+    benchmarks.targetBookingCompletionRate,
     benchmarks.targetShowRate,
     benchmarks.targetCloseRate,
   ];

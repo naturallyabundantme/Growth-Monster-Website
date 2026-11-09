@@ -249,11 +249,13 @@ export const FunnelAudit: React.FC = () => {
               <div className="space-y-2.5 text-xs">
                 {(
                   [
-                    ["Target LPV Rate", "targetLandingPageViewRate", "%"],
-                    ["Target Opt-in Rate", "targetOptInRate", "%"],
-                    ["Target Booking Rate", "targetBookingRate", "%"],
-                    ["Target Show Rate", "targetShowRate", "%"],
-                    ["Target Close Rate", "targetCloseRate", "%"],
+                    ["LPV Rate", "targetLandingPageViewRate", "%"],
+                    ["Opt-in Rate", "targetOptInRate", "%"],
+                    ["VSL Watch Rate", "targetVslWatchRate", "%"],
+                    ["VSL → Calendar", "targetCalendarViewRate", "%"],
+                    ["Booking Completion", "targetBookingCompletionRate", "%"],
+                    ["Show Rate", "targetShowRate", "%"],
+                    ["Close Rate", "targetCloseRate", "%"],
                   ] as const
                 ).map(([label, key, suffix]) => (
                   <div
