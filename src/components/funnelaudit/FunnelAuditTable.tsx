@@ -29,6 +29,13 @@ const STATUS_DOT: Record<FunnelStageStatus, string> = {
   CRITICAL: "bg-rose-500",
 };
 
+const STATUS_HEX: Record<FunnelStageStatus, string> = {
+  HEALTHY: "#10b981",
+  WATCH: "#f59e0b",
+  BOTTLENECK: "#f97316",
+  CRITICAL: "#f43f5e",
+};
+
 export const FunnelAuditTable: React.FC<FunnelAuditTableProps> = ({
   stages,
   filteredStages,
@@ -89,34 +96,72 @@ export const FunnelAuditTable: React.FC<FunnelAuditTableProps> = ({
         </div>
       </div>
 
-      {/* Funnel Visualization */}
-      <div className="rounded-2xl border border-border bg-card p-5 shadow-lg">
-        <div className="text-xs font-extrabold uppercase text-muted-foreground mb-4">
+      {/* Funnel Visualization — true funnel shape */}
+      <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-lg">
+        <div className="text-xs font-extrabold uppercase text-muted-foreground mb-5">
           Funnel Visualisation
         </div>
-        <div className="space-y-2">
-          {stages.map((s) => {
-            const widthPct = Math.max(4, (s.volume / maxVolume) * 100);
-            return (
-              <div key={s.id} className="flex items-center gap-3">
-                <div className="w-32 shrink-0 text-xs font-bold text-foreground truncate text-right">
-                  {s.stageName}
-                </div>
-                <div className="flex-1 h-9 bg-secondary/40 rounded-lg overflow-hidden relative">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-6 items-center">
+          {/* Funnel shape */}
+          <div className="flex flex-col items-center w-full max-w-[560px] mx-auto">
+            {stages.map((s, i) => {
+              const topW = Math.max(8, (s.volume / maxVolume) * 100);
+              const nextVol = stages[i + 1]?.volume ?? s.volume * 0.45;
+              const botW = Math.max(6, (nextVol / maxVolume) * 100);
+              const clip = `polygon(${50 - topW / 2}% 0, ${50 + topW / 2}% 0, ${50 + botW / 2}% 100%, ${50 - botW / 2}% 100%)`;
+              return (
+                <div
+                  key={s.id}
+                  className="relative w-full"
+                  style={{ height: 52 }}
+                >
                   <div
-                    className={`h-full rounded-lg transition-all ${STATUS_DOT[s.status]} opacity-80`}
-                    style={{ width: `${widthPct}%` }}
+                    className="absolute inset-0 transition-all"
+                    style={{
+                      clipPath: clip,
+                      backgroundColor: STATUS_HEX[s.status],
+                    }}
                   />
-                  <div className="absolute inset-0 flex items-center justify-end pr-3 text-xs font-bold text-foreground">
-                    {s.volume.toLocaleString()}
+                  {/* inner label */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-xs font-black text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
+                      {s.volume.toLocaleString()}
+                    </span>
                   </div>
                 </div>
-                <div className="w-20 shrink-0 text-xs font-mono text-muted-foreground text-right">
-                  {s.conversionRate > 0 ? `${s.conversionRate}%` : "—"}
-                </div>
+              );
+            })}
+          </div>
+
+          {/* Stage legend / labels */}
+          <div className="space-y-1.5 lg:min-w-[260px] w-full">
+            {stages.map((s, i) => (
+              <div
+                key={s.id}
+                className="flex items-center gap-2.5 p-2 rounded-lg border border-border/60 bg-background/40"
+              >
+                <span
+                  className="w-3 h-3 rounded-sm shrink-0"
+                  style={{ backgroundColor: STATUS_HEX[s.status] }}
+                />
+                <span className="text-xs font-bold text-foreground flex-1 truncate">
+                  {s.stageName}
+                </span>
+                <span className="text-xs font-mono font-bold text-foreground">
+                  {s.volume.toLocaleString()}
+                </span>
+                {i > 0 && (
+                  <span className="text-[11px] font-mono text-muted-foreground w-14 text-right">
+                    {s.conversionRate > 0 ? `${s.conversionRate}%` : "—"}
+                  </span>
+                )}
+                {i === 0 && <span className="w-14" />}
               </div>
-            );
-          })}
+            ))}
+            <div className="text-[10px] text-muted-foreground pt-1 pl-1">
+              % shown is conversion from the previous stage.
+            </div>
+          </div>
         </div>
       </div>
 
