@@ -262,16 +262,16 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
           </div>
 
           {/* Traffic source selector */}
-          <div className="inline-flex items-center rounded-lg border border-border bg-secondary/50 p-0.5">
+          <div className="inline-flex items-center rounded-lg border border-border bg-background p-1 shadow-sm">
             {TRAFFIC_SOURCES.map((src) => (
               <button
                 key={src}
                 type="button"
                 onClick={() => setTrafficSource(src)}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
                   trafficSource === src
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "text-foreground/70 hover:text-foreground hover:bg-muted/60"
                 }`}
               >
                 {TRAFFIC_SOURCE_LABEL[src]}
