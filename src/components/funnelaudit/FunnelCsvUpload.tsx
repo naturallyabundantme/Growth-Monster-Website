@@ -13,11 +13,11 @@ import { parseFunnelCsv, downloadFunnelTemplate } from "./funnelCsv";
 import type { FunnelStage, FunnelBenchmarks } from "./types";
 
 const EXPORT_STEPS = [
-  "Open your analytics platform (Google Analytics, CRM dashboard, or funnel tracker).",
-  "Export or note the volume at each funnel stage: Visitors, Leads/Opt-ins, Booked Calls, Showed Calls, Closed Deals.",
-  "If exporting a CSV, include a 'Stage' column and a 'Volume' column — or use column headers matching each stage name.",
-  "Save the file as .csv (UTF-8), then drop it in the upload box above.",
-  "We'll auto-classify each stage into Healthy / Watch / Bottleneck / Critical and rank your next-step priorities.",
+  "Use the official Growth Monster Funnel Tracking Spreadsheet (or click 'CSV Template' above to download a copy).",
+  "Fill out your numbers under Week 1, Week 2, Week 3, Week 4, or MTD.",
+  "Key metrics tracked: Ad Spend, Landing Page Views (#8), Leads (#10), Bookings (#16), Showed-Up (#19), and Deals Closed (#21).",
+  "Save or export as .csv, then drop it into the upload box above.",
+  "We'll auto-extract your funnel numbers, classify each stage into Healthy / Watch / Bottleneck / Critical, and rank your next-step priorities.",
 ];
 
 interface FunnelCsvUploadProps {
@@ -128,7 +128,8 @@ export const FunnelCsvUpload: React.FC<FunnelCsvUploadProps> = ({
               Drag & drop your CSV here, or click to browse
             </span>
             <span className="text-[11px] text-muted-foreground">
-              Looks for: Stage, Volume, Visitors, Leads, Booked, Showed, Closed
+              Supports the official Funnel Tracking Sheet (Advertising, Funnel,
+              Sales, Profitability)
             </span>
           </div>
         )}

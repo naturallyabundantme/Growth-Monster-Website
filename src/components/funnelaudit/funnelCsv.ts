@@ -71,35 +71,41 @@ const parseNum = (raw: string | undefined): number => {
   return isNaN(n) ? 0 : n;
 };
 
-// Map common header variants to our stage keys
-const STAGE_MATCHERS: { key: string; regex: RegExp }[] = [
+// Map metric lines from the official Funnel Tracking sheet (#1 through #26)
+// into our Funnel Stages for the audit & bottleneck ranker.
+const METRIC_TO_STAGE: { key: string; regex: RegExp }[] = [
   {
     key: "Traffic / Visitors",
-    regex: /visitor|traffic|session|click|impression|reach|landing page view/,
+    regex:
+      /landing page view|n.? of landing page views|n.? of clicks|click|visitor|traffic/,
   },
   {
     key: "Leads / Opt-ins",
-    regex: /lead|opt.?in|signup|form submit|conversion/,
+    regex: /n.? of leads|leads?|opt.?in rate|optin rate/,
   },
   {
     key: "Booked Calls",
-    regex: /booked|booking|appointment|schedule|calendar/,
+    regex: /n.? of bookings|booking|booked|calendar page view/,
   },
   {
     key: "Showed Calls",
-    regex: /showed|show|attended|completed call|connected/,
+    regex: /n.? of people who showed.?up|showed.?up|show.?up rate|attended/,
   },
-  { key: "Closed Deals", regex: /closed|close|deal|sale|won|customer|client/ },
+  {
+    key: "Closed Deals",
+    regex: /n.? of deals closed|deals? closed|close rate|won/,
+  },
 ];
 
-const matchStageKey = (h: string): string | null => {
-  for (const m of STAGE_MATCHERS) {
-    if (m.regex.test(h)) return m.key;
+const matchStageKey = (text: string): string | null => {
+  const norm = normalizeHeader(text);
+  for (const m of METRIC_TO_STAGE) {
+    if (m.regex.test(norm)) return m.key;
   }
   return null;
 };
 
-// --- main import: parse a funnel export CSV into classified stages ---
+// --- main import: supports both native Funnel Tracking spreadsheet format and generic exports ---
 
 export const parseFunnelCsv = (
   csvText: string,
@@ -108,25 +114,6 @@ export const parseFunnelCsv = (
   const delim = detectDelimiter(csvText);
   const rows = parseCsvRows(csvText, delim);
   if (rows.length < 2) return [];
-
-  const headerCells = rows[0].map(normalizeHeader);
-  const dataRows = rows
-    .slice(1)
-    .filter((r) => Array.isArray(r) && r.some((c) => (c || "").trim() !== ""));
-  if (dataRows.length === 0) return [];
-
-  // Detect a "stage" column and a "volume" column
-  let stageCol = -1;
-  let volumeCol = -1;
-  headerCells.forEach((h, i) => {
-    if (stageCol === -1 && /stage|step|funnel|phase|metric/.test(h))
-      stageCol = i;
-    if (
-      volumeCol === -1 &&
-      /volume|count|number|total|value|users|events/.test(h)
-    )
-      volumeCol = i;
-  });
 
   const targets: Record<string, number> = {
     "Traffic / Visitors": 100,
@@ -137,30 +124,100 @@ export const parseFunnelCsv = (
   };
 
   const stamp = Date.now();
-  const collected: { key: string; volume: number }[] = [];
+  const collected = new Map<string, number>();
 
-  if (stageCol >= 0 && volumeCol >= 0) {
-    // Row-based: each row is a stage with a volume
-    for (const row of dataRows) {
-      const stageLabel = (row[stageCol] || "").trim();
-      const matched = matchStageKey(normalizeHeader(stageLabel)) || stageLabel;
-      const vol = parseNum(row[volumeCol]);
-      if (vol > 0) collected.push({ key: matched, volume: vol });
+  // Check if this is the official Funnel Tracking Sheet:
+  // Row contains section (ADVERTISING, FUNNNEL, SALES, PROFITABILITY) or metric names in col 2/3
+  const isOfficialFormat = rows.some((r) =>
+    r.some((c) =>
+      /nº of leads|landing page view|nº of bookings|nº of deals closed/i.test(
+        c,
+      ),
+    ),
+  );
+
+  if (isOfficialFormat) {
+    // Find the data column index: prefer Week 1, or Example Stats, or MTD, or first numeric after Metric
+    let headerRowIdx = rows.findIndex((r) =>
+      r.some((c) => /metric|kpi target/i.test(c)),
+    );
+    if (headerRowIdx === -1) headerRowIdx = 0;
+    const headerRow = rows[headerRowIdx].map(normalizeHeader);
+
+    // Look for data column: "week 1", "example stats", "mtd", etc.
+    let dataCol = headerRow.findIndex((h) => /week 1|example stat|mtd/.test(h));
+    if (dataCol === -1) {
+      // fallback: look for column with numeric values in rows 2-10
+      dataCol = 4; // default column in the official sheet
+    }
+
+    // Metric column
+    let metricCol = headerRow.findIndex((h) => /metric/.test(h));
+    if (metricCol === -1) metricCol = 2; // standard sheet index
+
+    for (let i = headerRowIdx + 1; i < rows.length; i++) {
+      const row = rows[i];
+      const metricLabel = row[metricCol] || row[1] || "";
+      const val = parseNum(row[dataCol]);
+      if (val <= 0) continue;
+
+      // Map specific row metrics to stages (prioritise counts over rates)
+      if (/landing page view/i.test(metricLabel)) {
+        if (!collected.has("Traffic / Visitors"))
+          collected.set("Traffic / Visitors", val);
+      } else if (/nº of clicks|clicks/i.test(metricLabel)) {
+        if (!collected.has("Traffic / Visitors"))
+          collected.set("Traffic / Visitors", val);
+      } else if (/nº of leads|leads/i.test(metricLabel)) {
+        collected.set("Leads / Opt-ins", val);
+      } else if (/nº of bookings|bookings/i.test(metricLabel)) {
+        collected.set("Booked Calls", val);
+      } else if (/nº of people who showed|showed/i.test(metricLabel)) {
+        collected.set("Showed Calls", val);
+      } else if (/nº of deals closed|deals closed/i.test(metricLabel)) {
+        collected.set("Closed Deals", val);
+      }
     }
   } else {
-    // Column-based: each column header is a stage, single data row has volumes
+    // Standard row-based or column-based format
+    const headerCells = rows[0].map(normalizeHeader);
+    const dataRows = rows
+      .slice(1)
+      .filter(
+        (r) => Array.isArray(r) && r.some((c) => (c || "").trim() !== ""),
+      );
+
+    let stageCol = -1;
+    let volumeCol = -1;
     headerCells.forEach((h, i) => {
-      const matched = matchStageKey(h);
-      if (matched) {
-        const vol = parseNum(dataRows[0]?.[i]);
-        collected.push({ key: matched, volume: vol });
-      }
+      if (stageCol === -1 && /stage|step|funnel|metric/.test(h)) stageCol = i;
+      if (
+        volumeCol === -1 &&
+        /volume|count|number|total|value|stats|week/.test(h)
+      )
+        volumeCol = i;
     });
+
+    if (stageCol >= 0 && volumeCol >= 0) {
+      for (const row of dataRows) {
+        const stageLabel = (row[stageCol] || "").trim();
+        const matched = matchStageKey(stageLabel) || stageLabel;
+        const vol = parseNum(row[volumeCol]);
+        if (vol > 0) collected.set(matched, vol);
+      }
+    } else {
+      headerCells.forEach((h, i) => {
+        const matched = matchStageKey(h);
+        if (matched) {
+          const vol = parseNum(dataRows[0]?.[i]);
+          if (vol > 0) collected.set(matched, vol);
+        }
+      });
+    }
   }
 
-  if (collected.length === 0) return [];
+  if (collected.size === 0) return [];
 
-  // Deduplicate by key, keeping the standard order
   const order = [
     "Traffic / Visitors",
     "Leads / Opt-ins",
@@ -168,16 +225,13 @@ export const parseFunnelCsv = (
     "Showed Calls",
     "Closed Deals",
   ];
-  const byKey = new Map<string, number>();
-  for (const c of collected) {
-    byKey.set(c.key, (byKey.get(c.key) || 0) + c.volume);
-  }
 
   const stages: FunnelStage[] = order
-    .filter((k) => byKey.has(k))
-    .map((key, i) => {
-      const volume = byKey.get(key)!;
-      const prevVolume = i === 0 ? volume : byKey.get(order[i - 1]) || volume;
+    .filter((k) => collected.has(k))
+    .map((key, i, arr) => {
+      const volume = collected.get(key)!;
+      const prevKey = i === 0 ? key : arr[i - 1];
+      const prevVolume = collected.get(prevKey) || volume;
       const conv = computeConversionRate(volume, prevVolume);
       const target = targets[key] || 0;
       const status = recommendStageStatus(conv, target);
@@ -190,7 +244,7 @@ export const parseFunnelCsv = (
         status,
         priority: 0,
         nextStep: getStageNextStep(key, status),
-        notes: "Imported from CSV — auto-classified by your target benchmarks.",
+        notes: "Imported from Funnel Tracking Sheet — auto-classified.",
       } as FunnelStage;
     });
 
@@ -213,10 +267,10 @@ export const recomputeStages = (stages: FunnelStage[]): FunnelStage[] => {
   return computePriorities(updated);
 };
 
-// --- shared CSV structure: template + export ---
+// --- shared CSV export for the audit table ---
 
 const csvCell = (v: string | number): string => {
-  const s = String(v);
+  const s = String(v ?? "");
   if (s !== "" && /^[0-9.\-]+$/.test(s)) return s;
   return `"${s.replace(/"/g, '""')}"`;
 };
@@ -248,72 +302,44 @@ export const buildFunnelCsv = (stages: FunnelStage[]): string =>
     .map((r) => r.map(csvCell).join(","))
     .join("\n");
 
-// --- downloadable funnel export template ---
+// --- official Funnel Tracking spreadsheet structure (mirrors Google Sheet exactly) ---
 
-const FUNNEL_TEMPLATE_ROWS: (string | number)[][] = [
-  [
-    "Traffic / Visitors",
-    4000,
-    100,
-    100,
-    "HEALTHY",
-    5,
-    "Maintain volume. Test 1 new ad angle per month to expand reach.",
-    "",
-  ],
-  [
-    "Leads / Opt-ins",
-    920,
-    23,
-    25,
-    "WATCH",
-    4,
-    "Test a new lead magnet or bonus to lift opt-in rate.",
-    "",
-  ],
-  [
-    "Booked Calls",
-    260,
-    28.3,
-    30,
-    "WATCH",
-    3,
-    "Test an earlier booking prompt (mid-page CTA).",
-    "",
-  ],
-  [
-    "Showed Calls",
-    188,
-    72.3,
-    75,
-    "WATCH",
-    2,
-    "Add a 2-hour SMS reminder if missing one.",
-    "",
-  ],
-  [
-    "Closed Deals",
-    52,
-    27.7,
-    30,
-    "WATCH",
-    1,
-    "Sharpen 1 objection handler. Role-play weekly.",
-    "",
-  ],
-];
+export const OFFICIAL_FUNNEL_SPREADSHEET_CSV = `NOTES:,Note that this tracking sheet should be completed on a weekly basis so you can monitor performance. However some businesses have longer sales cycles (e.g. need several calls to close deals) so remember to also to look at monthly stats as well. #,Metric,KPI Target Range,Example Stats for ONE week,Week 1 (Mon-Sun),Week 2 (Mon-Sun),Week 3 (Mon-Sun),Week 4 (Mon-Sun),MTD
+ADVERTISING,1,Ad Spend:,Pull Real data,$500,,,,
+,2,CPM:,$30 - $60,$45,,,,
+,3,CTR (All):,3% - 4%,3.50%,,,,
+,4,"Cost per CTR (""CPC All"")",$1.50 - $3.00,$3.20,,,,
+,5,Outbound CTR (Link Clicks):,1% - 1.5%,0.90%,,,,
+,6,Cost per Outbound or Link Click,"Cold Traffic: $3 - $5; Retargeting: $20 - $40",$3.00,,,,
+,7,Nº of Clicks:,Pull Real data,167,,,,
+,8,Nº of Landing Page Views:,Pull Real data,160,,,,
+,9,"Landing Page View %: [Nº Landing Page Views / Nº of Clicks]","Min: 80% | Max: 90%+",95.81%,,,,
+FUNNNEL,10,Nº of Leads:,Pull Real data,24,,,,
+,11,"Optin Rate: [Nº of Leads / Nº of Landing Page Views]","Min: 20% | Target: 40% | Amazing: 60%",15.00%,,,,
+,12,Cost per Lead:,$5 - $20 max,$75,,,,
+,13,"VSL Watch Rate: [Get this from your video provider software]","Min: 20% (startup) | Target: 60%",50%,,,,
+,14,Nº of Calendar Page Views:,Pull Real data,10,,,,
+,15,VSL Page -> Calendar Page Conversion Rate:,Target: 10%,41.67%,,,,
+,16,Nº of Bookings:,Pull Real data,9,,,,
+,17,"Booking Page completion rate: [Nº of Bookings / Nº of Calendar Page Views]",Target: 80%,90.00%,,,,
+,18,Cost per Booked Call:,$150 - $200,$56,,,,
+SALES,19,Nº of People who Showed-Up:,Pull Real data,2,,,,
+,20,Show-Up Rate:,60%,22.22%,,,,
+,21,Nº of Deals Closed,Pull Real data,1,,,,
+,22,Close Rate (of people who showed-up),20% - 25%,50.00%,,,,
+PROFITABILITY,23,Estimated Lifetime Value of Sales (Sales Closed in the Last Week),Add-in your number expressed in REVENUE,$20000,,,,
+,24,"Return on Ad Spend [Est. Lifetime Value / Ad Spend]",Needs to be at least 2,40,,,,
+,25,"Marketing Expenses [i.e. your monthly fee to your client expressed in one week]","Example: $4000 per month = $1000 per week",$1000,,,,
+,26,"Return on Marketing Investment [#23 divided by: (#1 + #25)]",,1333.33%,,,,`;
 
 export const downloadFunnelTemplate = () => {
-  const csv = [
-    FUNNEL_CSV_HEADERS.map(csvCell).join(","),
-    ...FUNNEL_TEMPLATE_ROWS.map((r) => r.map(csvCell).join(",")),
-  ].join("\n");
-
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const blob = new Blob(["\uFEFF" + OFFICIAL_FUNNEL_SPREADSHEET_CSV], {
+    type: "text/csv;charset=utf-8;",
+  });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "funnel-performance-export-template.csv";
+  a.download = "growth-monster-funnel-tracking-template.csv";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
