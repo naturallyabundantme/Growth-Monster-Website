@@ -1,5 +1,13 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { Download, RotateCcw, Eye, EyeOff } from "lucide-react";
+import {
+  Download,
+  RotateCcw,
+  Eye,
+  EyeOff,
+  Lightbulb,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -15,6 +23,11 @@ import {
   TRAFFIC_SOURCE_LABEL,
 } from "./types";
 import { downloadMetricsCsv, parseMetricsCsvWithColumns } from "./funnelCsv";
+import {
+  SOP_METRIC_GUIDANCE,
+  evaluateMetricStatus,
+  MetricPerformanceStatus,
+} from "./sopLevers";
 
 const DOWNSTREAM_SECTIONS: MetricSection[] = [
   "FUNNEL",
@@ -57,12 +70,35 @@ const formatValue = (
   return n.toLocaleString();
 };
 
+const STATUS_BADGE: Record<
+  MetricPerformanceStatus,
+  { label: string; badgeClass: string; dotClass: string }
+> = {
+  BETTER: {
+    label: "BETTER THAN BENCHMARK",
+    badgeClass: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
+    dotClass: "bg-emerald-400",
+  },
+  IN_BENCHMARK: {
+    label: "IN BENCHMARK",
+    badgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/40",
+    dotClass: "bg-amber-400",
+  },
+  BELOW: {
+    label: "BELOW BENCHMARK",
+    badgeClass: "bg-rose-500/20 text-rose-400 border-rose-500/40",
+    dotClass: "bg-rose-400",
+  },
+};
+
 interface MetricRowProps {
   def: FunnelMetricDef;
   value: string;
   onChange: (id: number, value: string) => void;
   targetRangeValue: string;
   onTargetRangeChange: (id: number, value: string) => void;
+  isExpanded: boolean;
+  onToggleExpand: (id: number) => void;
 }
 
 const MetricRow: React.FC<MetricRowProps> = ({
@@ -71,60 +107,183 @@ const MetricRow: React.FC<MetricRowProps> = ({
   onChange,
   targetRangeValue,
   onTargetRangeChange,
-}) => (
-  <tr className="hover:bg-muted/30 transition-colors group">
-    <td className="py-2.5 px-3 align-top text-center w-12">
-      <span className="text-[11px] font-mono font-bold text-muted-foreground">
-        {def.id}
-      </span>
-    </td>
-    <td className="py-2.5 px-3 align-top">
-      <div className="flex items-center gap-2">
-        <span className="text-sm font-bold text-foreground">{def.name}</span>
-        {def.computed && (
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wide bg-primary/15 text-primary border border-primary/30">
-            Auto
+  isExpanded,
+  onToggleExpand,
+}) => {
+  const numVal = parseFloat(value);
+  const status = evaluateMetricStatus(def.id, numVal);
+  const guidance = SOP_METRIC_GUIDANCE[def.id];
+  const badgeInfo = status ? STATUS_BADGE[status] : null;
+
+  return (
+    <React.Fragment>
+      <tr
+        className={`hover:bg-muted/30 transition-colors group ${isExpanded ? "bg-muted/20" : ""}`}
+      >
+        <td className="py-2.5 px-3 align-top text-center w-12">
+          <span className="text-[11px] font-mono font-bold text-muted-foreground">
+            {def.id}
           </span>
-        )}
-      </div>
-      {def.formula && (
-        <div className="text-[10px] text-muted-foreground/80 mt-0.5 font-mono">
-          {def.formula}
-        </div>
+        </td>
+
+        <td className="py-2.5 px-3 align-top">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="text-sm font-bold text-foreground">
+              {def.name}
+            </span>
+            {def.computed && (
+              <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wide bg-primary/15 text-primary border border-primary/30">
+                Auto
+              </span>
+            )}
+
+            {badgeInfo && (
+              <span
+                className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold border uppercase tracking-wider flex items-center gap-1 ${badgeInfo.badgeClass}`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${badgeInfo.dotClass}`}
+                />
+                {badgeInfo.label}
+              </span>
+            )}
+          </div>
+
+          {def.formula && (
+            <div className="text-[10px] text-muted-foreground/80 mt-0.5 font-mono">
+              {def.formula}
+            </div>
+          )}
+
+          {guidance && (
+            <button
+              onClick={() => onToggleExpand(def.id)}
+              className="mt-1 text-[11px] font-bold text-primary hover:underline inline-flex items-center gap-1"
+            >
+              <Lightbulb className="w-3 h-3 text-amber-400" />
+              {isExpanded ? "Hide SOP Levers" : "View SOP Levers"}
+              {isExpanded ? (
+                <ChevronUp className="w-3 h-3" />
+              ) : (
+                <ChevronDown className="w-3 h-3" />
+              )}
+            </button>
+          )}
+        </td>
+
+        <td className="py-2.5 px-3 align-top max-w-[220px]">
+          <Input
+            type="text"
+            value={targetRangeValue}
+            onChange={(e) => onTargetRangeChange(def.id, e.target.value)}
+            placeholder={def.targetRange}
+            className="font-mono text-[11px] h-7 bg-background/60 border-transparent hover:border-border focus:border-primary px-2 text-muted-foreground"
+          />
+        </td>
+
+        <td className="py-2.5 px-3 align-top text-center w-36">
+          {def.computed ? (
+            <span
+              className={`font-mono text-sm font-bold ${
+                status === "BETTER"
+                  ? "text-emerald-400"
+                  : status === "IN_BENCHMARK"
+                    ? "text-amber-400"
+                    : status === "BELOW"
+                      ? "text-rose-400"
+                      : "text-foreground/80"
+              }`}
+            >
+              {formatValue(value, def.format, def.computed)}
+            </span>
+          ) : (
+            <Input
+              type="text"
+              inputMode="decimal"
+              value={value}
+              onChange={(e) => onChange(def.id, e.target.value)}
+              placeholder={def.format === "currency" ? "$" : ""}
+              className={`font-mono text-sm h-8 w-28 text-center bg-background/60 border-transparent hover:border-border focus:border-primary px-1.5 ${
+                status === "BETTER"
+                  ? "text-emerald-400 border-emerald-500/40"
+                  : status === "IN_BENCHMARK"
+                    ? "text-amber-400 border-amber-500/40"
+                    : status === "BELOW"
+                      ? "text-rose-400 border-rose-500/40"
+                      : ""
+              }`}
+            />
+          )}
+        </td>
+
+        <td className="py-2.5 px-3 align-top text-center w-24">
+          <span
+            className={`font-mono text-xs ${
+              status === "BETTER"
+                ? "text-emerald-400 font-bold"
+                : status === "IN_BENCHMARK"
+                  ? "text-amber-400 font-bold"
+                  : status === "BELOW"
+                    ? "text-rose-400 font-bold"
+                    : "text-foreground/70"
+            }`}
+          >
+            {formatValue(value, def.format, def.computed) || "—"}
+          </span>
+        </td>
+      </tr>
+
+      {/* Expanded SOP Levers drawer */}
+      {isExpanded && guidance && (
+        <tr className="bg-primary/5 border-b border-primary/20">
+          <td colSpan={5} className="p-4">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2">
+                <Lightbulb className="w-4 h-4 text-amber-400" />
+                <h4 className="text-xs font-extrabold text-foreground uppercase tracking-wide">
+                  Growth Monster SOP Levers for {def.name}
+                </h4>
+                <span className="text-[11px] font-mono text-muted-foreground ml-auto">
+                  Target: {guidance.sopTargetLabel}
+                </span>
+              </div>
+
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {guidance.summary}
+              </p>
+
+              <div className="space-y-1.5 pt-1">
+                <span className="text-[11px] font-bold text-primary uppercase tracking-wide">
+                  Actionable Levers To Pull:
+                </span>
+                <ul className="space-y-1 pl-1 text-xs text-foreground/90">
+                  {guidance.sopLevers.map((lever, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2 leading-relaxed"
+                    >
+                      <span className="text-primary font-bold shrink-0">•</span>
+                      <span>{lever}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {guidance.tools && (
+                <div className="text-[11px] text-muted-foreground pt-1 font-mono">
+                  <span className="font-bold text-foreground">
+                    Recommended Tools:{" "}
+                  </span>
+                  {guidance.tools.join(", ")}
+                </div>
+              )}
+            </div>
+          </td>
+        </tr>
       )}
-    </td>
-    <td className="py-2.5 px-3 align-top max-w-[220px]">
-      <Input
-        type="text"
-        value={targetRangeValue}
-        onChange={(e) => onTargetRangeChange(def.id, e.target.value)}
-        placeholder={def.targetRange}
-        className="font-mono text-[11px] h-7 bg-background/60 border-transparent hover:border-border focus:border-primary px-2 text-muted-foreground"
-      />
-    </td>
-    <td className="py-2.5 px-3 align-top text-center w-36">
-      {def.computed ? (
-        <span className="font-mono text-sm font-bold text-foreground/80">
-          {formatValue(value, def.format, def.computed)}
-        </span>
-      ) : (
-        <Input
-          type="text"
-          inputMode="decimal"
-          value={value}
-          onChange={(e) => onChange(def.id, e.target.value)}
-          placeholder={def.format === "currency" ? "$" : ""}
-          className="font-mono text-sm h-8 w-28 text-center bg-background/60 border-transparent hover:border-border focus:border-primary px-1.5"
-        />
-      )}
-    </td>
-    <td className="py-2.5 px-3 align-top text-center w-24">
-      <span className="font-mono text-xs text-foreground/70">
-        {formatValue(value, def.format, def.computed) || "—"}
-      </span>
-    </td>
-  </tr>
-);
+    </React.Fragment>
+  );
+};
 
 interface FunnelMetricsPanelProps {
   values: Record<number, string>;
@@ -140,6 +299,8 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   onTrafficSourceChange,
 }) => {
   const [showFormulas, setShowFormulas] = useState(false);
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+
   const [targetRanges, setTargetRanges] = useState<Record<number, string>>(
     () => {
       try {
@@ -164,6 +325,10 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
     setTargetRanges((prev) => ({ ...prev, [id]: val }));
   };
 
+  const handleToggleExpand = (id: number) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
   const setTrafficSource = (src: TrafficSource) => {
     onTrafficSourceChange(src);
     try {
@@ -177,7 +342,6 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
   );
   const exampleStats = useMemo(() => ({ ...DEFAULT_METRIC_VALUES }), []);
 
-  // Build the visible sections for the selected traffic source.
   const visibleSections: {
     section: MetricSection;
     metrics: FunnelMetricDef[];
@@ -240,8 +404,6 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
         toast.error("No metric values found in that CSV.");
         return;
       }
-      // Start blank so metrics the user hasn't provided stay empty (no sample data),
-      // then overlay only the values actually imported from your sheet.
       const blank: Record<number, string> = {};
       [...METRIC_DEFS, ...ORGANIC_METRIC_DEFS].forEach((m) => {
         blank[m.id] = "";
@@ -268,7 +430,6 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
             </span>
           </div>
 
-          {/* Traffic source selector */}
           <div className="inline-flex items-center rounded-lg border border-border bg-background p-1 shadow-sm">
             {TRAFFIC_SOURCES.map((src) => (
               <button
@@ -342,7 +503,7 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
           <thead>
             <tr className="bg-secondary/60 text-muted-foreground font-semibold uppercase tracking-wider text-[10px] border-b border-border">
               <th className="py-3 px-3 w-12 text-center">#</th>
-              <th className="py-3 px-3">Metric</th>
+              <th className="py-3 px-3">Metric &amp; Benchmark Status</th>
               <th className="py-3 px-3">KPI Target Range</th>
               <th className="py-3 px-3 w-36 text-center">Value</th>
               <th className="py-3 px-3 w-24 text-center">Display</th>
@@ -367,6 +528,8 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
                     onChange={handleChange}
                     targetRangeValue={targetRanges[def.id] ?? def.targetRange}
                     onTargetRangeChange={handleTargetRangeChange}
+                    isExpanded={expandedId === def.id}
+                    onToggleExpand={handleToggleExpand}
                   />
                 ))}
               </React.Fragment>
@@ -376,26 +539,22 @@ export const FunnelMetricsPanel: React.FC<FunnelMetricsPanelProps> = ({
       </div>
 
       <div className="p-3 text-[11px] text-muted-foreground border-t border-border bg-secondary/20">
-        {showFormulas ? (
-          <span>
-            <span className="font-bold text-foreground">Auto-calculated</span>{" "}
-            metrics (LPV %, Optin Rate, VSL→Calendar, Show-Up Rate, Close Rate,
-            ROAS, ROMI) recompute live as you type the raw inputs. The Optin
-            Rate uses your{" "}
-            {trafficSource === "organic"
-              ? "organic"
-              : trafficSource === "both"
-                ? "combined (paid + organic)"
-                : "paid"}{" "}
-            landing page views.
+        <span className="inline-flex items-center gap-3 font-semibold flex-wrap">
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <span className="text-emerald-400">Green</span>: Better than
+            benchmark
           </span>
-        ) : (
-          <span>
-            Fill in the raw inputs — derived rates &amp; ROAS update
-            automatically. Click <span className="font-bold">Formulas</span> to
-            see the calculations.
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
+            <span className="text-amber-400">Yellow</span>: In benchmark range
           </span>
-        )}
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-rose-400" />
+            <span className="text-rose-400">Red</span>: Below benchmark (outside
+            threshold)
+          </span>
+        </span>
       </div>
     </div>
   );

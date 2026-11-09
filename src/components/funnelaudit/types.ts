@@ -49,71 +49,83 @@ export const NEXT_STEP_LIBRARY: Record<
 > = {
   "Ad Clicks": {
     HEALTHY:
-      "Maintain click volume. Test 1 new ad angle per month to expand reach.",
-    WATCH: "Monitor CTR. Refresh 1 underperforming creative this week.",
+      "Ad engagement is strong. Maintain LTGP:CAC at 2:1+. Test 1 new ad angle monthly to scale volume.",
+    WATCH:
+      "Monitor CTR All & CPM. Rework first 3 lines of copy and thumbnail to lift engagement.",
     BOTTLENECK:
-      "Scale traffic: add 2 new ad angles, increase daily budget 20%, expand audiences.",
+      "CPC/CPM spike: check account history for failed payments, compliance shadow-bans, or audience fatigue.",
     CRITICAL:
-      "Stop the bleed: pause losing ads, rebuild targeting, relaunch with fresh creatives.",
+      "Traffic constraint: test broader audiences, replace fatigued ad hooks, or switch to an agency ad account.",
   },
   "Landing Page Views": {
-    HEALTHY: "Maintain page load speed. Keep Landing Page View % above 80%.",
+    HEALTHY:
+      "Page load speed is optimal (LPV % 80%+). Maintain fast server response and compressed assets.",
     WATCH:
-      "Check mobile load speed — 1-2s slower than desktop is quietly costing you views.",
+      "Check mobile load speed — 1-2s delay on mobile is quietly dropping paid ad clicks.",
     BOTTLENECK:
-      "Fix page load speed, fix broken redirect links, confirm the tracking pixel fires on every page load.",
+      "Fix page load speed using Pingdom/PageSpeed tools, compress images, and fix broken redirect links.",
     CRITICAL:
-      "Critical drop-off: clicks aren't reaching your page. Fix load speed, broken redirect, or tracking issue immediately — this is wasted ad spend.",
+      "Critical LPV drop-off: clicks are not loading your page. Audit page speed and tracking pixel placement immediately.",
   },
   "Leads / Opt-ins": {
-    HEALTHY: "Maintain opt-in page. A/B test a new headline quarterly.",
-    WATCH: "Test a new lead magnet or bonus to lift opt-in rate.",
+    HEALTHY:
+      "Opt-in rate is meeting target (15-40%). A/B test a secondary headline angle quarterly.",
+    WATCH:
+      "Align ad-to-page congruency: carry the exact hook from the winning ad onto the opt-in headline.",
     BOTTLENECK:
-      "Rewrite landing page headline + CTA, add social proof, reduce form fields.",
+      "Rewrite landing page headline + CTA, add above-the-fold social proof, and reduce form fields to name + email.",
     CRITICAL:
-      "Rebuild opt-in page: new hook, stronger offer, single CTA, mobile-first.",
+      "Opt-in failure: rebuild page with a single clear CTA, new mechanism angle ('new & different'), and mobile-first design.",
   },
   "VSL Watchers": {
     HEALTHY:
-      "Maintain video quality. Test a new hook in the first 5 seconds quarterly.",
-    WATCH: "Shorten the intro. Move the hook to the first 3 seconds.",
+      "VSL retention is strong (20-60%+). Test a fresh 15-second opening hook quarterly.",
+    WATCH:
+      "Tighten VSL opening: move the core value promise into the first 3-5 seconds of the video.",
     BOTTLENECK:
-      "Rewrite VSL hook (first 15 seconds), tighten pacing, add pattern interrupts every 2-3 minutes.",
+      "Rewrite VSL hook (first 15s), tighten pacing, and insert pattern interrupts every 2-3 minutes.",
     CRITICAL:
-      "Rebuild VSL: new script, stronger hook, clearer promise, add B-roll and testimonials. This is where most leads drop off.",
+      "High drop-off: rebuild script with stronger proprietary mechanism, add B-roll, and test shorter VSL duration.",
   },
   "Calendar Page Views": {
     HEALTHY:
-      "Maintain CTA placement. Keep the booking prompt visible after the VSL.",
-    WATCH: "Test a mid-VSL calendar CTA overlay.",
+      "Booking transition is working smoothly (10%+ VSL to Calendar). Keep CTA prominent.",
+    WATCH:
+      "Add persistent 'Book Your Call' CTA below the video player after key value reveals.",
     BOTTLENECK:
-      "Add a clear 'Book Your Call' CTA immediately after the VSL, reduce friction to the calendar page.",
+      "Reduce friction: move calendar CTA higher up the page and eliminate non-essential page elements.",
     CRITICAL:
-      "Fix CTA visibility: add a persistent booking button during the VSL, test an exit-intent calendar prompt.",
+      "Fix CTA visibility: test no-VSL direct-to-calendar option or exit-intent calendar popup.",
   },
   "Booked Calls": {
-    HEALTHY: "Maintain booking flow. Keep calendar friction low.",
-    WATCH: "Test an earlier booking prompt (mid-page CTA).",
+    HEALTHY:
+      "Booking completion rate is healthy (80%+). Keep scheduling friction minimal.",
+    WATCH:
+      "Ensure calendar availability for the next 48-72 hours to prevent intent decay.",
     BOTTLENECK:
-      "Add calendar on thank-you page, reduce booking friction, add instant SMS confirmation.",
+      "Embed calendar widget directly, enable 1-click booking, and move extra questions to thank-you page.",
     CRITICAL:
-      "Rebuild booking flow: embed calendar directly, 1-click booking, remove every extra step.",
+      "Rebuild booking flow: eliminate complex qualification forms before time selection.",
   },
   "Showed Calls": {
-    HEALTHY: "Maintain reminder sequence. Review no-shows monthly.",
-    WATCH: "Add a 2-hour SMS reminder if missing one.",
+    HEALTHY:
+      "Show-up rate is meeting target (50%+ B2C / 75%+ B2B). Review reminder logs monthly.",
+    WATCH:
+      "Add 3-touch reminder sequence: email + SMS at 24h, 2h, and 15m with calendar invite.",
     BOTTLENECK:
-      "Add confirmation email + SMS sequence, send calendar invite, add reminder calls.",
+      "QC confirmation rep calls — ensure confirmation calls build excitement rather than causing cancellations.",
     CRITICAL:
-      "Full no-show defence: 3-touch reminder sequence (email + SMS + call), reschedule link.",
+      "Deploy full show-up defence: personal founder welcome video, pre-call value asset, and 3-touch SMS/email.",
   },
   "Closed Deals": {
-    HEALTHY: "Maintain close rate. Record & review 1 call/week.",
-    WATCH: "Sharpen 1 objection handler. Role-play weekly.",
+    HEALTHY:
+      "Close rate is on target (25%+). Record and review 1 sales call weekly for continuous improvement.",
+    WATCH:
+      "Send pre-call video asset to prospects before the call to frame solution and handle objections early.",
     BOTTLENECK:
-      "Sharpen sales script, add objection-handling framework, record & review calls.",
+      "QC sales call recordings, implement objection handling framework, and tighten guarantee & offer terms.",
     CRITICAL:
-      "Rebuild close process: new script, daily call review, coach live calls, tighten offer.",
+      "Rebuild close process: daily call reviews, live sales coaching, and restructure front-end cash collection.",
   },
 };
 
