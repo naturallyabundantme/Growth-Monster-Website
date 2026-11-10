@@ -212,7 +212,10 @@ const ANALYSIS_STEPS = [
 ];
 
 const TOOLS = [
-  { stage: "Awareness", tools: "Google Analytics, Facebook Ads Manager." },
+  {
+    stage: "Awareness",
+    tools: "Google Analytics, Facebook Ads Manager, GrowthMonsterApp.",
+  },
   {
     stage: "Interest",
     tools: "Microsoft Clarity (heatmaps), GrowthMonsterApp (user behaviour).",
