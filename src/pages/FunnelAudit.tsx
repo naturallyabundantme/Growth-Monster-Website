@@ -31,6 +31,7 @@ import {
 import { FunnelCsvUpload } from "@/components/funnelaudit/FunnelCsvUpload";
 import { FunnelMetricsPanel } from "@/components/funnelaudit/FunnelMetricsPanel";
 import { RoiPanel } from "@/components/funnelaudit/RoiPanel";
+import { FunnelMetricsGuide } from "@/components/funnelaudit/FunnelMetricsGuide";
 import { DEFAULT_LEVER_TARGETS } from "@/components/funnelaudit/roi";
 import { TrafficSource } from "@/components/funnelaudit/types";
 
@@ -543,6 +544,9 @@ export const FunnelAudit: React.FC = () => {
             onUpdateStage={handleUpdateStage}
             onDeleteStage={handleDeleteStage}
           />
+
+          {/* Comprehensive Funnel Metrics Guide */}
+          <FunnelMetricsGuide />
         </div>
       </main>
     </div>
