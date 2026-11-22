@@ -106,11 +106,8 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem asChild>
-                  <a
-                    href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
-                    className="cursor-pointer"
-                  >
-                    Marketing Audit
+                  <a href="/growth-audit" className="cursor-pointer">
+                    Growth Audit
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -121,11 +118,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <DropdownMenuItem asChild>
                   <a href="/ad-audit-optin" className="cursor-pointer">
                     Ad Performance Audit
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="/funnel-audit-optin" className="cursor-pointer">
-                    Funnel Performance Audit
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -152,9 +144,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               className="rounded-full shadow-lg shadow-primary/20"
               asChild
             >
-              <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
-                Marketing Audit
-              </a>
+              <a href="/growth-audit">Growth Audit</a>
             </Button>
           </nav>
 
@@ -265,10 +255,10 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
-                      href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
+                      href="/growth-audit"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Marketing Audit
+                      Growth Audit
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
@@ -285,14 +275,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Ad Performance Audit
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="/funnel-audit-optin"
-                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Funnel Performance Audit
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
@@ -322,9 +304,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </div>
                 <SheetClose asChild>
                   <Button className="mt-4 w-full rounded-full" asChild>
-                    <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
-                      Marketing Audit
-                    </a>
+                    <a href="/growth-audit">Growth Audit</a>
                   </Button>
                 </SheetClose>
               </nav>
@@ -433,10 +413,10 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               <ul className="space-y-3 text-sm text-secondary-foreground/70">
                 <li>
                   <a
-                    href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
+                    href="/growth-audit"
                     className="hover:text-primary transition-colors"
                   >
-                    Marketing Audit
+                    Growth Audit
                   </a>
                 </li>
                 <li>
@@ -453,14 +433,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="hover:text-primary transition-colors"
                   >
                     Ad Performance Audit
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/funnel-audit-optin"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Funnel Performance Audit
                   </a>
                 </li>
                 <li>

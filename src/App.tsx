@@ -15,6 +15,7 @@ import AdAuditOptin from "./pages/AdAuditOptin";
 import AdAudit from "./pages/AdAudit";
 import FunnelAuditOptin from "./pages/FunnelAuditOptin";
 import FunnelAudit from "./pages/FunnelAudit";
+import GrowthAudit from "./pages/GrowthAudit";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ const App = () => (
           <Route path="/ad-audit" element={<AdAudit />} />
           <Route path="/funnel-audit-optin" element={<FunnelAuditOptin />} />
           <Route path="/funnel-audit" element={<FunnelAudit />} />
+          <Route path="/growth-audit" element={<GrowthAudit />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"

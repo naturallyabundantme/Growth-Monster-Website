@@ -12,8 +12,8 @@ export const CtaSection = () => {
         </h2>
         <p className="text-xl text-primary-foreground/90 mb-10 leading-relaxed max-w-2xl mx-auto">
           Stop the marketing chaos and implement a process built for results.
-          Book a free marketing audit to learn how Growth Monster's methodology
-          can transform your business.
+          Book a free Growth Audit to learn how Growth Monster's methodology can
+          transform your business.
         </p>
         <Button
           size="lg"
@@ -21,9 +21,7 @@ export const CtaSection = () => {
           asChild
           className="rounded-full text-lg px-10 py-7 shadow-2xl text-primary hover:bg-white/90 font-bold mb-6 hover:scale-105 transition-transform duration-300 h-auto whitespace-normal"
         >
-          <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
-            Book Your Marketing Audit Now
-          </a>
+          <a href="/growth-audit">Book Your Growth Audit Now</a>
         </Button>
         <p className="text-sm text-primary-foreground/80 flex items-center justify-center gap-2 font-medium">
           <CheckSquare className="h-4 w-4" /> Let's discuss your specific needs

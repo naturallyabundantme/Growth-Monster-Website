@@ -6,7 +6,7 @@ import { AbTestConfig, AbTestVariant, trackAbEvent } from "@/lib/abTest";
  * variant, tagged with the CTA label that was clicked.
  *
  * Use it on the CTAs you want to measure as conversions (e.g. the hero
- * "Book a Marketing Audit" button).
+ * "Book a Growth Audit" button).
  */
 export function useAbConversion(
   config: AbTestConfig,

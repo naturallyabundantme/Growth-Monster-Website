@@ -32,10 +32,10 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu"
+                    href="/growth-audit"
                     className="hover:text-primary transition-colors"
                   >
-                    Free Marketing Audit
+                    Free Growth Audit
                   </a>
                 </li>
                 <li className="flex items-center gap-2">

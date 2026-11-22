@@ -369,8 +369,8 @@ export const AddOns = () => (
           className="rounded-full font-bold h-auto whitespace-normal text-center py-4 px-6"
           asChild
         >
-          <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
-            Book a Marketing Audit to discuss our Entreprise offerings
+          <a href="/growth-audit">
+            Book a Growth Audit to discuss our Entreprise offerings
           </a>
         </Button>
       </div>
