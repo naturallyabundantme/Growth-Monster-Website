@@ -44,7 +44,7 @@ export const HowWeHelp = () => {
                     href="/challenge-optin"
                     className="hover:text-primary transition-colors"
                   >
-                    5-Day Client Challenge
+                    Client Growth Challenge
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
