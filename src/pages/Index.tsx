@@ -120,7 +120,9 @@ const Index = () => {
               onClick={() => trackConversion("Book a Growth Audit")}
               className="rounded-full text-base px-8 py-6 w-full sm:w-auto shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
             >
-              <a href="/growth-audit">Book a Growth Audit</a>
+              <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
+                Book a Growth Audit
+              </a>
             </Button>
             <Button
               size="lg"
