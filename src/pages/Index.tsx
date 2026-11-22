@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Rocket, CheckSquare } from "lucide-react";
+import { HERO_HEADLINE_TEST } from "@/lib/abTest";
+import { useAbTest } from "@/hooks/useAbTest";
+import { useAbConversion } from "@/hooks/useAbConversion";
 import { HowWeHelp } from "@/components/HowWeHelp";
 import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
@@ -17,6 +20,9 @@ import { CtaSection } from "@/components/CtaSection";
 import { Faq } from "@/components/Faq";
 
 const Index = () => {
+  // A/B test — homepage hero headline (control vs. variant B).
+  const { variant } = useAbTest(HERO_HEADLINE_TEST);
+  const trackConversion = useAbConversion(HERO_HEADLINE_TEST, variant);
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
@@ -74,10 +80,32 @@ const Index = () => {
             The Growth Monster Methodology
           </div>
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold max-w-5xl mx-auto leading-tight mb-8 tracking-tight text-foreground">
-            The Blueprint for{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
-              Predictable, Profitable Growth
-            </span>
+            {variant && variant.gradientSegment ? (
+              (() => {
+                const headline = variant.headline;
+                const seg = variant.gradientSegment;
+                const idx = headline.indexOf(seg);
+                if (idx === -1) {
+                  return <span>{headline}</span>;
+                }
+                return (
+                  <>
+                    {headline.slice(0, idx)}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                      {seg}
+                    </span>
+                    {headline.slice(idx + seg.length)}
+                  </>
+                );
+              })()
+            ) : (
+              <>
+                The Blueprint for{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/60">
+                  Predictable, Profitable Growth
+                </span>
+              </>
+            )}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
             Tired of scattered marketing efforts and inconsistent results?
@@ -89,6 +117,7 @@ const Index = () => {
             <Button
               size="lg"
               asChild
+              onClick={() => trackConversion("Book a Marketing Audit")}
               className="rounded-full text-base px-8 py-6 w-full sm:w-auto shadow-[0_0_30px_-5px_hsl(var(--primary))] hover:shadow-[0_0_40px_-5px_hsl(var(--primary))] transition-all font-semibold"
             >
               <a href="https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu">
