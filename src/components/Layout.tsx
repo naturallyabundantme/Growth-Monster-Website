@@ -122,7 +122,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a href="/challenge-optin" className="cursor-pointer">
-                    5 Day Challenge
+                    5 Day Client Growth Challenge
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -282,7 +282,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       href="/challenge-optin"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      5 Day Challenge
+                      5 Day Client Growth Challenge
                     </a>
                   </SheetClose>
                   <SheetClose asChild>

@@ -113,7 +113,7 @@ const GrowthAudit = () => {
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground font-medium">
               <span className="flex items-center gap-1.5">
-                <CalendarClock className="h-4 w-4 text-primary" /> 45-Minute
+                <CalendarClock className="h-4 w-4 text-primary" /> 1-Hour
                 Session
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-primary/50"></span>
