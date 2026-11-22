@@ -35,7 +35,16 @@ export const HowWeHelp = () => {
                     href="/growth-audit"
                     className="hover:text-primary transition-colors"
                   >
-                    Free Growth Audit
+                    Growth Audit
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
+                    href="/ad-audit-optin"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Ad Performance Audit
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
