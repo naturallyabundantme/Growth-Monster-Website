@@ -574,7 +574,7 @@ const SaaSPage = () => (
     {/* Floating Book a Demo */}
     <Button
       asChild
-      className="fixed bottom-6 right-6 z-40 hidden rounded-full shadow-2xl shadow-primary/30 lg:inline-flex"
+      className="fixed bottom-6 left-6 z-40 hidden rounded-full shadow-2xl shadow-primary/30 lg:inline-flex"
     >
       <a href={SIGNUP_LINK}>
         <CalendarCheck className="mr-2 h-5 w-5" />
