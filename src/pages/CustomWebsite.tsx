@@ -27,7 +27,7 @@ import {
 import { SEOHead } from "@/components/SEOHead";
 
 const BOOKING_LINK =
-  "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
+  "https://link.growthmonster.app/widget/booking/RC895gZEvEqViIvKTGHj";
 const SIGNUP_LINK = "https://growthmonster.app";
 const WAVING_MONSTER =
   "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
@@ -100,10 +100,10 @@ const CustomWebsite = () => {
               With Any Subscription
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-              Stop settling for a template that looks like everyone else's. Start
-              any Growth Monster subscription and we'll design, build and launch
-              a custom website for your business — fully branded, mobile-friendly
-              and built to convert. Plans start at only $7/m.
+              Stop settling for a template that looks like everyone else's.
+              Start any Growth Monster subscription and we'll design, build and
+              launch a custom website for your business — fully branded,
+              mobile-friendly and built to convert. Plans start at only $7/m.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
@@ -335,8 +335,8 @@ const CustomWebsite = () => {
                 </h3>
                 <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
                   A fully custom, conversion-ready website designed and built by
-                  our team — yours free when you start any subscription.
-                  Plans start at only $7/m.
+                  our team — yours free when you start any subscription. Plans
+                  start at only $7/m.
                 </p>
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 mb-8 text-sm text-foreground">
                   <CreditCard className="h-4 w-4 text-primary" />
