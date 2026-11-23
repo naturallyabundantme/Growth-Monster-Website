@@ -32,6 +32,7 @@ import {
   CalendarClock,
 } from "lucide-react";
 import { AcceleratorTestimonials } from "@/components/AcceleratorTestimonials";
+import { SEOHead } from "@/components/SEOHead";
 
 const BOOKING_LINK =
   "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
@@ -43,6 +44,12 @@ const AccLanding = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
+      <SEOHead
+        title="The Accelerator — We Build Your Client Growth Machine In-House | Growth Monster"
+        description="Over 6 months we work side-by-side with you to engineer, install, and hand over a complete client acquisition system — your team runs it, you own it. No agency retainers, no renting your growth."
+        canonical="/accelerator"
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+      />
       {/* Simple Header */}
       <header className="w-full py-6 border-b border-border/40 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 flex justify-between items-center">

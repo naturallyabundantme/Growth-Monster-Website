@@ -34,6 +34,7 @@ import { RoiPanel } from "@/components/funnelaudit/RoiPanel";
 import { FunnelMetricsGuide } from "@/components/funnelaudit/FunnelMetricsGuide";
 import { DEFAULT_LEVER_TARGETS } from "@/components/funnelaudit/roi";
 import { TrafficSource } from "@/components/funnelaudit/types";
+import { SEOHead } from "@/components/SEOHead";
 
 export const FunnelAudit: React.FC = () => {
   const [benchmarks, setBenchmarks] = useState<FunnelBenchmarks>(() => {
@@ -252,6 +253,13 @@ export const FunnelAudit: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <SEOHead
+        title="Sales Funnel Performance Audit | Growth Monster"
+        description="Track every stage of your funnel from ad clicks to closed deals. Spot the exact bottleneck, get a prioritised next-step action plan, and fix the leak costing you the most revenue."
+        canonical="/funnel-audit"
+        noIndex
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+      />
       {/* Top Header */}
       <header className="border-b border-border/40 bg-card/60 backdrop-blur-md sticky top-0 z-40">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">

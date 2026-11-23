@@ -26,6 +26,7 @@ import {
   HONEYPOT_FIELD,
   isHoneypotFilled,
 } from "@/lib/tracking";
+import { SEOHead } from "@/components/SEOHead";
 
 const WAVING_MONSTER =
   "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
@@ -111,6 +112,13 @@ const RoadmapOptin = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary/20">
+      <SEOHead
+        title="Free 90-Day Growth Roadmap | Growth Monster"
+        description="Get the clarity and confidence to take the actions you know you need in your next 90-Day Growth Sprint. Enter your details for instant access."
+        canonical="/roadmap-optin"
+        noIndex
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+      />
       {/* Top Bar / Logo */}
       <header className="w-full py-6 border-b border-border/40 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4 flex justify-between items-center">

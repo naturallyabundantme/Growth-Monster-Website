@@ -17,6 +17,7 @@ import { RoadmapExportSync } from "@/components/RoadmapExportSync";
 import RoadmapCrmSubmit from "@/components/RoadmapCrmSubmit";
 import { RoadmapNextSteps } from "@/components/RoadmapNextSteps";
 import RoadmapSideNav from "@/components/RoadmapSideNav";
+import { SEOHead } from "@/components/SEOHead";
 
 interface WorkspaceState {
   strategyNotes: string;
@@ -176,6 +177,12 @@ const Roadmap = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary selection:text-primary-foreground">
+      <SEOHead
+        title="Your 90-Day Growth Roadmap | Growth Monster"
+        description="Build your 90-Day Growth Roadmap. Review your Strategy, Systems & Processes, and Team, then commit to your 3 main goals, the actions behind them, and the KPIs that prove they're working."
+        canonical="/roadmap"
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+      />
       {/* Floating side step navigation */}
       <RoadmapSideNav />
       {/* Top Banner */}

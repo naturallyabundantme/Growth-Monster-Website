@@ -26,6 +26,7 @@ import {
   buildAuditCsv,
 } from "@/components/adaudit/csvImport";
 import { AdAuditCsvUpload } from "@/components/adaudit/AdAuditCsvUpload";
+import { SEOHead } from "@/components/SEOHead";
 
 export const AdAudit: React.FC = () => {
   const [kpis, setKpis] = useState<KpiBenchmarks>(() => {
@@ -200,6 +201,13 @@ export const AdAudit: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <SEOHead
+        title="Traffic Light Ad Audit — Create, Keep or Kill | Growth Monster"
+        description="Centralise your Meta and call tracking metrics across Yesterday, 3-day, and 7-day windows. Make rapid, emotion-free budget decisions to protect your ROAS and scale winning angles."
+        canonical="/ad-audit"
+        noIndex
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+      />
       {/* Top Header */}
       <header className="border-b border-border/40 bg-card/60 backdrop-blur-md sticky top-0 z-40">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">

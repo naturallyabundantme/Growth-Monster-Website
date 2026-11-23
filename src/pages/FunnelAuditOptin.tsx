@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { postTrackingEvent, isValidOptinSubmission } from "@/lib/tracking";
+import { SEOHead } from "@/components/SEOHead";
 
 export const FunnelAuditOptin: React.FC = () => {
   const navigate = useNavigate();
@@ -99,6 +100,13 @@ export const FunnelAuditOptin: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <SEOHead
+        title="Free Funnel Performance Audit | Growth Monster"
+        description="Find the exact bottleneck killing your sales. Plug in your funnel numbers and get a prioritised action plan ranked by revenue impact. Get instant free access."
+        canonical="/funnel-audit-optin"
+        noIndex
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+      />
       {/* Top Simple Header */}
       <header className="border-b border-border/40 bg-card/60 backdrop-blur-md sticky top-0 z-40">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">

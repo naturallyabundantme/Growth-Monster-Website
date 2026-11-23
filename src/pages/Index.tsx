@@ -18,6 +18,7 @@ import { Packages } from "@/components/Packages";
 import { AddOns } from "@/components/AddOns";
 import { CtaSection } from "@/components/CtaSection";
 import { Faq } from "@/components/Faq";
+import { SEOHead } from "@/components/SEOHead";
 
 const Index = () => {
   // A/B test — homepage hero headline (control vs. variant B).
@@ -71,6 +72,20 @@ const Index = () => {
 
   return (
     <div className="w-full bg-background selection:bg-primary/20">
+      <SEOHead
+        title="Growth Monster — The Blueprint for Predictable, Profitable Growth"
+        description="Structured, data-driven systems designed to build scalable growth in your service-based business. Stop guessing and start growing with predictable leads."
+        canonical="/"
+        ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+        schemaJson={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Growth Monster",
+          url: "https://growthmonster.org",
+          description:
+            "Structured, data-driven systems designed to build scalable growth in service-based businesses.",
+        }}
+      />
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden border-b border-border/40">
         <div className="absolute inset-0 bg-background bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,hsl(var(--primary)/0.15),transparent)]"></div>
