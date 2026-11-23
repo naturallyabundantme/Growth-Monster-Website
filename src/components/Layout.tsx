@@ -380,14 +380,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
-                    href="#saas"
-                    className="hover:text-primary transition-colors"
-                  >
-                    CRM App
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="/accelerator-optin"
                     className="hover:text-primary transition-colors"
                   >
@@ -400,6 +392,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="hover:text-primary transition-colors"
                   >
                     Services
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#saas"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Growth App
                   </a>
                 </li>
               </ul>
