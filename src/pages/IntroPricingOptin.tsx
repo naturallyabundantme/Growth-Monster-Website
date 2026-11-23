@@ -223,10 +223,6 @@ const IntroPricingOptin = () => {
                   Reveal Pricing
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
-
-                <p className="text-xs text-center text-muted-foreground pt-1">
-                  Your information is secure. We hate spam too.
-                </p>
               </form>
             )}
           </div>
