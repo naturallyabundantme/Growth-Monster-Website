@@ -67,7 +67,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a href="#packages-crm" className="cursor-pointer">
-                    CRM Automations
+                    Automations
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -202,7 +202,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       href="#packages-crm"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      CRM Automations
+                      Automations
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
