@@ -55,8 +55,8 @@ export const About = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
-          <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-24">
+          <div className="p-6 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Compass className="w-6 h-6 text-primary" />
             </div>
@@ -66,7 +66,7 @@ export const About = () => {
               with your bigger vision.
             </p>
           </div>
-          <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
+          <div className="p-6 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Target className="w-6 h-6 text-primary" />
             </div>
@@ -76,7 +76,7 @@ export const About = () => {
               qualified prospects.
             </p>
           </div>
-          <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
+          <div className="p-6 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <TrendingUp className="w-6 h-6 text-primary" />
             </div>
@@ -86,7 +86,7 @@ export const About = () => {
               systems.
             </p>
           </div>
-          <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
+          <div className="p-6 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Bot className="w-6 h-6 text-primary" />
             </div>
@@ -96,7 +96,7 @@ export const About = () => {
               lifting 24/7.
             </p>
           </div>
-          <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
+          <div className="p-6 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Users className="w-6 h-6 text-primary" />
             </div>
