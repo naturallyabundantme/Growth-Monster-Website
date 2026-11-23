@@ -33,7 +33,7 @@ export const CrmPackages = () => {
             </h4>
             <ul className="space-y-2.5">
               {[
-                "CRM Basic Setup (up to 1,500 contacts)",
+                "CRM Basic Setup (up to 2,500 contacts)",
                 "1 Core Workflow (e.g., Lead Intake & Follow-up)",
                 "Appointment Booking Automations",
                 "10-Week Nurturing Automation",
