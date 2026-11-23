@@ -107,7 +107,7 @@ export const AddOns = () => (
               <ul className="space-y-3">
                 {[
                   "30 Custom Graphics/mo",
-                  "Editing 4 Short Form Videos",
+                  "4 Short-form Video Edits",
                   "A/B Test Creative Variations",
                   "Weekly Creative Refresh",
                 ].map((item, i) => (
