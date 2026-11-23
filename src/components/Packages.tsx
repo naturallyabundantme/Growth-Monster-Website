@@ -68,13 +68,13 @@ export const Packages = () => {
               value="crm"
               className="py-3.5 text-base md:rounded-full rounded-xl data-[state=active]:bg-card data-[state=active]:shadow-sm"
             >
-              Automation
+              Automations
             </TabsTrigger>
             <TabsTrigger
               value="meta"
               className="py-3.5 text-base md:rounded-full rounded-xl data-[state=active]:bg-card data-[state=active]:shadow-sm"
             >
-              Advertising
+              Lead Gen
             </TabsTrigger>
             <TabsTrigger
               value="integrated"
