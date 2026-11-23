@@ -55,7 +55,7 @@ export const AddOns = () => (
             <CardContent className="flex-grow space-y-4">
               <ul className="space-y-3">
                 {[
-                  "10 Custom Graphics/mo",
+                  "15 Custom Graphics/mo",
                   "2 Short-form Video Edits",
                   "Ad Copywriting Variations",
                   "Monthly Creative Refresh",
@@ -106,7 +106,7 @@ export const AddOns = () => (
             <CardContent className="flex-grow space-y-4">
               <ul className="space-y-3">
                 {[
-                  "20 Custom Graphics/mo",
+                  "30 Custom Graphics/mo",
                   "Editing 4 Short Form Videos",
                   "A/B Test Creative Variations",
                   "Weekly Creative Refresh",
