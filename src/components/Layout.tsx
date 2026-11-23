@@ -49,13 +49,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               Our Process
             </a>
             <a
-              href="#saas"
-              className="transition-colors hover:text-primary text-muted-foreground"
-            >
-              CRM App
-            </a>
-
-            <a
               href="/accelerator-optin"
               className="transition-colors hover:text-primary text-muted-foreground"
             >
@@ -64,7 +57,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
-                Agency Services <ChevronDown className="h-4 w-4" />
+                Services <ChevronDown className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
@@ -94,6 +87,12 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            <a
+              href="#saas"
+              className="transition-colors hover:text-primary text-muted-foreground"
+            >
+              Growth App
+            </a>
             <a
               href="#testimonials"
               className="transition-colors hover:text-primary text-muted-foreground"
@@ -179,15 +178,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </SheetClose>
                 <SheetClose asChild>
                   <a
-                    href="#saas"
-                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                  >
-                    CRM App
-                  </a>
-                </SheetClose>
-
-                <SheetClose asChild>
-                  <a
                     href="/accelerator-optin"
                     className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                   >
@@ -197,7 +187,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
                 <div className="flex flex-col gap-2">
                   <span className="text-lg font-medium text-foreground">
-                    Agency Services
+                    Services
                   </span>
                   <SheetClose asChild>
                     <a
@@ -240,6 +230,15 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     </a>
                   </SheetClose>
                 </div>
+
+                <SheetClose asChild>
+                  <a
+                    href="#saas"
+                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                  >
+                    Growth App
+                  </a>
+                </SheetClose>
 
                 <SheetClose asChild>
                   <a
