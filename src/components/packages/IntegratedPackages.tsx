@@ -30,7 +30,7 @@ export const IntegratedPackages = () => {
         <CardContent className="flex-grow space-y-6">
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Target className="w-4 h-4 text-primary" /> Meta Ads:
+              <Target className="w-4 h-4 text-primary" /> Advertising:
             </h4>
             <ul className="space-y-2.5">
               {[
@@ -51,7 +51,7 @@ export const IntegratedPackages = () => {
           </div>
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Settings className="w-4 h-4 text-primary" /> CRM Automation:
+              <Settings className="w-4 h-4 text-primary" /> Automation:
             </h4>
             <ul className="space-y-2.5">
               {[
@@ -113,7 +113,7 @@ export const IntegratedPackages = () => {
         <CardContent className="flex-grow space-y-6">
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Target className="w-4 h-4 text-primary" /> Meta Ads:
+              <Target className="w-4 h-4 text-primary" /> Advertising:
             </h4>
             <ul className="space-y-2.5">
               {[
@@ -134,7 +134,7 @@ export const IntegratedPackages = () => {
           </div>
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Settings className="w-4 h-4 text-primary" /> CRM Automation:
+              <Settings className="w-4 h-4 text-primary" /> Automation:
             </h4>
             <ul className="space-y-2.5">
               {[
@@ -193,7 +193,7 @@ export const IntegratedPackages = () => {
         <CardContent className="flex-grow space-y-6">
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Target className="w-4 h-4 text-primary" /> Meta Ads:
+              <Target className="w-4 h-4 text-primary" /> Advertising:
             </h4>
             <ul className="space-y-2.5">
               {[
@@ -214,7 +214,7 @@ export const IntegratedPackages = () => {
           </div>
           <div>
             <h4 className="font-bold text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
-              <Settings className="w-4 h-4 text-primary" /> CRM Automation:
+              <Settings className="w-4 h-4 text-primary" /> Automation:
             </h4>
             <ul className="space-y-2.5">
               {[
