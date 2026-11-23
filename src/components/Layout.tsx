@@ -62,7 +62,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
                   <a href="#packages-meta" className="cursor-pointer">
-                    Meta Ads
+                    Lead Gen
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -194,7 +194,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       href="#packages-meta"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Meta Ads
+                      Lead Gen
                     </a>
                   </SheetClose>
                   <SheetClose asChild>

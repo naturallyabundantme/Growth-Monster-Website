@@ -10,7 +10,7 @@ export const CrmPackages = () => {
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
       <Card className="relative bg-card border-border/50 shadow-lg flex flex-col h-full hover:shadow-xl transition-all duration-300">
         <CardHeader className="pb-6">
-          <h3 className="text-2xl font-bold mb-2">Starter</h3>
+          <h3 className="text-2xl font-bold mb-2">Starter Automation</h3>
           <div className="flex items-baseline gap-2 mb-2">
             <span className="text-4xl font-extrabold text-foreground">
               $297
@@ -66,7 +66,7 @@ export const CrmPackages = () => {
       {/* CRM Professional */}
       <Card className="relative bg-card border-border/50 shadow-lg flex flex-col h-full hover:shadow-xl transition-all duration-300">
         <CardHeader className="pb-6">
-          <h3 className="text-2xl font-bold mb-2">Professional</h3>
+          <h3 className="text-2xl font-bold mb-2">Professional Automation</h3>
           <div className="flex items-baseline gap-2 mb-2">
             <span className="text-4xl font-extrabold text-foreground">
               $497
@@ -123,7 +123,7 @@ export const CrmPackages = () => {
       {/* CRM Expert */}
       <Card className="relative bg-card border-border/50 shadow-lg flex flex-col h-full hover:shadow-xl transition-all duration-300">
         <CardHeader className="pb-6">
-          <h3 className="text-2xl font-bold mb-2">Expert</h3>
+          <h3 className="text-2xl font-bold mb-2">Expert Automation</h3>
           <div className="flex items-baseline gap-2 mb-2">
             <span className="text-4xl font-extrabold text-foreground">
               $997
