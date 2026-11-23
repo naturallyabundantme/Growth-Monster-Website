@@ -105,6 +105,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem asChild>
+                  <a href="/diagnostic" className="cursor-pointer">
+                    Growth Diagnostic
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a href="/growth-audit" className="cursor-pointer">
                     Growth Audit
                   </a>
@@ -252,6 +257,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   <span className="text-sm font-bold text-foreground uppercase tracking-wider">
                     Resources
                   </span>
+                  <SheetClose asChild>
+                    <a
+                      href="/diagnostic"
+                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Growth Diagnostic
+                    </a>
+                  </SheetClose>
                   <SheetClose asChild>
                     <a
                       href="/growth-audit"
@@ -410,6 +423,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 Resources
               </h3>
               <ul className="space-y-3 text-sm text-secondary-foreground/70">
+                <li>
+                  <a
+                    href="/diagnostic"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Growth Diagnostic
+                  </a>
+                </li>
                 <li>
                   <a
                     href="/growth-audit"
