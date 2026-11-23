@@ -1,5 +1,6 @@
 import {
   CheckCircle2,
+  Compass,
   Target,
   TrendingUp,
   Bot,
@@ -38,16 +39,14 @@ export const About = () => {
               Strategy
             </span>
             <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> META & Google
-              Lead Gen
+              <CheckCircle2 className="w-4 h-4 text-primary" /> Profitable Leads
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-primary" /> Smart
               Automations
             </span>
             <span className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-primary" /> Sales
-              Performance
+              <CheckCircle2 className="w-4 h-4 text-primary" /> Ethical Sales
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-primary" /> Culture of
@@ -57,6 +56,16 @@ export const About = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+          <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
+            <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Compass className="w-6 h-6 text-primary" />
+            </div>
+            <h3 className="text-xl font-bold mb-2">Strategy</h3>
+            <p className="text-sm text-muted-foreground">
+              Build a clear, data-driven roadmap that aligns every growth effort
+              with your bigger vision.
+            </p>
+          </div>
           <div className="p-8 rounded-3xl bg-secondary/5 border border-border/50 hover:border-primary/30 transition-all group">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Target className="w-6 h-6 text-primary" />
