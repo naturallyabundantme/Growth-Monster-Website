@@ -12,7 +12,7 @@ import {
 
 export const SIGNUP_LINK = "https://growthmonster.app";
 export const PRICING_LINK = SIGNUP_LINK;
-export const INTRO_PLANS_LINK = SIGNUP_LINK;
+export const INTRO_PLANS_LINK = "/intro-pricing-optin";
 export const WAVING_MONSTER =
   "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png";
 

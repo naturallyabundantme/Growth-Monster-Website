@@ -18,6 +18,7 @@ import FunnelAudit from "./pages/FunnelAudit";
 import GrowthAudit from "./pages/GrowthAudit";
 import CustomWebsite from "./pages/CustomWebsite";
 import Saas from "./pages/Saas";
+import IntroPricingOptin from "./pages/IntroPricingOptin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/growth-audit" element={<GrowthAudit />} />
           <Route path="/custom-website" element={<CustomWebsite />} />
           <Route path="/saas" element={<Saas />} />
+          <Route path="/intro-pricing-optin" element={<IntroPricingOptin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route
             path="*"
