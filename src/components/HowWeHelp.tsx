@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check } from "lucide-react";
+import { LEAD_GEN_OFFER_URL, AUTOMATION_OFFER_URL } from "@/lib/utm";
 
 export const HowWeHelp = () => {
   return (
@@ -155,15 +156,34 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href="#packages"
+                    href={LEAD_GEN_OFFER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
-                    Agency Services
+                    Lead Gen
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
+                    href={AUTOMATION_OFFER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Automation
                   </a>
                 </li>
               </ul>
               <Button className="w-full rounded-full" variant="outline" asChild>
-                <a href="#packages">View Packages</a>
+                <a
+                  href={AUTOMATION_OFFER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View Packages
+                </a>
               </Button>
             </CardContent>
           </Card>

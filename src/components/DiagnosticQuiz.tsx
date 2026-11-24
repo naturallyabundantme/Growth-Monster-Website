@@ -173,7 +173,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "A guided session to map your 3 pillars, define your goals, assign KPIs, and build a 90-day plan you can execute immediately.",
     cta: "Build Your Roadmap",
-    href: "/roadmap",
+    href: "/roadmap-optin",
   },
   challenge: {
     name: "Client Growth Challenge",
@@ -181,7 +181,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "A focused 5-day challenge to kickstart your client acquisition with proven daily actions and accountability.",
     cta: "Join the Challenge",
-    href: "/challenge",
+    href: "/challenge-optin",
   },
   "ad-audit": {
     name: "Ad Performance Audit",
@@ -189,7 +189,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "Upload your ad performance CSV and instantly see which ads to keep, which to monitor, and which to kill — based on your target KPIs.",
     cta: "Audit Your Ads",
-    href: "/ad-audit",
+    href: "/ad-audit-optin",
   },
   "funnel-audit": {
     name: "Funnel Audit",
@@ -197,7 +197,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "Track every stage of your funnel — from ad clicks to closed deals — and get prioritised recommendations for maximum ROI.",
     cta: "Audit Your Funnel",
-    href: "/funnel-audit",
+    href: "/funnel-audit-optin",
   },
   accelerator: {
     name: "The Accelerator",
@@ -205,7 +205,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "Our done-with-you programme where we build your lead generation, automations, and sales systems alongside you for scalable growth.",
     cta: "Explore the Accelerator",
-    href: "/accelerator",
+    href: "/accelerator-optin",
   },
   "custom-website": {
     name: "Custom Website",
@@ -229,7 +229,7 @@ const OFFERS: Record<string, Offer> = {
     description:
       "Get started with Growth Monster at intro pricing — the Tester plan is just $7/mo and the Starter plan is $27/mo.",
     cta: "View Intro Pricing",
-    href: "/intro-pricing",
+    href: "/intro-pricing-optin",
   },
 };
 
