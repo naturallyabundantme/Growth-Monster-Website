@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, Rocket, CheckSquare } from "lucide-react";
+import {
+  CheckCircle2,
+  Rocket,
+  CheckSquare,
+  Compass,
+  ArrowRight,
+} from "lucide-react";
 import { HERO_HEADLINE_TEST } from "@/lib/abTest";
 import { useAbTest } from "@/hooks/useAbTest";
 import { useAbConversion } from "@/hooks/useAbConversion";
@@ -160,6 +166,33 @@ const Index = () => {
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-primary" /> Results
             </span>
+          </div>
+
+          {/* Growth Diagnostic */}
+          <div className="mt-14 max-w-2xl mx-auto">
+            <a
+              href="/diagnostic"
+              className="group block rounded-2xl border border-border/60 bg-secondary/5 hover:border-primary/40 hover:bg-primary/5 transition-all p-5 md:p-6"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex-shrink-0 w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Compass className="w-6 h-6 text-primary" />
+                </div>
+                <div className="flex-1 text-left">
+                  <p className="font-semibold text-foreground text-base md:text-lg">
+                    Not sure where to start?{" "}
+                    <span className="text-primary">
+                      Take the 60-second Growth Diagnostic
+                    </span>
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-0.5">
+                    Answer 5 quick questions and we'll match you with the right
+                    Growth Monster offer for your stage.
+                  </p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0" />
+              </div>
+            </a>
           </div>
         </div>
       </section>
