@@ -44,6 +44,11 @@ const LINKEDIN_URL = buildUtmUrl(
   "https://www.linkedin.com/company/growthmonsterorg",
   { campaign: "footer-social", content: "linkedin" },
 );
+export const LEADERSHIP_URL = buildUtmUrl("https://naturallyabundant.me", {
+  campaign: "services-leadership",
+  content: "services-dropdown-leadership",
+  medium: "referral",
+});
 
 export const Layout = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
@@ -108,6 +113,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="cursor-pointer"
                   >
                     Automations
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a
+                    href={LEADERSHIP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer"
+                  >
+                    Leadership Training
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -254,6 +269,16 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Automations
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href={LEADERSHIP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Leadership Training
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
