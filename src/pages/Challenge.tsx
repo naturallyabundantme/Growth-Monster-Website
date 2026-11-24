@@ -85,9 +85,27 @@ const Challenge = () => {
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <SEOHead
         title="5-Day Client Growth Challenge — Build a Machine That Fills Your Calendar | Growth Monster"
-        description="Join our FREE 5-day challenge to build a data-driven lead generation machine. Stop guessing and start growing your service-based business with predictable leads."
+        description="Join our FREE 5-day challenge to build a data-driven lead generation machine. Stop guessing and start growing your service-based business with predictable, high-quality leads and automated booking."
         canonical="/challenge"
         ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+        schemaJson={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: "5-Day Client Growth Challenge",
+          description:
+            "A free 5-day challenge that builds the core of a data-driven client acquisition machine for service-based businesses.",
+          provider: {
+            "@type": "Organization",
+            name: "Growth Monster",
+            url: "https://growthmonster.org",
+          },
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+            description: "100% free, normally $497.",
+          },
+        }}
       />
       {/* Header */}
       <header className="sticky top-0 z-50 w-full py-4 border-b border-border/40 bg-background/90 backdrop-blur-md">

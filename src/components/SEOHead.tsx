@@ -6,7 +6,7 @@ interface SEOHeadProps {
   canonical?: string;
   ogImage?: string;
   noIndex?: boolean;
-  schemaJson?: object;
+  schemaJson?: object | object[];
 }
 
 const SITE_ORIGIN = "https://growthmonster.org";
@@ -46,9 +46,14 @@ export const SEOHead = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
-      {schemaJson && (
-        <script type="application/ld+json">{JSON.stringify(schemaJson)}</script>
-      )}
+      {schemaJson &&
+        (Array.isArray(schemaJson) ? schemaJson : [schemaJson]).map(
+          (schema, i) => (
+            <script key={i} type="application/ld+json">
+              {JSON.stringify(schema)}
+            </script>
+          ),
+        )}
     </Helmet>
   );
 };

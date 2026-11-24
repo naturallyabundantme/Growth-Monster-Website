@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { AcceleratorTestimonials } from "@/components/AcceleratorTestimonials";
 import { SEOHead } from "@/components/SEOHead";
+import { ACCELERATOR_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 
 const BOOKING_LINK =
   "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
@@ -46,9 +47,34 @@ const AccLanding = () => {
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20">
       <SEOHead
         title="The Accelerator — We Build Your Client Growth Machine In-House | Growth Monster"
-        description="Over 6 months we work side-by-side with you to engineer, install, and hand over a complete client acquisition system — your team runs it, you own it. No agency retainers, no renting your growth."
+        description="A 6-month done-with-you coaching engagement for service-based businesses. We engineer, install and hand over a complete client acquisition system — your team runs it, you own it. No agency retainers, no renting your growth."
         canonical="/accelerator"
         ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+        schemaJson={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "The Accelerator — 6-Month In-House Client Growth Machine Build",
+            serviceType:
+              "Done-with-you client acquisition system build for service-based businesses",
+            provider: {
+              "@type": "Organization",
+              name: "Growth Monster",
+              url: "https://growthmonster.org",
+            },
+            areaServed: "Worldwide",
+            description:
+              "Over 6 months we work side-by-side with you to engineer, install, and hand over a complete client acquisition system — strategy, marketing, sales, technology, and culture — built in your account and owned by you.",
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "USD",
+              price: "197",
+              description:
+                "Ongoing software & support from $197/mo after the 6-month build.",
+            },
+          },
+          buildFaqSchema(ACCELERATOR_FAQS),
+        ]}
       />
       {/* Simple Header */}
       <header className="w-full py-6 border-b border-border/40 bg-background/80 backdrop-blur-sm">
@@ -391,91 +417,7 @@ const AccLanding = () => {
               </p>
             </div>
             <Accordion type="single" collapsible className="w-full space-y-4">
-              {[
-                {
-                  icon: UserCheck,
-                  q: "Who is this for?",
-                  a: (
-                    <>
-                      The Accelerator is engineered specifically for{" "}
-                      <strong className="text-foreground">
-                        service-based business owners, consultants, coaches, and
-                        trade specialists
-                      </strong>{" "}
-                      who are gifted at what they do, but want their growth to
-                      live inside their own business — not inside an agency. If
-                      you want your team to own and run a complete client
-                      acquisition machine, this was built for you.
-                    </>
-                  ),
-                },
-                {
-                  icon: Gem,
-                  q: "How does the 6-month build work?",
-                  a: (
-                    <>
-                      Over 6 months we work side-by-side with you to engineer,
-                      install, and hand over your complete client growth
-                      machine. We build it{" "}
-                      <strong className="text-foreground">
-                        in your account, with your team
-                      </strong>{" "}
-                      — strategy, marketing, sales, technology, and culture. By
-                      the end your team owns the system and runs it themselves.
-                    </>
-                  ),
-                },
-                {
-                  icon: Tag,
-                  q: "What happens after the 6 months?",
-                  a: (
-                    <>
-                      Once the build is complete and handed over, your ongoing
-                      software and support portal continues from just{" "}
-                      <strong className="text-foreground">$197/month</strong>.
-                      That keeps your CRM engine, automations, and on-demand
-                      support running while your team operates the machine.
-                    </>
-                  ),
-                },
-                {
-                  icon: Headset,
-                  q: "What type of ongoing support do I get?",
-                  a: (
-                    <>
-                      You are never left to figure things out on your own.
-                      Throughout the build you get continuous access to our
-                      dedicated support portal where you can{" "}
-                      <strong className="text-foreground">
-                        message us anytime
-                      </strong>
-                      .
-                      <div className="mt-3 p-4 rounded-lg bg-primary/10 border-l-2 border-primary text-foreground text-sm">
-                        <strong>Our Live Support Guarantee:</strong> If we can't
-                        solve your challenge or answer your question via chat,
-                        our team will jump on a live video session with you to
-                        diagnose and fix whatever issues you might be facing on
-                        your screen.
-                      </div>
-                    </>
-                  ),
-                },
-                {
-                  icon: Rocket,
-                  q: "How do we get started?",
-                  a: "Book a strategy session using the link on this page. We'll confirm whether your business is a fit, walk through the 6-month build plan together, and map out your rollout before anything begins.",
-                },
-                {
-                  icon: Lock,
-                  q: "Do I own the system when it's done?",
-                  a: "Yes — everything we build lives in your account and is owned by you. Your CRM, pipelines, automations, SOPs, and training library stay with your business. You're never renting your growth.",
-                },
-                {
-                  icon: ShieldCheck,
-                  q: "What if it's not the right fit?",
-                  a: "Book the strategy session first. If after the call we're not the right fit for your business, we'll tell you straight — no pressure, no obligation. We only partner with businesses we can genuinely build for.",
-                },
-              ].map((f, i) => (
+              {ACCELERATOR_FAQS.map((f, i) => (
                 <AccordionItem
                   key={i}
                   value={`item-${i}`}
@@ -483,7 +425,7 @@ const AccLanding = () => {
                 >
                   <AccordionTrigger className="text-left font-semibold text-lg hover:text-primary px-4 py-5">
                     <span className="flex items-center gap-3">
-                      <f.icon className="h-5 w-5 text-primary shrink-0" />
+                      <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
                       {f.q}
                     </span>
                   </AccordionTrigger>

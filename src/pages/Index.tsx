@@ -80,17 +80,32 @@ const Index = () => {
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
         title="Growth Monster — The Blueprint for Predictable, Profitable Growth"
-        description="Structured, data-driven systems designed to build scalable growth in your service-based business. Stop guessing and start growing with predictable leads."
+        description="Structured, data-driven systems designed to build scalable growth in your service-based business. Stop guessing and start growing with predictable leads, automated follow-up and a proven Core 5 methodology."
         canonical="/"
         ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
-        schemaJson={{
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Growth Monster",
-          url: "https://growthmonster.org",
-          description:
-            "Structured, data-driven systems designed to build scalable growth in service-based businesses.",
-        }}
+        schemaJson={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: "Growth Monster",
+            url: "https://growthmonster.org",
+            logo: "https://assets.cdn.filesafe.space/uDrkCUWr9CIY1iBpi0Qc/media/67904b84070992864853177f.png",
+            description:
+              "Structured, data-driven systems designed to build scalable growth in service-based businesses.",
+            sameAs: ["https://growthmonster.org"],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Growth Monster",
+            url: "https://growthmonster.org",
+            potentialAction: {
+              "@type": "SearchAction",
+              target: "https://growthmonster.org/?s={search_term_string}",
+              "query-input": "required name=search_term_string",
+            },
+          },
+        ]}
       />
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden border-b border-border/40">

@@ -28,6 +28,7 @@ import {
   Gauge,
 } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
+import { GROWTH_AUDIT_FAQS, buildFaqSchema } from "@/lib/faqSchema";
 
 const BOOKING_LINK =
   "https://link.growthmonster.app/widget/booking/va3q63hRDonoLgp4AChu";
@@ -44,6 +45,30 @@ const GrowthAudit = () => {
         description="A free 1-hour diagnostic session that traces your customer journey from click to close. Pin down exactly where leads are leaking and the fastest path to profitable growth."
         canonical="/growth-audit"
         ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+        schemaJson={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Free Growth Audit — Click-to-Close Diagnostic Session",
+            serviceType:
+              "Free 1-hour growth diagnostic reviewing traffic, landing page, lead capture, sales calls and profitability",
+            provider: {
+              "@type": "Organization",
+              name: "Growth Monster",
+              url: "https://growthmonster.org",
+            },
+            areaServed: "Worldwide",
+            description:
+              "A free 1-hour diagnostic session that traces your customer journey from first ad click to closed deal, identifies where leads are leaking, and gives you a prioritised, ROI-ranked action plan.",
+            offers: {
+              "@type": "Offer",
+              price: "0",
+              priceCurrency: "USD",
+              description: "100% free, no obligation.",
+            },
+          },
+          buildFaqSchema(GROWTH_AUDIT_FAQS),
+        ]}
       />
       {/* Simple Header */}
       <header className="w-full py-6 border-b border-border/40 bg-background/80 backdrop-blur-sm">
@@ -337,13 +362,13 @@ const GrowthAudit = () => {
                   The Growth Audit Session
                 </h3>
                 <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-                  45 minutes, one conversation, a complete diagnosis of what's
+                  1 hour, one conversation, a complete diagnosis of what's
                   stopping your growth — and a prioritised plan to fix it. Free,
                   with no obligation.
                 </p>
                 <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 border border-primary/20 px-4 py-2 mb-8 text-sm text-foreground">
                   <CalendarClock className="h-4 w-4 text-primary" />
-                  Free 45-min session ·{" "}
+                  Free 1-hour session ·{" "}
                   <strong className="text-foreground font-semibold">
                     Walk away with a plan
                   </strong>
@@ -439,33 +464,7 @@ const GrowthAudit = () => {
               </p>
             </div>
             <Accordion type="single" collapsible className="w-full space-y-4">
-              {[
-                {
-                  icon: ShieldCheck,
-                  q: "Is the session really free?",
-                  a: "Yes — the Growth Audit is completely free with no obligation. We diagnose your funnel and give you a prioritised plan. If it makes sense to work together afterwards, we'll discuss it. If not, you keep the plan.",
-                },
-                {
-                  icon: CalendarClock,
-                  q: "How long does the session take?",
-                  a: "The session runs for about 45 minutes. We use every minute to review your funnel from click to close and identify your biggest growth leaks.",
-                },
-                {
-                  icon: ClipboardList,
-                  q: "What do I need to prepare?",
-                  a: "Just bring your numbers — ad spend, leads, bookings, and closes if you have them. After booking you'll get a short intake form so we can review your business before we meet.",
-                },
-                {
-                  icon: Target,
-                  q: "What if I don't have much data yet?",
-                  a: "That's fine. The audit is just as valuable for newer businesses — we'll help you set up the right tracking and benchmarks from day one so you build on a solid foundation.",
-                },
-                {
-                  icon: Zap,
-                  q: "Will I get a written plan?",
-                  a: "Yes. You'll walk away with a prioritised fix-first list and a click-to-close funnel map, so you know exactly what to change and in what order.",
-                },
-              ].map((f, i) => (
+              {GROWTH_AUDIT_FAQS.map((f, i) => (
                 <AccordionItem
                   key={i}
                   value={`item-${i}`}
@@ -473,7 +472,7 @@ const GrowthAudit = () => {
                 >
                   <AccordionTrigger className="text-left font-semibold text-lg hover:text-primary px-4 py-5">
                     <span className="flex items-center gap-3">
-                      <f.icon className="h-5 w-5 text-primary shrink-0" />
+                      <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
                       {f.q}
                     </span>
                   </AccordionTrigger>

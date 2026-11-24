@@ -182,6 +182,25 @@ const Roadmap = () => {
         description="Build your 90-Day Growth Roadmap. Review your Strategy, Systems & Processes, and Team, then commit to your 3 main goals, the actions behind them, and the KPIs that prove they're working."
         canonical="/roadmap"
         ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
+        schemaJson={{
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: "90-Day Growth Roadmap Builder",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web",
+          description:
+            "Interactive 90-Day Growth Roadmap builder. Review your Strategy, Systems & Processes, and Team pillars, commit to 3 goals with actions and KPIs, then export or sync to your tracking sheets.",
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          provider: {
+            "@type": "Organization",
+            name: "Growth Monster",
+            url: "https://growthmonster.org",
+          },
+        }}
       />
       {/* Floating side step navigation */}
       <RoadmapSideNav />
