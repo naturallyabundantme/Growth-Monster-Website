@@ -125,21 +125,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     Leadership Training
                   </a>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="#packages-integrated" className="cursor-pointer">
-                    Integrated Packages
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="#addons-creative" className="cursor-pointer">
-                    Add-On: AI Creatives
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="#addons-social" className="cursor-pointer">
-                    Add-On: Social Media
-                  </a>
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <a
@@ -279,30 +264,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Leadership Training
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="#packages-integrated"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Integrated Packages
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="#addons-creative"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Add-On: AI Creatives
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="#addons-social"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Add-On: Social Media
                     </a>
                   </SheetClose>
                 </div>

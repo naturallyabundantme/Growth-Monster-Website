@@ -20,8 +20,6 @@ import { Ecosystem } from "@/components/Ecosystem";
 import { TechStack } from "@/components/TechStack";
 import { CrmApp } from "@/components/CrmApp";
 import { Charity } from "@/components/Charity";
-import { Packages } from "@/components/Packages";
-import { AddOns } from "@/components/AddOns";
 import { CtaSection } from "@/components/CtaSection";
 import { Faq } from "@/components/Faq";
 import { SEOHead } from "@/components/SEOHead";
@@ -241,12 +239,6 @@ const Index = () => {
 
       {/* Charity Programme Section */}
       <Charity />
-
-      {/* Packages Section */}
-      <Packages />
-
-      {/* Add-Ons Section */}
-      <AddOns />
 
       {/* CTA Section */}
       <CtaSection />
