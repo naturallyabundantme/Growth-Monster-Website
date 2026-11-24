@@ -14,6 +14,36 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  LEAD_GEN_OFFER_URL,
+  AUTOMATION_OFFER_URL,
+  buildUtmUrl,
+} from "@/lib/utm";
+
+const PORTAL_URL = buildUtmUrl(
+  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba",
+  { campaign: "resources-portal", content: "nav-portal" },
+);
+const CHALLENGE_URL = buildUtmUrl("https://go.mygrowth.monster/challenge", {
+  campaign: "resources-challenge",
+  content: "footer-challenge",
+});
+const PLANETWILD_URL = buildUtmUrl("https://planetwild.com", {
+  campaign: "footer-charity",
+  content: "planetwild-logo",
+});
+const FACEBOOK_URL = buildUtmUrl("https://www.facebook.com/growthmonsterorg", {
+  campaign: "footer-social",
+  content: "facebook",
+});
+const INSTAGRAM_URL = buildUtmUrl(
+  "https://www.instagram.com/growthmonsterorg",
+  { campaign: "footer-social", content: "instagram" },
+);
+const LINKEDIN_URL = buildUtmUrl(
+  "https://www.linkedin.com/company/growthmonsterorg",
+  { campaign: "footer-social", content: "linkedin" },
+);
 
 export const Layout = ({ children }: { children: ReactNode }) => {
   const location = useLocation();
@@ -61,12 +91,22 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
-                  <a href="#packages-meta" className="cursor-pointer">
+                  <a
+                    href={LEAD_GEN_OFFER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer"
+                  >
                     Lead Gen
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <a href="#packages-crm" className="cursor-pointer">
+                  <a
+                    href={AUTOMATION_OFFER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer"
+                  >
                     Automations
                   </a>
                 </DropdownMenuItem>
@@ -131,7 +171,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a
-                    href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
+                    href={PORTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
                     Personal Growth Portal
@@ -196,7 +238,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
-                      href="#packages-meta"
+                      href={LEAD_GEN_OFFER_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Lead Gen
@@ -204,7 +248,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                   <SheetClose asChild>
                     <a
-                      href="#packages-crm"
+                      href={AUTOMATION_OFFER_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Automations
@@ -299,7 +345,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                   <SheetClose asChild>
                     <a
-                      href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
+                      href={PORTAL_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Personal Growth Portal
@@ -358,7 +406,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   to plant additional trees.
                 </p>
                 <a
-                  href="https://planetwild.com"
+                  href={PLANETWILD_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block mb-3 bg-white p-2 rounded-lg hover:bg-white/90 transition-colors"
                 >
                   <img
@@ -457,7 +507,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
-                    href="https://go.mygrowth.monster/challenge"
+                    href={CHALLENGE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     5 Day Challenge
@@ -465,7 +517,9 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </li>
                 <li>
                   <a
-                    href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
+                    href={PORTAL_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     Personal Growth Portal
@@ -505,19 +559,25 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               <div className="space-y-4 text-sm text-secondary-foreground/70">
                 <div className="flex gap-4 pt-1">
                   <a
-                    href="https://www.facebook.com/growthmonsterorg"
+                    href={FACEBOOK_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-secondary-foreground/70 hover:text-primary transition-colors"
                   >
                     <Facebook className="h-5 w-5" />
                   </a>
                   <a
-                    href="https://www.instagram.com/growthmonsterorg"
+                    href={INSTAGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-secondary-foreground/70 hover:text-primary transition-colors"
                   >
                     <Instagram className="h-5 w-5" />
                   </a>
                   <a
-                    href="https://www.linkedin.com/company/growthmonsterorg"
+                    href={LINKEDIN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-secondary-foreground/70 hover:text-primary transition-colors"
                   >
                     <Linkedin className="h-5 w-5" />
