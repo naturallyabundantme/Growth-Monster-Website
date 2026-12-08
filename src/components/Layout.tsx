@@ -116,7 +116,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Pay Per Deal Real Estate
+                    Real Estate Pay Per Deal
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -287,7 +287,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Pay Per Deal Real Estate
+                      Real Estate Pay Per Deal
                     </a>
                   </SheetClose>
                   <SheetClose asChild>

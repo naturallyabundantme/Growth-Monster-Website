@@ -117,7 +117,7 @@ export const Footer = () => (
                 rel="noopener noreferrer"
                 className="hover:text-primary transition-colors"
               >
-                Pay Per Deal Real Estate
+                Real Estate Pay Per Deal
               </a>
             </li>
             <li>

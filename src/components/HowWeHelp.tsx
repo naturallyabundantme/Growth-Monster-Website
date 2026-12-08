@@ -200,7 +200,7 @@ export const HowWeHelp = () => {
                     rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
-                    Pay Per Deal Real Estate Leads
+                    Real Estate Pay Per Deal
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
