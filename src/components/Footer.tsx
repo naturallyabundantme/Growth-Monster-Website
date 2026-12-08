@@ -107,7 +107,7 @@ export const Footer = () => (
                 href="#packages-integrated"
                 className="hover:text-primary transition-colors"
               >
-                Services
+                Solutions
               </a>
             </li>
             <li>
@@ -117,7 +117,7 @@ export const Footer = () => (
                 rel="noopener noreferrer"
                 className="hover:text-primary transition-colors"
               >
-                Pay Per Deal Real Estate Leads
+                Pay Per Deal Real Estate
               </a>
             </li>
             <li>
@@ -137,7 +137,7 @@ export const Footer = () => (
                 rel="noopener noreferrer"
                 className="hover:text-primary transition-colors"
               >
-                Growth Monster Membership
+                Membership
               </a>
             </li>
             <li>

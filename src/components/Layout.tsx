@@ -76,7 +76,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
-                Services <ChevronDown className="h-4 w-4" />
+                Solutions <ChevronDown className="h-4 w-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
@@ -116,7 +116,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Pay Per Deal Real Estate Leads
+                    Pay Per Deal Real Estate
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -136,7 +136,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Growth Monster Membership
+                    Membership
                   </a>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -248,7 +248,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
                 <div className="flex flex-col gap-2">
                   <span className="text-lg font-medium text-foreground">
-                    Services
+                    Solutions
                   </span>
                   <SheetClose asChild>
                     <a
@@ -287,7 +287,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Pay Per Deal Real Estate Leads
+                      Pay Per Deal Real Estate
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
@@ -307,7 +307,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Growth Monster Membership
+                      Membership
                     </a>
                   </SheetClose>
                 </div>
