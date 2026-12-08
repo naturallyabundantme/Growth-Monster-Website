@@ -67,7 +67,7 @@ export const MANAGED_AGENTS_URL = buildUtmUrl("https://aigrowthagents.com", {
   medium: "referral",
 });
 
-export const MEMBERSHIP_URL = buildUtmUrl("https://mygrowthmonster.com", {
+export const MEMBERSHIP_URL = buildUtmUrl("https://member.mygrowth.monster", {
   campaign: "growth-monster-membership",
   content: "how-we-help-diy",
   medium: "referral",
