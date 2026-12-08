@@ -1,7 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check } from "lucide-react";
-import { LEAD_GEN_OFFER_URL, AUTOMATION_OFFER_URL } from "@/lib/utm";
+import {
+  LEAD_GEN_OFFER_URL,
+  AUTOMATION_OFFER_URL,
+  REAL_ESTATE_LEADS_URL,
+  MANAGED_AGENTS_URL,
+  MEMBERSHIP_URL,
+} from "@/lib/utm";
 
 export const HowWeHelp = () => {
   return (
@@ -103,6 +109,17 @@ export const HowWeHelp = () => {
                     Growth Monster App
                   </a>
                 </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
+                    href={MEMBERSHIP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Growth Monster Membership
+                  </a>
+                </li>
               </ul>
               <Button className="w-full rounded-full" variant="outline" asChild>
                 <a href="https://go.mygrowth.monster/app">View Platform</a>
@@ -173,6 +190,28 @@ export const HowWeHelp = () => {
                     className="hover:text-primary transition-colors"
                   >
                     Automation
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
+                    href={REAL_ESTATE_LEADS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Pay Per Deal Real Estate Leads
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
+                    href={MANAGED_AGENTS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Managed Agents
                   </a>
                 </li>
               </ul>

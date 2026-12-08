@@ -51,3 +51,24 @@ export const AUTOMATION_OFFER_URL = buildUtmUrl(
     medium: "referral",
   },
 );
+
+export const REAL_ESTATE_LEADS_URL = buildUtmUrl(
+  "https://aigrowthpartners.com",
+  {
+    campaign: "pay-per-deal-real-estate-leads",
+    content: "how-we-help-dfy",
+    medium: "referral",
+  },
+);
+
+export const MANAGED_AGENTS_URL = buildUtmUrl("https://aigrowthagents.com", {
+  campaign: "managed-agents",
+  content: "how-we-help-dfy",
+  medium: "referral",
+});
+
+export const MEMBERSHIP_URL = buildUtmUrl("https://mygrowthmonster.com", {
+  campaign: "growth-monster-membership",
+  content: "how-we-help-diy",
+  medium: "referral",
+});
