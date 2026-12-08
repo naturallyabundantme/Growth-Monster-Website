@@ -104,7 +104,7 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="#packages-integrated"
+                href="#how-we-help"
                 className="hover:text-primary transition-colors"
               >
                 Solutions
