@@ -53,7 +53,7 @@ export const AUTOMATION_OFFER_URL = buildUtmUrl(
 );
 
 export const REAL_ESTATE_LEADS_URL = buildUtmUrl(
-  "https://aigrowthpartners.com",
+  "https://aigrowthpartnership.com",
   {
     campaign: "pay-per-deal-real-estate-leads",
     content: "how-we-help-dfy",
