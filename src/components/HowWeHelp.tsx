@@ -195,23 +195,23 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
-                    href={REAL_ESTATE_LEADS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Real Estate Pay Per Deal
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-primary" />{" "}
-                  <a
                     href={MANAGED_AGENTS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     Managed Agents
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
+                    href={REAL_ESTATE_LEADS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Real Estate Pay Per Deal
                   </a>
                 </li>
               </ul>

@@ -111,22 +111,22 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a
-                    href={REAL_ESTATE_LEADS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer"
-                  >
-                    Real Estate Pay Per Deal
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a
                     href={MANAGED_AGENTS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
                     Managed Agents
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <a
+                    href={REAL_ESTATE_LEADS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cursor-pointer"
+                  >
+                    Real Estate Pay Per Deal
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -282,22 +282,22 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                   <SheetClose asChild>
                     <a
-                      href={REAL_ESTATE_LEADS_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Real Estate Pay Per Deal
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
                       href={MANAGED_AGENTS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Managed Agents
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href={REAL_ESTATE_LEADS_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Real Estate Pay Per Deal
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
