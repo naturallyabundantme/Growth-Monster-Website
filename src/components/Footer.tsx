@@ -57,11 +57,11 @@ export const Footer = () => (
               A Proud Supporter of PlanetWild.com
             </h4>
             <p className="text-xs text-secondary-foreground/70 mb-3">
-              Join today and use code{" "}
+              Join today with code{" "}
               <strong className="text-primary font-mono bg-background/50 px-1 py-0.5 rounded">
                 MZ3JXK
               </strong>{" "}
-              to plant additional trees.
+              to plant more trees.
             </p>
             <a
               href={PLANETWILD_URL}
