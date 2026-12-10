@@ -192,7 +192,7 @@ const Index = () => {
                   <p className="font-semibold text-foreground text-base md:text-lg">
                     Not sure where to start?{" "}
                     <span className="text-primary">
-                      Take the 60-second Growth Diagnostic
+                      Take the 60-second Diagnostic
                     </span>
                   </p>
                   <p className="text-sm text-muted-foreground mt-0.5">
