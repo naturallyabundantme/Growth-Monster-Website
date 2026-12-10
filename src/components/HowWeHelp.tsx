@@ -190,7 +190,7 @@ export const HowWeHelp = () => {
                     rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
-                    Lead Gen
+                    Lead Generation
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
@@ -201,7 +201,7 @@ export const HowWeHelp = () => {
                     rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
-                    Automation
+                    Growth System
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
