@@ -207,12 +207,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* How We Help You Grow Section */}
-      <HowWeHelp />
-
-      {/* About Us Section */}
-      <About />
-
       {/* Testimonials Section */}
       <Testimonials />
 
@@ -221,6 +215,12 @@ const Index = () => {
 
       {/* ROI Calculator Section */}
       <RoiCalculator />
+
+      {/* How We Help You Grow Section */}
+      <HowWeHelp />
+
+      {/* About Us Section */}
+      <About />
 
       {/* Tech Stack Section - Enabled by Leading Technology */}
       <TechStack />
