@@ -153,18 +153,13 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <a href="/growth-audit" className="cursor-pointer">
-                    Growth Audit
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
                   <a href="/roadmap-optin" className="cursor-pointer">
                     Growth Roadmap
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                   <a href="/growth-plan" className="cursor-pointer">
-                    Growth Implementation Plan
+                    Growth Plan
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -335,14 +330,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </SheetClose>
                   <SheetClose asChild>
                     <a
-                      href="/growth-audit"
-                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Growth Audit
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
                       href="/roadmap-optin"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
@@ -354,7 +341,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       href="/growth-plan"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Growth Implementation Plan
+                      Growth Plan
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
