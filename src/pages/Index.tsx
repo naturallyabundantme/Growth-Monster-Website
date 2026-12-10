@@ -17,7 +17,6 @@ import { WhyProcess } from "@/components/WhyProcess";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { Ecosystem } from "@/components/Ecosystem";
 import { TechStack } from "@/components/TechStack";
-import { CrmApp } from "@/components/CrmApp";
 import { Charity } from "@/components/Charity";
 import { CtaSection } from "@/components/CtaSection";
 import { Faq } from "@/components/Faq";
@@ -229,9 +228,6 @@ const Index = () => {
 
       {/* Tech Stack Section - Enabled by Leading Technology */}
       <TechStack />
-
-      {/* CRM App Section */}
-      <CrmApp />
 
       {/* Charity Programme Section */}
       <Charity />
