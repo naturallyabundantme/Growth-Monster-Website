@@ -9,6 +9,13 @@ import {
   Compass,
   CheckCircle2,
 } from "lucide-react";
+import {
+  LEAD_GEN_OFFER_URL,
+  AUTOMATION_OFFER_URL,
+  REAL_ESTATE_LEADS_URL,
+  MANAGED_AGENTS_URL,
+  MEMBERSHIP_URL,
+} from "@/lib/utm";
 
 interface AnswerOption {
   label: string;
@@ -28,6 +35,7 @@ interface Offer {
   description: string;
   cta: string;
   href: string;
+  external?: boolean;
 }
 
 const QUESTIONS: Question[] = [
@@ -43,19 +51,37 @@ const QUESTIONS: Question[] = [
           roadmap: 2,
           "custom-website": 2,
           "intro-pricing": 2,
+          membership: 2,
         },
       },
       {
         label: "Early stage — some revenue, still figuring things out",
-        scores: { "growth-audit": 2, roadmap: 2, challenge: 3 },
+        scores: {
+          "growth-audit": 2,
+          roadmap: 2,
+          challenge: 3,
+          membership: 2,
+        },
       },
       {
         label: "Established — consistent revenue, ready to scale",
-        scores: { accelerator: 3, "funnel-audit": 2, "ad-audit": 2 },
+        scores: {
+          accelerator: 3,
+          "funnel-audit": 2,
+          "ad-audit": 2,
+          "lead-gen": 2,
+          "growth-system": 2,
+        },
       },
       {
         label: "Scaling fast — strong revenue, need better systems",
-        scores: { accelerator: 3, saas: 3 },
+        scores: {
+          accelerator: 3,
+          saas: 3,
+          "lead-gen": 2,
+          "growth-system": 2,
+          "managed-agents": 2,
+        },
       },
     ],
   },
@@ -65,15 +91,24 @@ const QUESTIONS: Question[] = [
     options: [
       {
         label: "Not getting enough leads",
-        scores: { "ad-audit": 3, challenge: 2, "growth-audit": 1 },
+        scores: {
+          "ad-audit": 3,
+          challenge: 2,
+          "growth-audit": 1,
+          "lead-gen": 2,
+        },
       },
       {
         label: "Getting leads but they're not converting",
-        scores: { "funnel-audit": 3, "growth-audit": 2 },
+        scores: {
+          "funnel-audit": 3,
+          "growth-audit": 2,
+          "growth-system": 1,
+        },
       },
       {
         label: "Drowning in manual work and follow-up",
-        scores: { saas: 3, accelerator: 1 },
+        scores: { saas: 3, accelerator: 1, "growth-system": 2 },
       },
       {
         label: "No clear strategy or plan",
@@ -92,19 +127,41 @@ const QUESTIONS: Question[] = [
     options: [
       {
         label: "Pre-revenue / just starting",
-        scores: { "growth-audit": 3, challenge: 2, "intro-pricing": 2 },
+        scores: {
+          "growth-audit": 3,
+          challenge: 2,
+          "intro-pricing": 2,
+          membership: 2,
+        },
       },
       {
         label: "$1k – $5k",
-        scores: { roadmap: 2, challenge: 2, "growth-audit": 1 },
+        scores: {
+          roadmap: 2,
+          challenge: 2,
+          "growth-audit": 1,
+          membership: 2,
+        },
       },
       {
         label: "$5k – $25k",
-        scores: { accelerator: 2, "funnel-audit": 2, "ad-audit": 2 },
+        scores: {
+          accelerator: 2,
+          "funnel-audit": 2,
+          "ad-audit": 2,
+          "lead-gen": 2,
+          "growth-system": 2,
+        },
       },
       {
         label: "$25k+",
-        scores: { accelerator: 3, saas: 2 },
+        scores: {
+          accelerator: 3,
+          saas: 2,
+          "lead-gen": 2,
+          "growth-system": 2,
+          "managed-agents": 2,
+        },
       },
     ],
   },
@@ -114,15 +171,24 @@ const QUESTIONS: Question[] = [
     options: [
       {
         label: "No, not yet",
-        scores: { "growth-audit": 2, roadmap: 1, "custom-website": 1 },
+        scores: {
+          "growth-audit": 2,
+          roadmap: 1,
+          "custom-website": 1,
+        },
       },
       {
         label: "Yes, but not sure if they're working",
-        scores: { "ad-audit": 3 },
+        scores: { "ad-audit": 3, "lead-gen": 1 },
       },
       {
         label: "Yes, and they're profitable — want more",
-        scores: { accelerator: 2, "ad-audit": 1 },
+        scores: {
+          accelerator: 2,
+          "ad-audit": 1,
+          "lead-gen": 2,
+          "managed-agents": 1,
+        },
       },
       {
         label: "No, I focus on organic content",
@@ -140,11 +206,11 @@ const QUESTIONS: Question[] = [
       },
       {
         label: "More qualified leads",
-        scores: { "ad-audit": 2, challenge: 1 },
+        scores: { "ad-audit": 2, challenge: 1, "lead-gen": 2 },
       },
       {
         label: "Automating my CRM & follow-up",
-        scores: { saas: 3 },
+        scores: { saas: 3, "growth-system": 1 },
       },
       {
         label: "Finding & fixing my funnel's biggest leak",
@@ -152,7 +218,12 @@ const QUESTIONS: Question[] = [
       },
       {
         label: "Having everything built for me",
-        scores: { accelerator: 3 },
+        scores: {
+          accelerator: 3,
+          "lead-gen": 2,
+          "growth-system": 2,
+          "managed-agents": 1,
+        },
       },
     ],
   },
@@ -230,6 +301,51 @@ const OFFERS: Record<string, Offer> = {
       "Get started with Growth Monster at intro pricing — the Tester plan is just $7/mo and the Starter plan is $27/mo.",
     cta: "View Intro Pricing",
     href: "/intro-pricing-optin",
+  },
+  "lead-gen": {
+    name: "Lead Generation",
+    tagline: "Done-For-You Profitable Leads",
+    description:
+      "We build and run your lead generation engine — profitable leads delivered to your pipeline so you can focus on closing.",
+    cta: "Explore Lead Generation",
+    href: LEAD_GEN_OFFER_URL,
+    external: true,
+  },
+  "growth-system": {
+    name: "Growth System",
+    tagline: "Your Automated Growth Machine",
+    description:
+      "A complete done-for-you automation system — CRM, follow-up sequences, pipelines, and integrations built and managed for you.",
+    cta: "Explore the Growth System",
+    href: AUTOMATION_OFFER_URL,
+    external: true,
+  },
+  "managed-agents": {
+    name: "Managed Agents",
+    tagline: "AI Agents Running Your Growth",
+    description:
+      "Let our managed AI agents handle lead outreach, follow-up, and scheduling so your team stays focused on revenue.",
+    cta: "Explore Managed Agents",
+    href: MANAGED_AGENTS_URL,
+    external: true,
+  },
+  "real-estate": {
+    name: "Real Estate Pay Per Deal",
+    tagline: "Pay Only For Closed Deals",
+    description:
+      "Exclusive real estate leads on a pay-per-deal basis — you only pay when deals close. Built for agents who want results, not risk.",
+    cta: "Explore Pay Per Deal",
+    href: REAL_ESTATE_LEADS_URL,
+    external: true,
+  },
+  membership: {
+    name: "Growth Membership",
+    tagline: "Community, Training & Tools",
+    description:
+      "Join the Growth Monster membership for community support, training, templates, and the tools to build your growth machine yourself.",
+    cta: "Join the Membership",
+    href: MEMBERSHIP_URL,
+    external: true,
   },
 };
 
@@ -387,7 +503,12 @@ export const DiagnosticQuiz = () => {
                 size="lg"
                 className="rounded-full text-base px-8 py-6 font-semibold shadow-[0_0_30px_-5px_hsl(var(--primary))]"
               >
-                <a href={topOffer.href}>
+                <a
+                  href={topOffer.href}
+                  {...(topOffer.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
                   {topOffer.cta}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </a>
@@ -407,6 +528,9 @@ export const DiagnosticQuiz = () => {
                     <a
                       key={id}
                       href={offer.href}
+                      {...(offer.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       className="block p-6 rounded-2xl bg-secondary/5 border border-border/50 hover:border-primary/30 hover:bg-secondary/10 transition-all group"
                     >
                       <h4 className="font-bold mb-1 text-foreground group-hover:text-primary transition-colors">
