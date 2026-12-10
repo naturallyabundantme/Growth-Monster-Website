@@ -210,11 +210,11 @@ const Index = () => {
       {/* Testimonials Section */}
       <Testimonials />
 
-      {/* Why Process Works Section */}
-      <WhyProcess />
-
       {/* ROI Calculator Section */}
       <RoiCalculator />
+
+      {/* Why Process Works Section */}
+      <WhyProcess />
 
       {/* How We Help You Grow Section */}
       <HowWeHelp />
