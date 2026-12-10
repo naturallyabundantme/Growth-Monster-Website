@@ -56,7 +56,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
             <a
-              href="#about"
+              href="/#about"
               className="transition-colors hover:text-primary text-muted-foreground"
             >
               About Us
@@ -212,7 +212,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               <nav className="flex flex-col gap-4 mt-8 pb-8">
                 <SheetClose asChild>
                   <a
-                    href="#about"
+                    href="/#about"
                     className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                   >
                     About Us
