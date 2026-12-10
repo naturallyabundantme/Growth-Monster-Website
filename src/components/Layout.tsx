@@ -62,6 +62,12 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               About Us
             </a>
             <a
+              href="#testimonials"
+              className="transition-colors hover:text-primary text-muted-foreground"
+            >
+              Testimonials
+            </a>
+            <a
               href="/process"
               className="transition-colors hover:text-primary text-muted-foreground"
             >
@@ -136,12 +142,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <a
-              href="#testimonials"
-              className="transition-colors hover:text-primary text-muted-foreground"
-            >
-              Testimonials
-            </a>
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 transition-colors hover:text-primary text-muted-foreground outline-none">
                 Resources <ChevronDown className="h-4 w-4" />
@@ -216,6 +216,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                   >
                     About Us
+                  </a>
+                </SheetClose>
+                <SheetClose asChild>
+                  <a
+                    href="#testimonials"
+                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                  >
+                    Testimonials
                   </a>
                 </SheetClose>
                 <SheetClose asChild>
@@ -308,14 +316,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </a>
                 </SheetClose>
 
-                <SheetClose asChild>
-                  <a
-                    href="#testimonials"
-                    className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                  >
-                    Testimonials
-                  </a>
-                </SheetClose>
                 <div className="flex flex-col gap-2 mt-2 border-t border-border/50 pt-4">
                   <span className="text-sm font-bold text-foreground uppercase tracking-wider">
                     Resources

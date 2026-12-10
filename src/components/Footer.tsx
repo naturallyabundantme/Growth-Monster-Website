@@ -90,6 +90,14 @@ export const Footer = () => (
             </li>
             <li>
               <a
+                href="#testimonials"
+                className="hover:text-primary transition-colors"
+              >
+                Testimonials
+              </a>
+            </li>
+            <li>
+              <a
                 href="/process"
                 className="hover:text-primary transition-colors"
               >
@@ -231,14 +239,6 @@ export const Footer = () => (
                 className="hover:text-primary transition-colors"
               >
                 ROI Calculator
-              </a>
-            </li>
-            <li>
-              <a
-                href="#testimonials"
-                className="hover:text-primary transition-colors"
-              >
-                Testimonials
               </a>
             </li>
           </ul>
