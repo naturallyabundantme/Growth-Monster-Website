@@ -137,12 +137,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuContent>
             </DropdownMenu>
             <a
-              href="#saas"
-              className="transition-colors hover:text-primary text-muted-foreground"
-            >
-              Growth App
-            </a>
-            <a
               href="#testimonials"
               className="transition-colors hover:text-primary text-muted-foreground"
             >
