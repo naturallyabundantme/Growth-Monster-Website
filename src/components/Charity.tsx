@@ -74,7 +74,15 @@ export const Charity = () => {
             </div>
           </a>
         </div>
+      </div>
+    </section>
+  );
+};
 
+export const CharityEligibility = () => {
+  return (
+    <section id="charity-eligibility" className="relative">
+      <div className="container mx-auto px-4 max-w-3xl">
         <div className="bg-card/60 backdrop-blur-sm border border-border/50 p-6 md:p-8 rounded-3xl text-center">
           <h3 className="text-xl font-bold mb-2 text-foreground">
             Is Your Charity Eligible?

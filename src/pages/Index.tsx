@@ -17,7 +17,7 @@ import { WhyProcess } from "@/components/WhyProcess";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { Ecosystem, EcosystemClosing } from "@/components/Ecosystem";
 import { TechStack } from "@/components/TechStack";
-import { Charity } from "@/components/Charity";
+import { Charity, CharityEligibility } from "@/components/Charity";
 import { CtaSection } from "@/components/CtaSection";
 import { SEOHead } from "@/components/SEOHead";
 
@@ -237,6 +237,11 @@ const Index = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Charity eligibility — full width single column */}
+      <section className="bg-secondary/5 border-b border-border/40 pb-16 md:pb-24">
+        <CharityEligibility />
       </section>
 
       {/* Ecosystem closing — full width */}
