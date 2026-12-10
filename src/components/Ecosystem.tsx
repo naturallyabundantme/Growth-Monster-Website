@@ -14,17 +14,13 @@ export const Ecosystem = () => {
           </h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             A share of our profits funds global initiatives in ecological
-            restoration, mental wellness, and education.
+            restoration, mental wellness, and education via our partnership with
+            PlanetWild.com.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center">
           <div className="space-y-5">
-            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-              We partner with{" "}
-              <strong className="text-foreground">PlanetWild.com</strong> to
-              turn community growth into real-world environmental action.
-            </p>
             <div className="bg-primary/10 border border-primary/20 p-5 rounded-2xl">
               <h4 className="font-bold text-base mb-2 text-foreground">
                 The PlanetWild Initiative
