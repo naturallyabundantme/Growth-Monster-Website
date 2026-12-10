@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import {
+  LEAD_GEN_OFFER_URL,
+  AUTOMATION_OFFER_URL,
   REAL_ESTATE_LEADS_URL,
   MANAGED_AGENTS_URL,
   MEMBERSHIP_URL,
@@ -111,6 +113,31 @@ export const Footer = () => (
               </a>
             </li>
             <li>
+              <a href="#saas" className="hover:text-primary transition-colors">
+                Growth App
+              </a>
+            </li>
+            <li>
+              <a
+                href={LEAD_GEN_OFFER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors"
+              >
+                Lead Generation
+              </a>
+            </li>
+            <li>
+              <a
+                href={AUTOMATION_OFFER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors"
+              >
+                Growth System
+              </a>
+            </li>
+            <li>
               <a
                 href={MANAGED_AGENTS_URL}
                 target="_blank"
@@ -137,12 +164,7 @@ export const Footer = () => (
                 rel="noopener noreferrer"
                 className="hover:text-primary transition-colors"
               >
-                Membership
-              </a>
-            </li>
-            <li>
-              <a href="#saas" className="hover:text-primary transition-colors">
-                Growth App
+                Growth Membership
               </a>
             </li>
           </ul>

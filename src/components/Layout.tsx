@@ -80,13 +80,18 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
+                  <a href="#saas" className="cursor-pointer">
+                    Growth App
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a
                     href={LEAD_GEN_OFFER_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Lead Gen
+                    Lead Generation
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -96,17 +101,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Automations
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a
-                    href={LEADERSHIP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cursor-pointer"
-                  >
-                    Leadership Training
+                    Growth System
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -136,7 +131,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     rel="noopener noreferrer"
                     className="cursor-pointer"
                   >
-                    Membership
+                    Growth Membership
                   </a>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -252,12 +247,20 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
+                      href="#saas"
+                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Growth App
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
                       href={LEAD_GEN_OFFER_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Lead Gen
+                      Lead Generation
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
@@ -267,17 +270,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Automations
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href={LEADERSHIP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Leadership Training
+                      Growth System
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
@@ -307,7 +300,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       rel="noopener noreferrer"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
-                      Membership
+                      Growth Membership
                     </a>
                   </SheetClose>
                 </div>
