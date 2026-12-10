@@ -19,7 +19,6 @@ import { Ecosystem } from "@/components/Ecosystem";
 import { TechStack } from "@/components/TechStack";
 import { Charity } from "@/components/Charity";
 import { CtaSection } from "@/components/CtaSection";
-import { Faq } from "@/components/Faq";
 import { SEOHead } from "@/components/SEOHead";
 
 const Index = () => {
@@ -234,9 +233,6 @@ const Index = () => {
 
       {/* CTA Section */}
       <CtaSection />
-
-      {/* FAQ Section */}
-      <Faq />
     </div>
   );
 };
