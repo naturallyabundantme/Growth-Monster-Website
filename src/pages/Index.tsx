@@ -15,7 +15,7 @@ import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
 import { WhyProcess } from "@/components/WhyProcess";
 import { RoiCalculator } from "@/components/RoiCalculator";
-import { Ecosystem } from "@/components/Ecosystem";
+import { Ecosystem, EcosystemClosing } from "@/components/Ecosystem";
 import { TechStack } from "@/components/TechStack";
 import { Charity } from "@/components/Charity";
 import { CtaSection } from "@/components/CtaSection";
@@ -226,9 +226,9 @@ const Index = () => {
       <TechStack />
 
       {/* Ecosystem + Charity — side by side */}
-      <section className="bg-secondary/5 border-b border-border/40">
-        <div className="container mx-auto px-4 py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+      <section className="bg-secondary/5 border-b border-border/40 py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
             <div className="[&>section]:py-0 [&>section]:border-0 [&>section]:bg-transparent [&>section>div]:max-w-none [&>section>div]:px-0">
               <Ecosystem />
             </div>
@@ -238,6 +238,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Ecosystem closing — full width */}
+      <EcosystemClosing />
 
       {/* CTA Section */}
       <CtaSection />
