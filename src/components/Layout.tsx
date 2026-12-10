@@ -187,11 +187,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                     ROI Calculator
                   </a>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="#faq" className="cursor-pointer">
-                    FAQ
-                  </a>
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <Button
@@ -381,14 +376,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       ROI Calculator
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="#faq"
-                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      FAQ
                     </a>
                   </SheetClose>
                 </div>

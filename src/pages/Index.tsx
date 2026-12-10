@@ -222,14 +222,22 @@ const Index = () => {
       {/* ROI Calculator Section */}
       <RoiCalculator />
 
-      {/* Ecosystem Section - Cultivating the Wider Ecosystem */}
-      <Ecosystem />
-
       {/* Tech Stack Section - Enabled by Leading Technology */}
       <TechStack />
 
-      {/* Charity Programme Section */}
-      <Charity />
+      {/* Ecosystem + Charity — side by side */}
+      <section className="bg-secondary/5 border-b border-border/40">
+        <div className="container mx-auto px-4 py-16 md:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+            <div className="[&>section]:py-0 [&>section]:border-0 [&>section]:bg-transparent [&>section>div]:max-w-none [&>section>div]:px-0">
+              <Ecosystem />
+            </div>
+            <div className="[&>section]:py-0 [&>section]:border-0 [&>section]:bg-transparent [&>section>div]:max-w-none [&>section>div]:px-0">
+              <Charity />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <CtaSection />

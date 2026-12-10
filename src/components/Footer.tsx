@@ -35,7 +35,7 @@ const LINKEDIN_URL = buildUtmUrl(
 );
 
 export const Footer = () => (
-  <footer className="bg-secondary text-secondary-foreground pt-16 pb-24 md:py-16 mt-20">
+  <footer className="bg-secondary text-secondary-foreground pt-16 pb-24 md:py-16">
     <div className="container mx-auto px-4">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
         <div className="space-y-4">
@@ -239,11 +239,6 @@ export const Footer = () => (
                 className="hover:text-primary transition-colors"
               >
                 Testimonials
-              </a>
-            </li>
-            <li>
-              <a href="#faq" className="hover:text-primary transition-colors">
-                FAQ
               </a>
             </li>
           </ul>
