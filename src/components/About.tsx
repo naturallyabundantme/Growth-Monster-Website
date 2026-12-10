@@ -29,9 +29,10 @@ export const About = () => {
             Ecosystems
           </h2>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto leading-relaxed">
-            Empowering service-based businesses, agencies, and consultants to
-            achieve sustainable success through data-driven strategies and
-            intelligent automation.
+            We create and manage self-improving growth systems — empowering
+            service-based businesses, agencies, and consultants to achieve
+            sustainable success through data-driven strategies and intelligent
+            automation that gets smarter over time.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm font-semibold text-foreground/80">
             <span className="flex items-center gap-2">

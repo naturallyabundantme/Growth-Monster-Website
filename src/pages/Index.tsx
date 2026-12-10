@@ -74,8 +74,8 @@ const Index = () => {
   return (
     <div className="w-full bg-background selection:bg-primary/20">
       <SEOHead
-        title="Growth Monster — The Blueprint for Predictable, Profitable Growth"
-        description="Structured, data-driven systems designed to build scalable growth in your service-based business. Stop guessing and start growing with predictable leads, automated follow-up and a proven Core 5 methodology."
+        title="Growth Monster — Self-Improving Growth Systems for Predictable, Profitable Growth"
+        description="Growth Monster creates and manages self-improving growth systems — data-driven engines that learn and compound results over time. Stop guessing and start growing with predictable leads, automated follow-up and a proven Core 5 methodology."
         canonical="/"
         ogImage="https://vibe.filesafe.space/1778784211345089200/assets/3f5b17ba-8f80-4308-b9bc-fd05089f6b11.png"
         schemaJson={[
@@ -140,9 +140,9 @@ const Index = () => {
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
             Tired of scattered marketing efforts and inconsistent results?
-            Discover Growth Monster's structured, data-driven process designed
-            to build scalable growth engines using proven systems and
-            automations.
+            Growth Monster creates and manages self-improving growth systems —
+            data-driven engines that learn, adapt, and compound your results
+            over time using proven systems and automations.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
