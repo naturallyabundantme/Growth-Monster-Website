@@ -42,6 +42,15 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
+                    href="/growth-plan"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Growth Plan
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
                     href="/growth-audit"
                     className="hover:text-primary transition-colors"
                   >
@@ -73,15 +82,6 @@ export const HowWeHelp = () => {
                     className="hover:text-primary transition-colors"
                   >
                     Growth Roadmap
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-primary" />{" "}
-                  <a
-                    href="/growth-plan"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Growth Implementation Plan
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
