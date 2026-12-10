@@ -163,6 +163,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
+                  <a href="/growth-plan" className="cursor-pointer">
+                    Growth Implementation Plan
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a href="/ad-audit-optin" className="cursor-pointer">
                     Ad Performance Audit
                   </a>
@@ -342,6 +347,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Growth Roadmap
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
+                      href="/growth-plan"
+                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Growth Implementation Plan
                     </a>
                   </SheetClose>
                   <SheetClose asChild>

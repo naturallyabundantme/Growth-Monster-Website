@@ -78,6 +78,15 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-primary" />{" "}
                   <a
+                    href="/growth-plan"
+                    className="hover:text-primary transition-colors"
+                  >
+                    Growth Implementation Plan
+                  </a>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <a
                     href="https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6ae2c2d02d2fc13b87ac3dba"
                     className="hover:text-primary transition-colors"
                   >
