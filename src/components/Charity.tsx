@@ -50,9 +50,6 @@ export const Charity = () => {
                 <div className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
                   <Heart className="w-3.5 h-3.5" /> Proudly Sponsored
                 </div>
-                <span className="text-xs font-medium text-muted-foreground">
-                  Registered Charity
-                </span>
               </div>
 
               <div className="w-full flex-1 flex items-center justify-center p-4">
