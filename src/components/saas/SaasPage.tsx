@@ -24,6 +24,7 @@ import {
   FAQS,
   ADDONS,
 } from "./data";
+import { Charity } from "@/components/Charity";
 
 const SectionHeading = ({
   children,
@@ -465,6 +466,9 @@ const SaaSPage = () => (
           </div>
         </div>
       </section>
+
+      {/* Charity Programme */}
+      <Charity />
 
       {/* FAQ */}
       <section id="faq" className="border-y border-border/40 bg-muted/40 py-24">
