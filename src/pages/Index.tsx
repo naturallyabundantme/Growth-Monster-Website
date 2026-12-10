@@ -139,10 +139,10 @@ const Index = () => {
             )}
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed">
-            Tired of scattered marketing efforts and inconsistent results?
-            Growth Monster creates and manages self-improving growth systems —
-            data-driven engines that learn, adapt, and compound your results
-            over time using proven systems and automations.
+            Tired of scattered efforts and inconsistent results? Growth Monster
+            creates and manages self-improving growth systems — data-driven
+            engines that learn, adapt, and compound your results over time using
+            proven systems and automations.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
