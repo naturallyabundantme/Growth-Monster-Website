@@ -120,7 +120,7 @@ export const HowWeHelp = () => {
                     rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
-                    Growth Monster Membership
+                    Growth Membership
                   </a>
                 </li>
               </ul>
