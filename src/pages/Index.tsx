@@ -197,7 +197,7 @@ const Index = () => {
                   </p>
                   <p className="text-sm text-muted-foreground mt-0.5">
                     Answer 5 quick questions and we'll match you with the right
-                    Growth Monster offer for your stage.
+                    solution.
                   </p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all flex-shrink-0" />
