@@ -26,7 +26,7 @@ export const HowWeHelp = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <Card className="bg-card/50 border-border/50 flex flex-col h-full hover:border-primary/20 transition-all">
             <CardHeader>
               <div className="text-xs font-bold text-primary uppercase tracking-widest mb-2">
@@ -100,57 +100,40 @@ export const HowWeHelp = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-card/50 border-border/50 flex flex-col h-full hover:border-primary/20 transition-all">
+          <Card className="bg-primary text-primary-foreground flex flex-col h-full shadow-xl shadow-primary/20">
             <CardHeader>
-              <div className="text-xs font-bold text-primary uppercase tracking-widest mb-2">
-                DIY
+              <div className="text-xs font-bold text-primary-foreground/80 uppercase tracking-widest mb-2">
+                DIY + DWY
               </div>
-              <CardTitle className="text-2xl">Do It Yourself</CardTitle>
-              <p className="text-sm text-muted-foreground">
-                Powerful tools for the hands-on entrepreneur.
+              <CardTitle className="text-2xl">
+                Do It Yourself + Done With You
+              </CardTitle>
+              <p className="text-sm text-primary-foreground/80">
+                Powerful tools and expert guidance to build your machine.
               </p>
             </CardHeader>
             <CardContent className="flex-grow">
-              <ul className="space-y-2 text-sm text-muted-foreground mb-6">
+              <ul className="space-y-2 text-sm text-primary-foreground/90 mb-6">
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <Check className="w-4 h-4" />{" "}
                   <a
                     href="#saas"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     Growth Monster App
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-primary" />{" "}
+                  <Check className="w-4 h-4" />{" "}
                   <a
                     href={MEMBERSHIP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-white transition-colors"
                   >
                     Growth Membership
                   </a>
                 </li>
-              </ul>
-              <Button className="w-full rounded-full" variant="outline" asChild>
-                <a href="https://go.mygrowth.monster/app">View Platform</a>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-primary text-primary-foreground flex flex-col h-full shadow-xl shadow-primary/20">
-            <CardHeader>
-              <div className="text-xs font-bold text-primary-foreground/80 uppercase tracking-widest mb-2">
-                DWY
-              </div>
-              <CardTitle className="text-2xl">Done With You</CardTitle>
-              <p className="text-sm text-primary-foreground/80">
-                Expert guidance while you build your machine.
-              </p>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <ul className="space-y-2 text-sm text-primary-foreground/90 mb-6">
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4" />{" "}
                   <a
@@ -161,12 +144,20 @@ export const HowWeHelp = () => {
                   </a>
                 </li>
               </ul>
-              <Button
-                className="w-full rounded-full bg-white text-primary hover:bg-white/90"
-                asChild
-              >
-                <a href="/accelerator">Get Started</a>
-              </Button>
+              <div className="flex flex-col gap-3">
+                <Button
+                  className="w-full rounded-full bg-white text-primary hover:bg-white/90"
+                  asChild
+                >
+                  <a href="/accelerator">Get Started</a>
+                </Button>
+                <Button
+                  className="w-full rounded-full bg-white/10 text-primary-foreground border border-white/20 hover:bg-white/20"
+                  asChild
+                >
+                  <a href="https://go.mygrowth.monster/app">View Platform</a>
+                </Button>
+              </div>
             </CardContent>
           </Card>
 
