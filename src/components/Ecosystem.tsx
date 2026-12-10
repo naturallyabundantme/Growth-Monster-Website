@@ -5,23 +5,22 @@ export const Ecosystem = () => {
   return (
     <section id="ecosystem" className="relative">
       <div className="container mx-auto px-4 max-w-5xl">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center px-4 py-1.5 mb-5 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center px-4 py-1.5 mb-4 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
             Growth Beyond Business
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3 tracking-tight text-foreground">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight text-foreground">
             Cultivating the Wider Ecosystem
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            True growth doesn't happen in isolation. A dedicated percentage of
-            our profits funds global initiatives in ecological restoration,
-            mental wellness, and education.
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            A share of our profits funds global initiatives in ecological
+            restoration, mental wellness, and education.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center">
           <div className="space-y-5">
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
               We partner with{" "}
               <strong className="text-foreground">PlanetWild.com</strong> to
               turn community growth into real-world environmental action.

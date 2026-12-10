@@ -5,22 +5,22 @@ export const Charity = () => {
   return (
     <section id="charity" className="relative">
       <div className="container mx-auto px-4 max-w-5xl">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center px-4 py-1.5 mb-5 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center px-4 py-1.5 mb-4 text-sm font-medium rounded-full bg-primary/10 text-primary border border-primary/20 backdrop-blur-sm">
             <Heart className="w-4 h-4 mr-2" /> Growth For Good
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3 tracking-tight text-foreground">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3 tracking-tight text-foreground">
             Free Software for Registered Charities
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Every registered charity gets our complete CRM & Automation platform
-            — fully free, including onboarding and ongoing support.
+            — free, including onboarding and support.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center mb-8">
           <div className="space-y-5">
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
               Charities face the same operational challenges as any business —
               donor management, volunteer coordination, events, and
               communications. Our platform consolidates 14+ tools into one.
@@ -76,7 +76,7 @@ export const Charity = () => {
         </div>
 
         <div className="bg-card/60 backdrop-blur-sm border border-border/50 p-6 md:p-8 rounded-3xl text-center">
-          <h3 className="text-xl font-bold mb-3 text-foreground">
+          <h3 className="text-xl font-bold mb-2 text-foreground">
             Is Your Charity Eligible?
           </h3>
           <p className="text-muted-foreground max-w-2xl mx-auto mb-6 leading-relaxed text-sm md:text-base">
