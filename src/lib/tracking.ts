@@ -24,6 +24,28 @@ export const postTrackingEvent = (
     imageDataFields?: Record<RegisteredCustomFieldId, TrackingImageDataField>;
   } = {},
 ) => {
+  // Guard: analytics-only events (A/B test impressions/conversions, roadmap
+  // milestones, diagnostic CTA clicks) are sent as "external_form_submission"
+  // but carry no contact identity. LeadConnector creates a contact for every
+  // such event, so these fire-and-forget events were generating hundreds of
+  // blank contacts. If there is no usable name/email/phone, send nothing.
+  if (trackingPayload.type === "external_form_submission") {
+    const fd = trackingPayload.formData || {};
+    const identityKeys = [
+      "email",
+      "phone",
+      "first_name",
+      "last_name",
+      "full_name",
+      "name",
+    ];
+    const hasIdentity = identityKeys.some((k) => {
+      const v = fd[k];
+      return typeof v === "string" && v.trim().length > 0;
+    });
+    if (!hasIdentity) return;
+  }
+
   const { customFields = {}, fileFields = {}, imageDataFields = {} } = options;
   const eventPayload = {
     ...trackingPayload,
