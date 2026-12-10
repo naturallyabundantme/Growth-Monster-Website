@@ -148,6 +148,11 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem asChild>
+                  <a href="/growth-plan" className="cursor-pointer">
+                    Growth Plan
+                  </a>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
                   <a href="/diagnostic" className="cursor-pointer">
                     Growth Diagnostic
                   </a>
@@ -155,11 +160,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 <DropdownMenuItem asChild>
                   <a href="/roadmap-optin" className="cursor-pointer">
                     Growth Roadmap
-                  </a>
-                </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <a href="/growth-plan" className="cursor-pointer">
-                    Growth Plan
                   </a>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -322,6 +322,14 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
+                      href="/growth-plan"
+                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
+                    >
+                      Growth Plan
+                    </a>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <a
                       href="/diagnostic"
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
@@ -334,14 +342,6 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                       className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Growth Roadmap
-                    </a>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <a
-                      href="/growth-plan"
-                      className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
-                    >
-                      Growth Plan
                     </a>
                   </SheetClose>
                   <SheetClose asChild>
