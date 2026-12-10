@@ -20,11 +20,6 @@ export const Charity = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center mb-8">
           <div className="space-y-5">
-            <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
-              Charities face the same operational challenges as any business —
-              donor management, volunteer coordination, events, and
-              communications. Our platform consolidates 14+ tools into one.
-            </p>
             <ul className="space-y-2.5">
               {[
                 "Donor management & pipeline tracking",
