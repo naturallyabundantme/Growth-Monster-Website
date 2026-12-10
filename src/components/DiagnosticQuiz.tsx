@@ -16,6 +16,7 @@ import {
   MANAGED_AGENTS_URL,
   MEMBERSHIP_URL,
 } from "@/lib/utm";
+import { trackDiagnosticResult } from "@/lib/tracking";
 
 interface AnswerOption {
   label: string;
@@ -505,6 +506,9 @@ export const DiagnosticQuiz = () => {
               >
                 <a
                   href={topOffer.href}
+                  onClick={() =>
+                    trackDiagnosticResult(top[0], topOffer.name, topOffer.href)
+                  }
                   {...(topOffer.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
@@ -528,6 +532,9 @@ export const DiagnosticQuiz = () => {
                     <a
                       key={id}
                       href={offer.href}
+                      onClick={() =>
+                        trackDiagnosticResult(id, offer.name, offer.href)
+                      }
                       {...(offer.external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
@@ -557,7 +564,18 @@ export const DiagnosticQuiz = () => {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild variant="outline" className="rounded-full px-6">
-                <a href="/growth-audit">Book a Growth Audit</a>
+                <a
+                  href="/growth-audit"
+                  onClick={() =>
+                    trackDiagnosticResult(
+                      "growth-audit-fallback",
+                      "Book a Growth Audit",
+                      "/growth-audit",
+                    )
+                  }
+                >
+                  Book a Growth Audit
+                </a>
               </Button>
               <Button
                 variant="ghost"

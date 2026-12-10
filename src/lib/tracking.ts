@@ -120,6 +120,45 @@ export const trackRoadmapMilestone = (
   });
 };
 
+// Fire an analytics event when a user clicks a CTA on the diagnostic results
+// screen, so we can measure which solutions the quiz drives traffic to.
+export const trackDiagnosticResult = (
+  offerId: string,
+  offerName: string,
+  offerHref: string,
+) => {
+  postTrackingEvent({
+    type: "external_form_submission",
+    timestamp: Date.now(),
+    formId: "diagnostic-result-cta",
+    formData: {
+      offerId,
+      offerName,
+      offerHref,
+    },
+    formLabels: {
+      offerId: "Offer ID",
+      offerName: "Offer Name",
+      offerHref: "Offer URL",
+    },
+    url: window.location.href,
+    title: document.title,
+    path: window.location.pathname,
+    trackingId: TRACKING_IDS.trackingId,
+    locationId: TRACKING_IDS.locationId,
+    projectId: TRACKING_IDS.projectId,
+    sessionId: getTrackingSessionId(),
+    properties: {
+      deviceType: /Mobile|Android|iPhone/i.test(navigator.userAgent)
+        ? "mobile"
+        : "desktop",
+      source: "ai_studio",
+      projectId: TRACKING_IDS.projectId,
+      formName: `Diagnostic Result CTA — ${offerName}`,
+    },
+  });
+};
+
 // --- Opt-in form validation & bot guard ---
 // Lightweight client-side guard so blank or bot-filled submissions never reach
 // the CRM analytics. A real visitor must supply a name, a valid email and a phone.
