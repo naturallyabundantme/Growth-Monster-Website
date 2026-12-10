@@ -13,7 +13,6 @@ import { useAbConversion } from "@/hooks/useAbConversion";
 import { HowWeHelp } from "@/components/HowWeHelp";
 import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
-import { Process } from "@/components/Process";
 import { WhyProcess } from "@/components/WhyProcess";
 import { RoiCalculator } from "@/components/RoiCalculator";
 import { Ecosystem } from "@/components/Ecosystem";
@@ -164,7 +163,7 @@ const Index = () => {
               asChild
               className="rounded-full text-base px-8 py-6 w-full sm:w-auto transition-all font-semibold bg-background/50 backdrop-blur-sm border-primary/20 hover:bg-primary/10 hover:text-primary cursor-pointer"
             >
-              <a href="#process">Explore the Process</a>
+              <a href="/process">Explore the Process</a>
             </Button>
           </div>
           <div className="mt-10 flex items-center justify-center gap-3 text-sm text-muted-foreground font-medium">
@@ -218,9 +217,6 @@ const Index = () => {
 
       {/* Testimonials Section */}
       <Testimonials />
-
-      {/* Process Section */}
-      <Process />
 
       {/* Why Process Works Section */}
       <WhyProcess />

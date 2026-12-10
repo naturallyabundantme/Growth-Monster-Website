@@ -22,6 +22,7 @@ import IntroPricingOptin from "./pages/IntroPricingOptin";
 import IntroPricing from "./pages/IntroPricing";
 import Diagnostic from "./pages/Diagnostic";
 import GrowthPlan from "./pages/GrowthPlan";
+import ProcessPage from "./pages/Process";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -57,6 +58,7 @@ const App = () => (
           <Route path="/intro-pricing-optin" element={<IntroPricingOptin />} />
           <Route path="/intro-pricing" element={<IntroPricing />} />
           <Route path="/diagnostic" element={<Diagnostic />} />
+          <Route path="/process" element={<ProcessPage />} />
           <Route
             path="/growth-plan"
             element={

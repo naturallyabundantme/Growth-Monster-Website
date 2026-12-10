@@ -90,7 +90,7 @@ export const Footer = () => (
             </li>
             <li>
               <a
-                href="#process"
+                href="/process"
                 className="hover:text-primary transition-colors"
               >
                 Our Process

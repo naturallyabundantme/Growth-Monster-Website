@@ -62,7 +62,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               About Us
             </a>
             <a
-              href="#process"
+              href="/process"
               className="transition-colors hover:text-primary text-muted-foreground"
             >
               Our Process
@@ -220,7 +220,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                 </SheetClose>
                 <SheetClose asChild>
                   <a
-                    href="#process"
+                    href="/process"
                     className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                   >
                     Our Process
