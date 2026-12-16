@@ -121,7 +121,7 @@ export const Footer = () => (
               </a>
             </li>
             <li>
-              <a href="#saas" className="hover:text-primary transition-colors">
+              <a href="/saas" className="hover:text-primary transition-colors">
                 Growth App
               </a>
             </li>

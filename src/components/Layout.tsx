@@ -86,7 +86,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start" className="w-56">
                 <DropdownMenuItem asChild>
-                  <a href="#saas" className="cursor-pointer">
+                  <a href="/saas" className="cursor-pointer">
                     Growth App
                   </a>
                 </DropdownMenuItem>
@@ -249,7 +249,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
                   </span>
                   <SheetClose asChild>
                     <a
-                      href="#saas"
+                      href="/saas"
                       className="pl-4 text-base font-medium transition-colors hover:text-primary text-muted-foreground"
                     >
                       Growth App
@@ -309,7 +309,7 @@ export const Layout = ({ children }: { children: ReactNode }) => {
 
                 <SheetClose asChild>
                   <a
-                    href="#saas"
+                    href="/saas"
                     className="text-lg font-medium transition-colors hover:text-primary text-muted-foreground"
                   >
                     Growth App

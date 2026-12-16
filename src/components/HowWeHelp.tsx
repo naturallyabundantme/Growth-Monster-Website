@@ -115,7 +115,7 @@ export const HowWeHelp = () => {
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4" />{" "}
                   <a
-                    href="#saas"
+                    href="/saas"
                     className="hover:text-white transition-colors"
                   >
                     Growth Monster App
